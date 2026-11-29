@@ -10,6 +10,15 @@ const SOCIAL_LINKS = [
   { icon: FileText, label: "Résumé", href: PROFILE.socials.resume },
 ];
 
+const WRITING_LINKS = [
+  { label: "DEV.to", href: "https://dev.to/theayush" },
+  { label: "Hashnode", href: "https://theayush.hashnode.dev" },
+  { label: "Peerlist", href: "https://peerlist.io/theayush" },
+  { label: "Fueler", href: "https://fueler.io/theayush" },
+  { label: "Substack", href: "https://theayushcodes.substack.com" },
+  { label: "HackerNoon", href: "https://hackernoon.com/u/theayushcodes" },
+];
+
 export function Contact() {
   return (
     <section id="contact" className="relative py-24 sm:py-32 md:py-48 overflow-hidden">
@@ -64,6 +73,23 @@ export function Contact() {
                   </li>
                 ))}
               </ul>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-subtle">
+                  Writing &amp; Profiles:
+                </span>
+                {WRITING_LINKS.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="rounded-md border border-border bg-background px-2.5 py-1 transition-colors hover:border-primary/40 hover:text-foreground"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
             </Reveal>
           </div>
         </div>

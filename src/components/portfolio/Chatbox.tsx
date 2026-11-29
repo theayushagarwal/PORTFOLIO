@@ -70,8 +70,13 @@ Tech Stack:
 Social Links:
 - GitHub: https://github.com/theayushagarwal
 - LinkedIn: https://linkedin.com/in/ayushagarwal17
+- X: https://x.com/theayushcodes
+- DEV.to: https://dev.to/theayush
+- Hashnode: https://theayush.hashnode.dev
+- Peerlist: https://peerlist.io/theayush
+- Fueler: https://fueler.io/theayush
 - Email: theayush.codes@gmail.com
-- Contact: Suggest emailing theayush.codes@gmail.com directly or connecting via GitHub / LinkedIn in the Contact section at the bottom of the page.
+- Contact: Suggest emailing theayush.codes@gmail.com directly or connecting via GitHub, LinkedIn, X, or his writing links in the Contact section at the bottom of the page.
 
 Navigational & Page Context Hints:
 - You can direct users to scroll and explore sections of this page:

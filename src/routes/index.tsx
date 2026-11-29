@@ -70,10 +70,34 @@ const FAQ_JSON_LD = JSON.stringify({
     },
     {
       "@type": "Question",
+      name: "How does Carrel handle collaborative sync and WebSocket auth without blocking keystrokes?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Carrel multiplexes Yjs CRDT sync (0), awareness (1), and JSON control (2) frames over one binary WebSocket connection backed by Fastify and SQLite WAL snapshots. Passcode checks are bounded with a 4-slot async scrypt limiter and replaced by single-use HMAC WebSocket tickets, plus deterministic 5000ms host-grace succession.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does AegisFlow infer node health and prevent cascading migrations?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "AegisFlow runs an Exact 3-state Bayesian Hidden Markov Model in pure zero-dependency Python to infer latent node degradation in 0.13–0.35 steps with 99.58% state accuracy. Analytical triage gating cuts deadline misses by 87% (98.3% on-time at 0.64 ms/step), while a cold-restart expected-value barrier holds unnecessary churn at 0.00.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How does Chronosync eliminate false-positive visual diffs on dynamic pages?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Chronosync deduplicates normalized URLs across watchers and validates responses against an ok/error/blocked gate before computing diffs. It applies a 4-layer noise suppression filter (timestamps, clocks, CSRF tokens) paired with 2-check persistence and an interactive Diff Studio with swipe slider, pixel heatmap, and SVG metric tracking.",
+      },
+    },
+    {
+      "@type": "Question",
       name: "What technology stack does Ayush Agarwal specialize in?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "For AI and pipelines, the primary languages are Python and TypeScript, deploying models with Gemini API, Groq, Cerebras, and state machine routing via LangGraph. E-commerce systems are built on React 19, TanStack Start, and Firestore rules. Hosting and databases use Cloudflare, Supabase, and SQLite.",
+        text: "Primary languages are TypeScript and Python across Fastify, FastAPI, React 19, and TanStack Start, using Yjs CRDTs, WebSockets, CodeMirror 6, Playwright, Docker, SQLite WAL, Supabase, and Firestore security rules. For AI & scheduling systems, he works with Gemini API, Groq, Cerebras, LangGraph, and Bayesian HMMs.",
       },
     },
     {

@@ -275,24 +275,24 @@ export const PROJECTS: Project[] = [
 ];
 export const STACK: { group: string; desc: string; items: string[] }[] = [
   {
-    group: "AI Agents & Pipelines",
-    desc: "State machine routing, adversarial review loops, multi-model consensus, and autonomous automation.",
-    items: ["Python", "Gemini API", "Groq", "Cerebras", "LangGraph", "GitHub Actions"],
+    group: "AI Agents & Systems Modeling",
+    desc: "State machine routing, Bayesian HMM telemetry inference, multi-model consensus, and autonomous automation.",
+    items: ["Python", "Bayesian HMM", "Gemini API", "Groq", "Cerebras", "LangGraph", "GitHub Actions"],
   },
   {
-    group: "E-Commerce & SaaS Systems",
-    desc: "Production transactional logic, payment routing, real-time sync, and granular database security.",
-    items: ["React 19", "TanStack Start", "Firebase Auth", "Firestore Rules", "Razorpay Checkout"],
+    group: "E-Commerce, Real-Time & SaaS",
+    desc: "Transactional locking, Yjs CRDT collaborative sync, binary WebSockets, payment routing, and security rules.",
+    items: ["React 19", "TanStack Start", "Fastify", "Yjs CRDT", "WebSockets", "Firebase & Firestore", "Razorpay"],
   },
   {
-    group: "Data & Systems Infrastructure",
-    desc: "Web scraping cohort analysis, embedding similarities, headless browsers, and serverless hosting.",
-    items: ["SQLite", "Supabase", "FastAPI", "Playwright", "Jinja2 Templates", "Cloudflare Pages"],
+    group: "Data & Headless Infrastructure",
+    desc: "WAL snapshots, cohort outlier pipelines, visual regression diffing, containers, and edge deployment.",
+    items: ["SQLite WAL", "Supabase", "FastAPI", "Playwright", "Docker", "Cloudflare Pages"],
   },
   {
     group: "Client & Interface Crafting",
-    desc: "High-fidelity layouts, dynamic 3D physics, glassmorphic rendering, and fluid animations.",
-    items: ["TypeScript", "Tailwind CSS", "Framer Motion", "Figma Design", "HTML5 & CSS3"],
+    desc: "High-fidelity layouts, collaborative editors, 3D shaders/physics, glassmorphic rendering, and fluid motion.",
+    items: ["TypeScript", "CodeMirror 6", "Tailwind CSS", "Framer Motion", "Figma Design"],
   },
 ];
 

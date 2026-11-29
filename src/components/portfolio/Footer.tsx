@@ -29,6 +29,33 @@ export function Footer() {
           </a>
           <span>·</span>
           <a
+            href="https://x.com/theayushcodes"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="hover:text-primary transition-colors"
+          >
+            X
+          </a>
+          <span>·</span>
+          <a
+            href="https://dev.to/theayush"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="hover:text-primary transition-colors"
+          >
+            DEV.to
+          </a>
+          <span>·</span>
+          <a
+            href="https://peerlist.io/theayush"
+            target="_blank"
+            rel="me noopener noreferrer"
+            className="hover:text-primary transition-colors"
+          >
+            Peerlist
+          </a>
+          <span>·</span>
+          <a
             href="mailto:theayush.codes@gmail.com"
             className="hover:text-primary transition-colors"
           >
