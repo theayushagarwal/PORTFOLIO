@@ -235,6 +235,7 @@ const PERSON_JSON_LD = JSON.stringify({
     "https://hackernoon.com/u/theayushcodes",
     "https://coderlegion.com/user/theayushcodes",
     "https://daily.dev/theayushcodes",
+    "https://gravatar.com/theayushcodes",
   ],
 });
 

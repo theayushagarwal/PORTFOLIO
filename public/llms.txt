@@ -12,6 +12,7 @@
 - Hashnode: [theayush.hashnode.dev](https://theayush.hashnode.dev)
 - Peerlist: [peerlist.io/theayush](https://peerlist.io/theayush)
 - Fueler: [fueler.io/theayush](https://fueler.io/theayush)
+- Gravatar: [gravatar.com/theayushcodes](https://gravatar.com/theayushcodes)
 
 ## Technical Profile
 Specializes in production-grade LLM state machines, secure database schemas, high-velocity backend pipelines, and glassmorphic user interfaces.
