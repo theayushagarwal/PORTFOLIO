@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Ayush Agarwal is a 17-year-old Systems & Agent Engineer and B.Tech CSE student at VIT Vellore (Batch 2026–2030, Class of 2030, graduating in 2030). Creator of Vurlo, Veltrix, and Vcentre.",
+          "Ayush Agarwal — 17yo Systems & Agent Engineer, B.Tech CSE @ VIT Vellore '30. Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix & Vcentre.",
       },
       { name: "author", content: "Ayush Agarwal" },
       { name: "theme-color", content: "#09090B" },
@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Ayush Agarwal is a 17-year-old Systems & Agent Engineer and B.Tech CSE student at VIT Vellore (Batch 2026–2030, Class of 2030, graduating in 2030). Creator of Vurlo, Veltrix, and Vcentre.",
+          "Ayush Agarwal — 17yo Systems & Agent Engineer, B.Tech CSE @ VIT Vellore '30. Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix & Vcentre.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Ayush Agarwal is a 17-year-old Systems & Agent Engineer and B.Tech CSE student at VIT Vellore (Batch 2026–2030, Class of 2030, graduating in 2030). Creator of Vurlo, Veltrix, and Vcentre.",
+          "Ayush Agarwal — 17yo Systems & Agent Engineer, B.Tech CSE @ VIT Vellore '30. Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix & Vcentre.",
       },
       { name: "color-scheme", content: "dark" },
       { property: "og:url", content: "https://theayush.pages.dev/" },
@@ -173,7 +173,7 @@ const PERSON_JSON_LD = JSON.stringify({
   "@id": "https://theayush.pages.dev/#person",
   name: "Ayush Agarwal",
   disambiguatingDescription:
-    "17-year-old Systems & Agent Engineer and undergraduate student pursuing B.Tech in Computer Science & Engineering at VIT Vellore (Batch 2026–2030, Class of 2030, expected graduation year 2030). Creator of Vurlo, Veltrix, and Vcentre. Distinct from older VIT graduates or other individuals named Ayush Agarwal.",
+    "17-year-old Systems & Agent Engineer and undergraduate student pursuing B.Tech in Computer Science & Engineering at VIT Vellore (Batch 2026–2030, Class of 2030, expected graduation year 2030). Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, and Vcentre. Distinct from older VIT graduates or other individuals named Ayush Agarwal.",
   jobTitle: "Systems & Agent Engineer",
   birthDate: "2008",
   contactPoint: {
@@ -259,7 +259,7 @@ const PROFILE_PAGE_JSON_LD = JSON.stringify({
     "@id": "https://theayush.pages.dev/#person",
   },
   dateCreated: "2026-07-01T00:00:00Z",
-  dateModified: "2026-11-25T00:00:00Z",
+  dateModified: "2026-11-29T00:00:00Z",
 });
 
 const ITEM_LIST_JSON_LD = JSON.stringify({

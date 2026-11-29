@@ -10,13 +10,13 @@ export const Route = createFileRoute("/projects/vurlo")({
       {
         name: "description",
         content:
-          "Detailed case study of Vurlo, a full-stack e-commerce SaaS platform engineered in 10 days with secure stock transactions, coupon logic, and Lighthouse SEO 100/100.",
+          "Vurlo case study: full-stack e-commerce SaaS engineered in 10 days with Firebase Auth, atomic stock locking, Razorpay & 100/100 Lighthouse SEO.",
       },
       { property: "og:title", content: "Vurlo Case Study | Ayush Agarwal" },
       {
         property: "og:description",
         content:
-          "Detailed case study of Vurlo, a full-stack e-commerce SaaS platform engineered in 10 days with secure stock transactions, coupon logic, and Lighthouse SEO 100/100.",
+          "Vurlo case study: full-stack e-commerce SaaS engineered in 10 days with Firebase Auth, atomic stock locking, Razorpay & 100/100 Lighthouse SEO.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/vurlo" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/vurlo")({
       {
         name: "twitter:description",
         content:
-          "Detailed case study of Vurlo, a full-stack e-commerce SaaS platform engineered in 10 days with secure stock transactions, coupon logic, and Lighthouse SEO 100/100.",
+          "Vurlo case study: full-stack e-commerce SaaS engineered in 10 days with Firebase Auth, atomic stock locking, Razorpay & 100/100 Lighthouse SEO.",
       },
       { name: "twitter:image", content: "https://theayush.pages.dev/vurlo-preview.webp" },
       {

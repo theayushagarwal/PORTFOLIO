@@ -10,13 +10,13 @@ export const Route = createFileRoute("/projects/vcentre")({
       {
         name: "description",
         content:
-          "Detailed case study of Vcentre: a competitor intelligence crawler that flags viral outlier posts, routes them through a 10-provider LLM fallback chain, and outputs creative briefs.",
+          "Vcentre case study: competitor intelligence crawler flagging viral outliers via cohort baselines and a 10-provider LLM fallback chain into briefs.",
       },
       { property: "og:title", content: "Vcentre Case Study | Ayush Agarwal" },
       {
         property: "og:description",
         content:
-          "Detailed case study of Vcentre: a competitor intelligence crawler that flags viral outlier posts, routes them through a 10-provider LLM fallback chain, and outputs creative briefs.",
+          "Vcentre case study: competitor intelligence crawler flagging viral outliers via cohort baselines and a 10-provider LLM fallback chain into briefs.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/vcentre" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/vcentre")({
       {
         name: "twitter:description",
         content:
-          "Detailed case study of Vcentre: a competitor intelligence crawler that flags viral outlier posts, routes them through a 10-provider LLM fallback chain, and outputs creative briefs.",
+          "Vcentre case study: competitor intelligence crawler flagging viral outliers via cohort baselines and a 10-provider LLM fallback chain into briefs.",
       },
       { name: "twitter:image", content: "https://theayush.pages.dev/vcentre-preview.webp" },
       {

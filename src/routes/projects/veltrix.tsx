@@ -10,13 +10,13 @@ export const Route = createFileRoute("/projects/veltrix")({
       {
         name: "description",
         content:
-          "Deep dive into Veltrix: an autonomous Instagram publishing engine orchestrating 18+ active API keys and employing multi-model adversarial consensus (Gemini, Groq, Cerebras).",
+          "Veltrix case study: autonomous AI publishing engine orchestrating 18 API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
       },
       { property: "og:title", content: "Veltrix Case Study | Ayush Agarwal" },
       {
         property: "og:description",
         content:
-          "Deep dive into Veltrix: an autonomous Instagram publishing engine orchestrating 18+ active API keys and employing multi-model adversarial consensus (Gemini, Groq, Cerebras).",
+          "Veltrix case study: autonomous AI publishing engine orchestrating 18 API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/veltrix" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/veltrix")({
       {
         name: "twitter:description",
         content:
-          "Deep dive into Veltrix: an autonomous Instagram publishing engine orchestrating 18+ active API keys and employing multi-model adversarial consensus (Gemini, Groq, Cerebras).",
+          "Veltrix case study: autonomous AI publishing engine orchestrating 18 API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
       },
       { name: "twitter:image", content: "https://theayush.pages.dev/veltrix-preview.webp" },
       {

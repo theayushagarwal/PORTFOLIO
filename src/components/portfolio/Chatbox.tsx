@@ -214,7 +214,7 @@ function getLocalResponse(prompt: string): string {
   ) {
     return "Ayush is 17 years old and currently in his 1st semester studying Computer Science Engineering (CSE) at VIT Vellore (Batch 2026–2030, Class of 2030, graduating in 2030).";
   }
-  return "I'm Ayush's virtual agent. I can tell you about Vurlo, Veltrix, Vcentre, his tech stack, or his availability! Try clicking one of the quick prompt chips or ask me a specific question.";
+  return "I'm Ayush's virtual agent. I can tell you about Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, Vcentre, his tech stack, or his availability! Try clicking one of the quick prompt chips or ask me a specific question.";
 }
 
 function formatMessageText(text: string) {

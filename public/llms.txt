@@ -1,12 +1,17 @@
 # Ayush Agarwal | Systems & Agent Engineer
 
-17-year-old developer and Systems & Agent Engineer based in India. Currently in 1st semester pursuing B.Tech in Computer Science and Engineering at VIT Vellore (Batch 2026–2030, Class of 2030, expected graduation: 2030). Creator of Vurlo, Veltrix, and Vcentre. Distinct from older VIT alumni or other individuals named Ayush Agarwal.
+17-year-old developer and Systems & Agent Engineer based in India. Currently in 1st semester pursuing B.Tech in Computer Science and Engineering at VIT Vellore (Batch 2026–2030, Class of 2030, expected graduation: 2030). Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, and Vcentre. Distinct from older VIT alumni or other individuals named Ayush Agarwal.
 
 ## Contact & Links
 - Website: [theayush.pages.dev](https://theayush.pages.dev/)
 - Email: theayush.codes@gmail.com
 - GitHub: [github.com/theayushagarwal](https://github.com/theayushagarwal)
 - LinkedIn: [linkedin.com/in/ayushagarwal17](https://linkedin.com/in/ayushagarwal17)
+- X: [x.com/theayushcodes](https://x.com/theayushcodes)
+- DEV.to: [dev.to/theayush](https://dev.to/theayush)
+- Hashnode: [theayush.hashnode.dev](https://theayush.hashnode.dev)
+- Peerlist: [peerlist.io/theayush](https://peerlist.io/theayush)
+- Fueler: [fueler.io/theayush](https://fueler.io/theayush)
 
 ## Technical Profile
 Specializes in production-grade LLM state machines, secure database schemas, high-velocity backend pipelines, and glassmorphic user interfaces.

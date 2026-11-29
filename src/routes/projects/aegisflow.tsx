@@ -10,13 +10,13 @@ export const Route = createFileRoute("/projects/aegisflow")({
       {
         name: "description",
         content:
-          "Case study of AegisFlow: a zero-dependency Python Bayesian HMM cluster scheduler achieving 99.58% node state accuracy, 87% fewer deadline misses, and 0.64 ms/step latency.",
+          "AegisFlow case study: zero-dependency Python Bayesian HMM cluster scheduler with 99.58% node accuracy, 87% fewer deadline misses & 0.64 ms/step.",
       },
       { property: "og:title", content: "AegisFlow Case Study | Ayush Agarwal" },
       {
         property: "og:description",
         content:
-          "Case study of AegisFlow: a zero-dependency Python Bayesian HMM cluster scheduler achieving 99.58% node state accuracy, 87% fewer deadline misses, and 0.64 ms/step latency.",
+          "AegisFlow case study: zero-dependency Python Bayesian HMM cluster scheduler with 99.58% node accuracy, 87% fewer deadline misses & 0.64 ms/step.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/aegisflow" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/aegisflow")({
       {
         name: "twitter:description",
         content:
-          "Case study of AegisFlow: a zero-dependency Python Bayesian HMM cluster scheduler achieving 99.58% node state accuracy, 87% fewer deadline misses, and 0.64 ms/step latency.",
+          "AegisFlow case study: zero-dependency Python Bayesian HMM cluster scheduler with 99.58% node accuracy, 87% fewer deadline misses & 0.64 ms/step.",
       },
       { name: "twitter:image", content: "https://theayush.pages.dev/aegisflow-preview.webp" },
       {

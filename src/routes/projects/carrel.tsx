@@ -10,13 +10,13 @@ export const Route = createFileRoute("/projects/carrel")({
       {
         name: "description",
         content:
-          "Detailed case study of Carrel: a real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL, and CodeMirror 6.",
+          "Carrel case study: real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL & CodeMirror 6.",
       },
       { property: "og:title", content: "Carrel Case Study | Ayush Agarwal" },
       {
         property: "og:description",
         content:
-          "Detailed case study of Carrel: a real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL, and CodeMirror 6.",
+          "Carrel case study: real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL & CodeMirror 6.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/carrel" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/carrel")({
       {
         name: "twitter:description",
         content:
-          "Detailed case study of Carrel: a real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL, and CodeMirror 6.",
+          "Carrel case study: real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL & CodeMirror 6.",
       },
       { name: "twitter:image", content: "https://theayush.pages.dev/carrel-preview.webp" },
       {

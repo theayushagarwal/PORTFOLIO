@@ -8,6 +8,21 @@ const MILESTONES = [
     desc: "Undergraduate student pursuing Computer Science & Engineering (Class of 2030, Batch 2026–2030).",
   },
   {
+    date: "November 2026",
+    title: "Shipped Chronosync Studio",
+    desc: "Engineered FastAPI + Playwright visual regression monitor with 4-layer noise suppression, URL deduplication, and interactive Diff Studio.",
+  },
+  {
+    date: "November 2026",
+    title: "Built AegisFlow Scheduler",
+    desc: "Developed zero-dependency Python Bayesian HMM cluster scheduler achieving 99.58% node accuracy and 87% fewer deadline misses.",
+  },
+  {
+    date: "November 2026",
+    title: "Launched Carrel Workspace",
+    desc: "Architected Yjs CRDT collaborative code workspace with 1-byte WebSocket multiplexing, single-use HMAC tickets, and SQLite WAL.",
+  },
+  {
     date: "July 2026",
     title: "Crafted Portfolio Redesign",
     desc: "Developed glassmorphic 3D developer showcase with fluid animations.",

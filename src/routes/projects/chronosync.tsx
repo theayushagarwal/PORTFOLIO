@@ -10,13 +10,13 @@ export const Route = createFileRoute("/projects/chronosync")({
       {
         name: "description",
         content:
-          "Case study of Chronosync: an autonomous FastAPI + Playwright web monitor and visual regression Diff Studio with URL deduplication, 4-layer noise suppression, and 29 automated tests.",
+          "Chronosync case study: autonomous FastAPI & Playwright web monitor and Diff Studio with URL deduplication, 4-layer noise suppression & 29 tests.",
       },
       { property: "og:title", content: "Chronosync Case Study | Ayush Agarwal" },
       {
         property: "og:description",
         content:
-          "Case study of Chronosync: an autonomous FastAPI + Playwright web monitor and visual regression Diff Studio with URL deduplication, 4-layer noise suppression, and 29 automated tests.",
+          "Chronosync case study: autonomous FastAPI & Playwright web monitor and Diff Studio with URL deduplication, 4-layer noise suppression & 29 tests.",
       },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/chronosync" },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/chronosync")({
       {
         name: "twitter:description",
         content:
-          "Case study of Chronosync: an autonomous FastAPI + Playwright web monitor and visual regression Diff Studio with URL deduplication, 4-layer noise suppression, and 29 automated tests.",
+          "Chronosync case study: autonomous FastAPI & Playwright web monitor and Diff Studio with URL deduplication, 4-layer noise suppression & 29 tests.",
       },
       { name: "twitter:image", content: "https://theayush.pages.dev/chronosync-preview.webp" },
       {
