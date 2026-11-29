@@ -226,6 +226,14 @@ const PERSON_JSON_LD = JSON.stringify({
     "https://github.com/theayushagarwal",
     "https://linkedin.com/in/ayushagarwal17",
     "https://x.com/theayushcodes",
+    "https://dev.to/theayush",
+    "https://theayush.hashnode.dev",
+    "https://peerlist.io/theayush",
+    "https://fueler.io/theayush",
+    "https://theayushcodes.substack.com",
+    "https://hackernoon.com/u/theayushcodes",
+    "https://coderlegion.com/user/theayushcodes",
+    "https://daily.dev/theayushcodes",
   ],
 });
 
