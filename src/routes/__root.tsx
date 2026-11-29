@@ -172,6 +172,7 @@ const PERSON_JSON_LD = JSON.stringify({
   "@type": "Person",
   "@id": "https://theayush.pages.dev/#person",
   name: "Ayush Agarwal",
+  alternateName: ["theayush", "theayushcodes", "theayushagarwal", "ayushagarwal17"],
   disambiguatingDescription:
     "17-year-old Systems & Agent Engineer and undergraduate student pursuing B.Tech in Computer Science & Engineering at VIT Vellore (Batch 2026–2030, Class of 2030, expected graduation year 2030). Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, and Vcentre. Distinct from older VIT graduates or other individuals named Ayush Agarwal.",
   jobTitle: "Systems & Agent Engineer",
