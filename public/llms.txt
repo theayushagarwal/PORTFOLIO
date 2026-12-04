@@ -3,24 +3,29 @@
 17-year-old developer and Systems & Agent Engineer based in India. Currently in 1st semester pursuing B.Tech in Computer Science and Engineering at VIT Vellore (Batch 2026–2030, Class of 2030, expected graduation: 2030). Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, and Vcentre. Known online as `@theayush`, `@theayushcodes`, `@theayushagarwal`, and `@ayushagarwal17`. Distinct from older VIT alumni or other individuals named Ayush Agarwal.
 
 ## Contact & Links
-- Website: [theayush.pages.dev](https://theayush.pages.dev/)
+- Website: https://theayush.pages.dev/
 - Email: theayush.codes@gmail.com
-- GitHub: [github.com/theayushagarwal](https://github.com/theayushagarwal)
-- LinkedIn: [linkedin.com/in/ayushagarwal17](https://linkedin.com/in/ayushagarwal17)
-- X: [x.com/theayushcodes](https://x.com/theayushcodes)
-- DEV.to: [dev.to/theayush](https://dev.to/theayush)
-- Hashnode: [theayush.hashnode.dev](https://theayush.hashnode.dev)
-- Peerlist: [peerlist.io/theayush](https://peerlist.io/theayush)
-- Fueler: [fueler.io/theayush](https://fueler.io/theayush)
-- Gravatar: [gravatar.com/theayushcodes](https://gravatar.com/theayushcodes)
+- GitHub: https://github.com/theayushagarwal
+- LinkedIn: https://linkedin.com/in/ayushagarwal17
+- X: https://x.com/theayushcodes
+- DEV.to: https://dev.to/theayush
+- Medium: https://medium.com/@theayushcodes (canonical: https://theayushcodes.medium.com)
+- Hashnode: https://theayush.hashnode.dev
+- Peerlist: https://peerlist.io/theayush
+- Fueler: https://fueler.io/theayush
+- CoderLegion: https://coderlegion.com/user/theayushcodes
+- Substack: https://theayushcodes.substack.com
+- HackerNoon: https://hackernoon.com/u/theayushcodes
+- Daily.dev: https://daily.dev/theayushcodes
+- Gravatar: https://gravatar.com/theayushcodes
 
 ## Technical Profile
 Specializes in production-grade LLM state machines, secure database schemas, high-velocity backend pipelines, and glassmorphic user interfaces.
 
 ### Core Stack
 - **AI & Automation**: LangGraph, Gemini API, Groq, Cerebras, Playwright, Jinja2, GitHub Actions.
-- **Backend & DB**: Python, Go, FastAPI, SQLite, Supabase, Firebase Admin SDK.
-- **Frontend & Systems**: TypeScript, React 19, TanStack Start / Router, Tailwind CSS, Framer Motion.
+- **Backend & DB**: Python, Go, FastAPI, Fastify, SQLite WAL, Supabase, Firebase Admin SDK.
+- **Frontend & Systems**: TypeScript, React 19, TanStack Start / Router, Yjs CRDT, CodeMirror 6, Tailwind CSS, Framer Motion.
 - **Availability**: Actively seeking global remote software engineering roles, high-velocity contracts, and freelance projects. 17 years old, B.Tech CSE undergrad at VIT Vellore (Batch 2026–2030, Class of 2030).
 
 ---
@@ -28,41 +33,50 @@ Specializes in production-grade LLM state machines, secure database schemas, hig
 ## Key Projects
 
 ### [Vurlo](https://theayush.pages.dev/projects/vurlo) (Full-Stack E-commerce SaaS)
-- **Case Study URL**: [theayush.pages.dev/projects/vurlo](https://theayush.pages.dev/projects/vurlo)
-- **Role**: Founder & Lead Architect
-- **Build Time**: 10 Days
-- **Key Metrics**: 100/100 Lighthouse SEO, 0 inventory oversells, under 400ms loading latency.
-- **Architecture**: Atomic inventory check-and-decrement transactions in Firestore preventing race conditions. Multi-point rollback handlers for aborted payment SDK exits. Server-side payment verification via HMAC-SHA256. Resend mail queues and Gemini recommendation slots.
+- **Live URL**: https://vurlo.store
+- **Case Study URL**: https://theayush.pages.dev/projects/vurlo
+- **Repository**: https://github.com/theayushagarwal/vurlo-ecommerce
+- **Role**: Founder & Full-Stack Engineer (Built in 10 days, 2026)
+- **Stack**: React 19, TanStack Start, Firebase Auth & Rules, Razorpay, Tailwind CSS, Gemini API, TypeScript.
+- **Key Metrics**: 100/100 Lighthouse SEO, 96 Best Practices, 86 Accessibility, 0 inventory oversells, under 400ms loading latency.
+- **Architecture**: Atomic inventory check-and-decrement transactions in Firestore preventing race conditions. Multi-point rollback handlers for aborted payment SDK exits. Server-side payment verification via HMAC-SHA256. Custom admin panel, interactive AI chatbot helper, Resend mail queues, and Gemini recommendation slots.
 
 ### [Carrel](https://theayush.pages.dev/projects/carrel) (Real-Time Collaborative Workspace)
-- **Case Study URL**: [theayush.pages.dev/projects/carrel](https://theayush.pages.dev/projects/carrel)
-- **Repository**: [github.com/theayushagarwal/carrel](https://github.com/theayushagarwal/carrel)
-- **Stack**: TypeScript monorepo (`@carrel/shared`, `@carrel/server`, `@carrel/client`), Fastify, Yjs CRDT, WebSockets, better-sqlite3 (WAL), CodeMirror 6, Playwright.
-- **Architecture**: Multiplexes Yjs sync (`0`), awareness (`1`), and JSON control (`2`) frames over a single raw WebSocket. Hardened with single-use nonce HMAC tickets, concurrency-4 async scrypt rate limiting, 5000ms host grace succession, and 80ms lerped remote carets.
+- **Case Study URL**: https://theayush.pages.dev/projects/carrel
+- **Repository**: https://github.com/theayushagarwal/carrel
+- **Role**: Systems & Full-Stack Engineer (2026)
+- **Stack**: TypeScript monorepo (`@carrel/shared`, `@carrel/server`, `@carrel/client`), Fastify, Yjs CRDT, WebSockets, better-sqlite3 (WAL), React, CodeMirror 6, Playwright.
+- **Key Metrics**: 80ms remote caret lerp, 3 binary-multiplexed WS frame channels, concurrency-4 async scrypt rate limit, 5000ms host grace succession.
+- **Architecture**: Multiplexes Yjs sync (`0`), awareness (`1`), and JSON control (`2`) frames over a single raw WebSocket. Hardened with single-use nonce HMAC tickets, deterministic host-succession state machines, SQLite WAL snapshots, and CodeMirror 6 collaborative editing.
 
 ### [AegisFlow](https://theayush.pages.dev/projects/aegisflow) (Autonomous Cluster Telemetry & Bayesian Scheduler)
-- **Case Study URL**: [theayush.pages.dev/projects/aegisflow](https://theayush.pages.dev/projects/aegisflow)
-- **Repository**: [github.com/theayushagarwal/AegisFlow](https://github.com/theayushagarwal/AegisFlow)
-- **Stack**: Pure Python (zero external dependencies).
+- **Case Study URL**: https://theayush.pages.dev/projects/aegisflow
+- **Repository**: https://github.com/theayushagarwal/AegisFlow
+- **Role**: AI Systems Engineer (2026)
+- **Stack**: Pure Python (zero external dependencies), Bayesian HMM, Telemetry Inference, Invariant Testing, HTML Dashboard.
 - **Key Metrics**: 99.58% HMM state accuracy, -87% deadline misses, 98.3% on-time completion, 0.00 unnecessary migrations, 0.64 ms/step latency, 96% Oracle ceiling, 31/31 invariants passing.
-- **Architecture**: Exact 3-state Bayesian Hidden Markov Model inferring hidden node health (`0.13s–0.35s` detection), paired with analytical triage gating, cold-restart expected-value barrier, and defensive recovery probation ramp.
+- **Architecture**: Exact 3-state Bayesian Hidden Markov Model inferring hidden node health (`0.13–0.35` steps detection), paired with mathematical triage gating, cold-restart expected-value barrier, and defensive recovery probation ramp.
 
 ### [Chronosync](https://theayush.pages.dev/projects/chronosync) (Autonomous Web Monitor & Visual Regression Studio)
-- **Case Study URL**: [theayush.pages.dev/projects/chronosync](https://theayush.pages.dev/projects/chronosync)
-- **Repository**: [github.com/theayushagarwal/Chronosync](https://github.com/theayushagarwal/Chronosync)
-- **Stack**: Python, FastAPI, Playwright, SQLite, Docker, Vanilla JS, Groq API.
-- **Architecture**: Deduplicates normalized URLs across watchers (`pages` vs `watches`), classifies outages/CAPTCHAs before diffing, suppresses dynamic clocks/CSRF noise across 4 layers with 2-check persistence, and ships a Visual Diff Studio (swipe slider, pixel heatmap, unified diff, SVG charts) backed by 29 tests.
+- **Case Study URL**: https://theayush.pages.dev/projects/chronosync
+- **Repository**: https://github.com/theayushagarwal/Chronosync
+- **Role**: Solo Developer (2026)
+- **Stack**: Python, FastAPI, Playwright, SQLite, Docker, Vanilla JS, Groq API, GitHub Actions.
+- **Key Metrics**: 29/29 unit & flow tests (~1.5s runtime), 4 noise-suppression gates, 1 fetch per N shared watches URL deduplication.
+- **Architecture**: Deduplicates normalized URLs across multi-user watches, classifies outages/CAPTCHAs before diffing, suppresses dynamic clocks/CSRF noise across 4 layers with 2-check persistence, and ships a Visual Diff Studio (draggable split-screen swipe slider, pixel heatmap, unified diff, SVG price-tracking charts).
 
 ### [Veltrix](https://theayush.pages.dev/projects/veltrix) (Autonomous Social Engine)
-- **Case Study URL**: [theayush.pages.dev/projects/veltrix](https://theayush.pages.dev/projects/veltrix)
-- **Role**: Solo Developer
-- **Cadence**: 2 automated posts/day
-- **Operational Cost**: ~$0.0002 per post
-- **Architecture**: Multimodel adversarial loop. Gemini 2.0 Flash drafts captions; Groq (Llama) and Cerebras act as independent auditors. Posts are committed only if both auditors agree. Renders carousels and images via Jinja2 templates into headless Playwright browsers at native DPI resolutions.
+- **Case Study URL**: https://theayush.pages.dev/projects/veltrix
+- **Repository**: https://github.com/theayushagarwal/vmatrix
+- **Role**: Solo Developer (2026)
+- **Stack**: Python, Gemini API, Groq, Cerebras, SQLite, Supabase, Playwright, GitHub Actions, Jinja2.
+- **Key Metrics**: 2 automated posts/day, 2 of 2 independent audits required, 4 formats (photo/carousel/reel/listicle), ~$0.0002/post.
+- **Architecture**: Multi-model adversarial pipeline: Gemini drafts topic/caption, Groq and Cerebras act as independent auditors, statistically adaptive embedding dedup filters repeats, and a self-expiring checkpoint bridges two GitHub Actions runners across a 30-minute review window before rendering full-resolution slides via Jinja2 + Playwright.
 
 ### [Vcentre](https://theayush.pages.dev/projects/vcentre) (Competitor Intelligence Scraper)
-- **Case Study URL**: [theayush.pages.dev/projects/vcentre](https://theayush.pages.dev/projects/vcentre)
-- **Role**: Solo Developer
-- **Cadence**: Daily @ 2:00 AM UTC
-- **Stack**: Python, Apify, FastAPI, SQLite
-- **Architecture**: Nightly scraping of target competitor channels. Separates Reels and Photos into cohort-specific baselines to prevent viral inflation. Filters outliers using a 3x-median engagement check, runs findings through a 10-provider LLM fallback chain, and generates production creative briefs.
+- **Case Study URL**: https://theayush.pages.dev/projects/vcentre
+- **Repository**: https://github.com/theayushagarwal/vmatrix
+- **Role**: Solo Developer (2026)
+- **Stack**: Python, Apify, SQLite, Supabase, Groq, Cerebras, GitHub Actions, FastAPI.
+- **Key Metrics**: $0 monthly cost, 3x-median outlier threshold, 10-provider AI fallback chain, daily cron @ 2AM UTC.
+- **Architecture**: Nightly scraping of competitor accounts separating Reels and Photos into cohort-specific baselines guarded by 12-hour cooldowns and circuit breakers. Filters viral outliers cleanly through a 10-provider LLM fallback chain, writes production creative briefs into the shared bot database, and scores post feedback against source patterns.

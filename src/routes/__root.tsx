@@ -12,6 +12,12 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { initAudioOnFirstInteraction } from "../lib/sound";
+import {
+  getProjectSlug,
+  PLATFORM_PROFILES,
+  PORTFOLIO_ORIGIN,
+  PROJECTS,
+} from "../lib/site-data";
 
 function NotFoundComponent() {
   return (
@@ -186,19 +192,27 @@ const PERSON_JSON_LD = JSON.stringify({
     "AI Agents",
     "Systems Engineering",
     "Large Language Models",
+    "Distributed Systems",
+    "Yjs CRDT",
+    "Bayesian Hidden Markov Models",
+    "Visual Regression Testing",
     "Python",
     "TypeScript",
     "React",
     "TanStack Start",
+    "Fastify",
+    "FastAPI",
+    "Playwright",
     "Database Security",
     "Web Scraping",
+    "Cloudflare Pages",
   ],
   hasOccupation: {
     "@type": "Occupation",
     name: "Systems & Agent Engineer",
     description:
       "Designing and deploying production-grade AI systems, e-commerce engines, and web architectures globally.",
-    skills: "Python, TypeScript, React, Go, SQL",
+    skills: "Python, TypeScript, React, Fastify, FastAPI, Playwright, SQL",
     occupationLocation: {
       "@type": "AdministrativeArea",
       name: "Remote / Global",
@@ -222,20 +236,10 @@ const PERSON_JSON_LD = JSON.stringify({
       addressCountry: "IN",
     },
   },
-  url: "https://theayush.pages.dev",
+  url: PORTFOLIO_ORIGIN,
   sameAs: [
-    "https://github.com/theayushagarwal",
-    "https://linkedin.com/in/ayushagarwal17",
-    "https://x.com/theayushcodes",
-    "https://dev.to/theayush",
-    "https://theayush.hashnode.dev",
-    "https://peerlist.io/theayush",
-    "https://fueler.io/theayush",
-    "https://theayushcodes.substack.com",
-    "https://hackernoon.com/u/theayushcodes",
-    "https://coderlegion.com/user/theayushcodes",
-    "https://daily.dev/theayushcodes",
-    "https://gravatar.com/theayushcodes",
+    ...PLATFORM_PROFILES.map((item) => item.href),
+    "https://theayushcodes.medium.com",
   ],
 });
 
@@ -261,7 +265,7 @@ const PROFILE_PAGE_JSON_LD = JSON.stringify({
     "@id": "https://theayush.pages.dev/#person",
   },
   dateCreated: "2026-07-01T00:00:00Z",
-  dateModified: "2026-11-29T00:00:00Z",
+  dateModified: "2026-12-04T00:00:00Z",
 });
 
 const ITEM_LIST_JSON_LD = JSON.stringify({
@@ -269,56 +273,38 @@ const ITEM_LIST_JSON_LD = JSON.stringify({
   "@type": "ItemList",
   "@id": "https://theayush.pages.dev/#projects-itemlist",
   name: "Selected Work & Production Systems by Ayush Agarwal",
-  itemListElement: [
-    {
+  itemListElement: PROJECTS.map((project, idx) => {
+    const slug = getProjectSlug(project.name);
+    const caseStudyUrl = `${PORTFOLIO_ORIGIN}/projects/${slug}`;
+    return {
       "@type": "ListItem",
-      position: 1,
-      name: "Vurlo",
-      url: "https://theayush.pages.dev/projects/vurlo",
-      description:
-        "A production-grade e-commerce SaaS platform solo-built in 10 days with atomic stock transaction locking and 100/100 Lighthouse SEO.",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Carrel",
-      url: "https://theayush.pages.dev/projects/carrel",
-      description:
-        "Real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL, HMAC tickets, and CodeMirror 6.",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "AegisFlow",
-      url: "https://theayush.pages.dev/projects/aegisflow",
-      description:
-        "Zero-dependency pure Python Bayesian HMM cluster scheduler achieving 99.58% node health accuracy, 87% fewer deadline misses, and 0.64 ms/step latency.",
-    },
-    {
-      "@type": "ListItem",
-      position: 4,
-      name: "Chronosync",
-      url: "https://theayush.pages.dev/projects/chronosync",
-      description:
-        "Autonomous FastAPI and Playwright web monitor and visual regression Diff Studio with URL deduplication and 4-layer noise suppression.",
-    },
-    {
-      "@type": "ListItem",
-      position: 5,
-      name: "Veltrix",
-      url: "https://theayush.pages.dev/projects/veltrix",
-      description:
-        "An autonomous Instagram publishing engine orchestrating 18 active API keys across 18 AI agents with multi-model adversarial consensus.",
-    },
-    {
-      "@type": "ListItem",
-      position: 6,
-      name: "Vcentre",
-      url: "https://theayush.pages.dev/projects/vcentre",
-      description:
-        "Nightly competitor intelligence scraper using a 10-provider LLM fallback chain and cohort baseline analytics.",
-    },
-  ],
+      position: idx + 1,
+      name: project.name,
+      url: caseStudyUrl,
+      description: project.tagline,
+      item: {
+        "@type": "SoftwareApplication",
+        name: project.name,
+        applicationCategory:
+          project.name === "Vurlo" ? "BusinessApplication" : "DeveloperApplication",
+        operatingSystem: "Web, Cross-Platform",
+        abstract: project.tagline,
+        description: project.summary,
+        url: project.href || caseStudyUrl,
+        mainEntityOfPage: caseStudyUrl,
+        ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
+        ...(project.image ? { image: `${PORTFOLIO_ORIGIN}${project.image}` } : {}),
+        datePublished: project.year,
+        keywords: project.stack.join(", "),
+        author: { "@id": `${PORTFOLIO_ORIGIN}/#person` },
+        additionalProperty: project.metrics.map((metric) => ({
+          "@type": "PropertyValue",
+          name: metric.k,
+          value: metric.v,
+        })),
+      },
+    };
+  }),
 });
 
 function RootShell({ children }: { children: ReactNode }) {

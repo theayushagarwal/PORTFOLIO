@@ -32,6 +32,34 @@ export const PROFILE = {
   },
 } as const;
 
+export type PlatformProfile = {
+  label: string;
+  href: string;
+  category: "core" | "writing";
+};
+
+export const PLATFORM_PROFILES: PlatformProfile[] = [
+  { label: "GitHub", href: "https://github.com/theayushagarwal", category: "core" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/ayushagarwal17", category: "core" },
+  { label: "X", href: "https://x.com/theayushcodes", category: "core" },
+  { label: "DEV.to", href: "https://dev.to/theayush", category: "writing" },
+  { label: "Medium", href: "https://medium.com/@theayushcodes", category: "writing" },
+  { label: "Hashnode", href: "https://theayush.hashnode.dev", category: "writing" },
+  { label: "Peerlist", href: "https://peerlist.io/theayush", category: "writing" },
+  { label: "Fueler", href: "https://fueler.io/theayush", category: "writing" },
+  { label: "CoderLegion", href: "https://coderlegion.com/user/theayushcodes", category: "writing" },
+  { label: "Substack", href: "https://theayushcodes.substack.com", category: "writing" },
+  { label: "HackerNoon", href: "https://hackernoon.com/u/theayushcodes", category: "writing" },
+  { label: "Daily.dev", href: "https://daily.dev/theayushcodes", category: "writing" },
+  { label: "Gravatar", href: "https://gravatar.com/theayushcodes", category: "writing" },
+];
+
+export const PORTFOLIO_ORIGIN = "https://theayush.pages.dev";
+
+export function getProjectSlug(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
 export const HERO_STATS = [
   { k: "Infra cost", v: "₹0" },
   { k: "Lighthouse Score", v: "100" },

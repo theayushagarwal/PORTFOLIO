@@ -1,6 +1,6 @@
 import { ArrowUpRight, FileText, Github, Linkedin, Mail, Twitter } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { PROFILE } from "@/lib/site-data";
+import { PLATFORM_PROFILES, PROFILE } from "@/lib/site-data";
 
 const SOCIAL_LINKS = [
   { icon: Mail, label: "Email", href: `mailto:${PROFILE.email}` },
@@ -10,14 +10,7 @@ const SOCIAL_LINKS = [
   { icon: FileText, label: "Résumé", href: PROFILE.socials.resume },
 ];
 
-const WRITING_LINKS = [
-  { label: "DEV.to", href: "https://dev.to/theayush" },
-  { label: "Hashnode", href: "https://theayush.hashnode.dev" },
-  { label: "Peerlist", href: "https://peerlist.io/theayush" },
-  { label: "Fueler", href: "https://fueler.io/theayush" },
-  { label: "Substack", href: "https://theayushcodes.substack.com" },
-  { label: "HackerNoon", href: "https://hackernoon.com/u/theayushcodes" },
-];
+const WRITING_LINKS = PLATFORM_PROFILES.filter((item) => item.category === "writing");
 
 export function Contact() {
   return (
