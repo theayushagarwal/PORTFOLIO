@@ -39,16 +39,11 @@ export const ITEM_LIST_JSON_LD = JSON.stringify({
         description: project.summary,
         url: project.href || caseStudyUrl,
         mainEntityOfPage: caseStudyUrl,
-        ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
+        ...(project.repoUrl ? { sameAs: project.repoUrl } : {}),
         ...(project.image ? { image: `${PORTFOLIO_ORIGIN}${project.image}` } : {}),
         datePublished: project.year,
         keywords: project.stack.join(", "),
         author: { "@id": `${PORTFOLIO_ORIGIN}/#person` },
-        additionalProperty: project.metrics.map((metric) => ({
-          "@type": "PropertyValue",
-          name: metric.k,
-          value: metric.v,
-        })),
       },
     };
   }),

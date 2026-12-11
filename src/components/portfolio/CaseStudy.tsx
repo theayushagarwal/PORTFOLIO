@@ -220,6 +220,9 @@ export function CaseStudy({ project }: { project: Project }) {
         <section className="cs-section" aria-labelledby="overview-h">
           <h2 id="overview-h">Overview</h2>
           <div className="prose">
+            <p className="cs-byline">
+              {project.name} was designed and built by Ayush Agarwal, a B.Tech CSE student at VIT Vellore (Class of 2030). Role: {project.role}, {project.year}.
+            </p>
             <p>{project.summary}</p>
             <dl className="work-facts">
               {project.metrics.map((m) => (
