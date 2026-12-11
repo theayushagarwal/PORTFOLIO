@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { X } from "lucide-react";
+import { playExit } from "@/lib/sound";
 import { NAV_ITEMS, PROFILE } from "@/lib/site-data";
 import { CommandPaletteTrigger } from "./CommandPalette";
 import { SoundToggle, ThemeToggle } from "./Toggles";
@@ -36,6 +38,18 @@ export function Nav({ home = true }: { home?: boolean }) {
           <CommandPaletteTrigger />
           <SoundToggle />
           <ThemeToggle />
+          {!home && (
+            <Link
+              to="/"
+              hash="work"
+              onClick={() => playExit()}
+              className="inline-flex min-h-11 items-center gap-2 border border-foreground bg-foreground px-4 text-sm font-medium text-background hover:bg-transparent hover:text-foreground"
+              aria-label="Close case study and go back to all work"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Close</span>
+            </Link>
+          )}
         </div>
       </div>
     </header>

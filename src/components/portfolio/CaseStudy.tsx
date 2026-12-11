@@ -14,40 +14,55 @@ const pt = (x: number, y: number, h: number) => {
   return `${r(a)} ${r(b)}`;
 };
 
+const short = (t: string, n = 30) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
+
 /**
- * The system's architecture as an exploded isometric stack. Static SVG, so it costs no script and
- * is in the HTML. The list beside it carries the words; the stack shows which layer is in focus.
+ * The system's architecture as an exploded isometric stack: each slab carries its number and name
+ * on a leader line to the right. Static SVG, so it costs no script and is in the HTML.
  */
-function ArchitectureStack({ count, active, onPick }: { count: number; active: number; onPick: (i: number) => void }) {
+function ArchitectureStack({ labels, active, onPick }: { labels: string[]; active: number; onPick: (i: number) => void }) {
+  const count = labels.length;
   const SLAB = 0.32;
-  const GAP = 0.42;
+  const GAP = 0.5;
   const W = 3;
+  const FONT = 0.3;
   const total = count * SLAB + (count - 1) * GAP;
   const [minX] = iso(0, W, 0);
   const [maxX] = iso(W, 0, 0);
   const top = iso(0, 0, total)[1];
   const bottom = iso(W, W, 0)[1];
-  const pad = 0.6;
+  const pad = 0.5;
+  const longest = Math.max(...labels.map((l) => short(l).length + 4));
+  const textW = 0.9 + longest * FONT * 0.6;
+  const slabs = Array.from({ length: count }, (_, k) => {
+    // First item in the list is the top of the stack.
+    const i = count - 1 - k;
+    const zb = k * (SLAB + GAP);
+    return { i, zb, zt: zb + SLAB };
+  });
   return (
     <svg
       className="arch-svg"
-      viewBox={`${r(minX - pad)} ${r(top - pad)} ${r(maxX - minX + 2 * pad + 1.2)} ${r(bottom - top + 2 * pad)}`}
+      viewBox={`${r(minX - pad)} ${r(top - pad)} ${r(maxX - minX + 2 * pad + textW)} ${r(bottom - top + 2 * pad)}`}
+      style={{ fontSize: FONT }}
       aria-hidden="true"
     >
-      {Array.from({ length: count }, (_, k) => {
-        // First item in the list is the top of the stack.
-        const i = count - 1 - k;
-        const zb = k * (SLAB + GAP);
-        const zt = zb + SLAB;
-        const on = i === active;
-        const [nx, ny] = iso(W, W / 2, zb + SLAB / 2);
+      {slabs.map(({ i, zb, zt }) => (
+        <g key={i} className={i === active ? "arch-slab is-on" : "arch-slab"} onClick={() => onPick(i)}>
+          <path className="s1" d={`M${pt(0, W, zt)}L${pt(W, W, zt)}L${pt(W, W, zb)}L${pt(0, W, zb)}Z`} />
+          <path className="s2" d={`M${pt(W, 0, zt)}L${pt(W, W, zt)}L${pt(W, W, zb)}L${pt(W, 0, zb)}Z`} />
+          <path className="top" d={`M${pt(0, 0, zt)}L${pt(W, 0, zt)}L${pt(W, W, zt)}L${pt(0, W, zt)}Z`} />
+        </g>
+      ))}
+      {slabs.map(({ i, zb }) => {
+        // Leader from the slab's right-hand corner out to its label.
+        const [ax, ay] = iso(W, 0, zb + 0.16);
+        const lx = maxX + 0.35;
         return (
-          <g key={i} className={on ? "arch-slab is-on" : "arch-slab"} onClick={() => onPick(i)}>
-            <path className="s1" d={`M${pt(0, W, zt)}L${pt(W, W, zt)}L${pt(W, W, zb)}L${pt(0, W, zb)}Z`} />
-            <path className="s2" d={`M${pt(W, 0, zt)}L${pt(W, W, zt)}L${pt(W, W, zb)}L${pt(W, 0, zb)}Z`} />
-            <path className="top" d={`M${pt(0, 0, zt)}L${pt(W, 0, zt)}L${pt(W, W, zt)}L${pt(0, W, zt)}Z`} />
-            <text x={r(nx + 0.35)} y={r(ny + 0.12)}>
-              {String(i + 1).padStart(2, "0")}
+          <g key={`l${i}`} className={i === active ? "arch-tag is-on" : "arch-tag"} onClick={() => onPick(i)}>
+            <path d={`M${r(ax)} ${r(ay)}H${r(lx)}`} />
+            <text x={r(lx + 0.15)} y={r(ay + FONT * 0.35)}>
+              {String(i + 1).padStart(2, "0")} {short(labels[i])}
             </text>
           </g>
         );
@@ -183,7 +198,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <h2 id="arch-h">Architecture, layer by layer</h2>
           <div className="arch">
             <div className="arch-stage">
-              <ArchitectureStack count={d.architecture.length} active={active} onPick={setActive} />
+              <ArchitectureStack labels={d.architecture.map((a) => a.label)} active={active} onPick={setActive} />
             </div>
             <ol className="arch-list">
               {d.architecture.map((a, i) => (

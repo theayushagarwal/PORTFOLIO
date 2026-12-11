@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MessageSquare, X, Send } from "lucide-react";
+import { Bot, X, Send } from "lucide-react";
 import { createServerFn } from "@tanstack/react-start";
 import { playTick } from "@/lib/sound";
 
@@ -383,7 +383,7 @@ export function Chatbox() {
       {isOpen ? (
         <div className="chat-panel" role="dialog" aria-label="Ask about Ayush's work">
           <div className="chat-head">
-            <span className="chat-title">Ask about my work</span>
+            <span className="chat-title">Ask my AI agent</span>
             <span className="meta">Answers come from my project notes</span>
             <button type="button" className="chat-close" aria-label="Close chat" onClick={() => setIsOpen(false)}>
               <X className="h-4 w-4" aria-hidden="true" />
@@ -437,10 +437,10 @@ export function Chatbox() {
         className="chat-toggle"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        aria-label={isOpen ? "Close chat" : "Ask about my work"}
+        aria-label={isOpen ? "Close AI chat" : "Ask AI about my work"}
       >
-        {isOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <MessageSquare className="h-5 w-5" aria-hidden="true" />}
-        <span className="chat-toggle-label">{isOpen ? "Close" : "Ask"}</span>
+        {isOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Bot className="h-5 w-5" aria-hidden="true" />}
+        <span className="chat-toggle-label">{isOpen ? "Close" : "Ask AI"}</span>
       </button>
     </div>
   );

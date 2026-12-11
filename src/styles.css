@@ -1423,7 +1423,7 @@
   }
   .arch {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: 32px;
     align-items: start;
   }
@@ -1437,7 +1437,7 @@
   .arch-svg {
     width: 100%;
     height: auto;
-    max-height: 70vh;
+    max-height: 78vh;
     display: block;
   }
   .arch-svg path {
@@ -1465,13 +1465,24 @@
   .arch-slab.is-on .s1 {
     fill: var(--signal-dark);
   }
-  .arch-svg text {
+  .arch-tag {
+    cursor: pointer;
+  }
+  .arch-tag path {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-opacity: 0.35;
+  }
+  .arch-tag text {
     font-family: var(--font-mono);
-    font-size: 0.32px;
     fill: var(--muted-foreground);
   }
-  .arch-slab.is-on text {
+  .arch-tag.is-on path {
+    stroke-opacity: 1;
+  }
+  .arch-tag.is-on text {
     fill: var(--foreground);
+    font-weight: 600;
   }
   .arch-list {
     list-style: none;
@@ -1687,11 +1698,11 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 48px;
-    padding: 0 18px;
-    background: var(--foreground);
-    color: var(--background);
-    border: 1px solid var(--foreground);
+    min-height: 52px;
+    padding: 0 20px 0 16px;
+    background: var(--signal);
+    color: var(--on-signal);
+    border: 1px solid var(--rule-strong);
     font-size: 15px;
     font-weight: 500;
     cursor: pointer;
