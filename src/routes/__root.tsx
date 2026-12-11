@@ -265,7 +265,7 @@ const PROFILE_PAGE_JSON_LD = JSON.stringify({
     "@id": "https://theayush.pages.dev/#person",
   },
   dateCreated: "2026-07-01T00:00:00Z",
-  dateModified: "2026-12-04T00:00:00Z",
+  dateModified: "2026-12-11T00:00:00Z",
 });
 
 const ITEM_LIST_JSON_LD = JSON.stringify({
