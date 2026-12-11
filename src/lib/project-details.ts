@@ -120,7 +120,7 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
       resultStats: [
         { label: "Stock leaks in prod", value: "0" },
         { label: "Failed checkout recoveries", value: "100%" },
-        { label: "Lighthouse perf", value: "98 / 100" },
+        { label: "Lighthouse SEO", value: "100" },
         { label: "Initial bundle size", value: "-45%" },
       ],
     },
@@ -335,12 +335,6 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
           "Gemini recommendations, Resend emails, image pipeline, manualChunks split, sitemap gen before deploy.",
       },
     ],
-    lighthouse: {
-      performance: 98,
-      accessibility: 100,
-      bestPractices: 96,
-      seo: 100,
-    },
     decisions: [
       {
         tech: "TanStack Start / Router",

@@ -17,7 +17,7 @@ Engineering Philosophy:
 Key Stats & Outcomes:
 - Shipped 6 production & systems engineering projects (first 3 shipped solo in 30 days total in June - July 2026).
 - Portfolio infra cost: ₹0 (designed for maximum efficiency using free tiers).
-- Lighthouse performance & SEO score: 100.
+- This portfolio scores 100 for Lighthouse SEO, accessibility and best practices; performance is 93 on mobile and 99 on desktop.
 
 Key Projects:
 1. Vurlo (Live at https://vurlo.store):

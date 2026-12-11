@@ -115,8 +115,8 @@ export const PROJECTS: Project[] = [
     metrics: [
       { k: "Build Time", v: "10 days" },
       { k: "Lighthouse SEO", v: "100" },
-      { k: "Best Practices", v: "96" },
-      { k: "Accessibility", v: "86" },
+      { k: "Best Practices", v: "100" },
+      { k: "Oversold orders", v: "0" },
     ],
     href: "https://vurlo.store",
     repoUrl: "https://github.com/theayushagarwal/vurlo-ecommerce",

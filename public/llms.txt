@@ -38,7 +38,7 @@ Specializes in production-grade LLM state machines, secure database schemas, hig
 - **Repository**: https://github.com/theayushagarwal/vurlo-ecommerce
 - **Role**: Founder & Full-Stack Engineer (Built in 10 days, 2026)
 - **Stack**: React 19, TanStack Start, Firebase Auth & Rules, Razorpay, Tailwind CSS, Gemini API, TypeScript.
-- **Key Metrics**: 100/100 Lighthouse SEO, 96 Best Practices, 86 Accessibility, 0 inventory oversells, under 400ms loading latency.
+- **Key Metrics**: 100/100 Lighthouse SEO, 100 Best Practices, 0 inventory oversells, under 400ms loading latency.
 - **Architecture**: Atomic inventory check-and-decrement transactions in Firestore preventing race conditions. Multi-point rollback handlers for aborted payment SDK exits. Server-side payment verification via HMAC-SHA256. Custom admin panel, interactive AI chatbot helper, Resend mail queues, and Gemini recommendation slots.
 
 ### [Carrel](https://theayush.pages.dev/projects/carrel) (Real-Time Collaborative Workspace)
