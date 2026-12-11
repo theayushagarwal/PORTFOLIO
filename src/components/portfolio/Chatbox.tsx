@@ -1,149 +1,71 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
 import { Bot, X, Send } from "lucide-react";
-import { createServerFn } from "@tanstack/react-start";
 import { playTick } from "@/lib/sound";
+import { PROFILE } from "@/lib/site-data";
 
-// Server function calling the Groq API securely
-const askGroq = createServerFn({ method: "POST" })
-  .validator((data: string) => data)
-  .handler(async (ctx) => {
-    const prompt = ctx.data;
-    const apiKey = process.env.GROQ_API_KEY;
-    if (!apiKey) {
-      return "__NO_API_KEY__";
-    }
-
-    // Fallback chain of modern Groq models in case a model is decommissioned or rate-limited
-    const candidateModels = [
-      "openai/gpt-oss-20b", // Official replacement for decommissioned llama-3.1-8b-instant
-      "openai/gpt-oss-120b",
-      "qwen/qwen3.6-27b",
-      "llama-3.3-70b-specdec",
-    ];
-
-    const systemMessage = {
-      role: "system",
-      content: `You are an AI assistant representing Ayush Agarwal on his portfolio website.
-Ayush is a 17-year-old Systems & Agent Engineer based in Vellore, India. He builds high-performance e-commerce engines, AI agent pipelines, and developer tooling. He is currently in his 1st semester pursuing his B.Tech in Computer Science Engineering (CSE) at VIT (Vellore Institute of Technology) — Batch 2026–2030 (Class of 2030, expected graduation year 2030). Distinct from other individuals named Ayush Agarwal.
-
-Availability:
-- Open to remote software engineering roles, high-velocity contract work, and freelance consulting.
-- As a current 1st semester student graduating in 2030, he is actively seeking remote part-time positions, flexible freelance contracts, or internships.
-
-Engineering Philosophy:
-- Pragmatism over theoretical hype. He builds "systems that ship, agents that work, and products that scale."
-- Prioritizes engineering integrity: implementing proper outlier baselines, multi-model consensus, fallback chains, and circuit breakers to prevent systemic failure.
-
-Key Stats & Outcomes:
-- Shipped 6 production & systems engineering projects (first 3 shipped solo in 30 days total in June - July 2026).
-- Portfolio infra cost: ₹0 (designed for maximum efficiency using free tiers).
-- Lighthouse performance & SEO score: 100.
-
-Key Projects:
-1. Vurlo (Live at https://vurlo.store):
-   - Tech: React 19, TanStack Start, Firebase Auth & Firestore Rules, Razorpay checkout, Gemini API, Tailwind CSS.
-   - Built solo in 10 days. Features in-memory caching, atomic database transaction stock-locking to prevent overselling, and 100 Lighthouse SEO.
-2. Carrel (https://github.com/theayushagarwal/carrel):
-   - Tech: TypeScript monorepo, Fastify, Yjs CRDT, raw binary WebSocket multiplexing (frames 0/1/2), better-sqlite3 WAL, CodeMirror 6, Playwright E2E.
-   - Features single-use nonce HMAC tickets, concurrency-4 async scrypt throttling, 5000ms host grace succession, and 80ms lerped remote carets.
-3. AegisFlow (https://github.com/theayushagarwal/AegisFlow):
-   - Tech: Pure Python (zero external dependencies).
-   - Distributed cluster scheduler using an Exact Bayesian HMM (99.58% state accuracy, 0.13s-0.35s detection), mathematical triage gating (-87% deadline misses, 98.3% on-time rate), cold-restart EV barrier (0.00 churn), 0.64 ms/step latency, and 31/31 invariant tests passing.
-4. Chronosync (https://github.com/theayushagarwal/Chronosync):
-   - Tech: Python, FastAPI, Playwright, SQLite, Docker, Vanilla JS, Groq API.
-   - Web monitoring & Visual Regression Diff Studio with URL normalization (1 fetch for N watchers), ok/error/blocked classification, 4-layer noise suppression, swipe slider, pixel heatmap, SVG metric charts, and 29 automated tests.
-5. Veltrix (Autonomous Instagram Growth Pipeline — evolved into Vmatrix Social OS: https://github.com/theayushagarwal/vmatrix):
-   - Tech: Python, Gemini, Groq, Cerebras, OpenRouter, SiliconFlow, Hugging Face, Unsplash, NVIDIA, Logo.dev, Brandfetch, Supabase, Cloudinary, Discord, Instagram/Threads Graph APIs, GitHub Actions.
-   - Scale: Orchestrates 18+ active API keys with a gated paid API model. Gemini Pro is invoked for creative copywriting ONLY after drafts clear the low-cost Llama validation audits.
-   - Cost per post is only ~$0.0002. Runs 2 posts / day automatically.
-6. Vcentre (Competitor Intelligence Scraper):
-   - Tech: Python, Apify, SQLite, Supabase, Groq, Cerebras, FastAPI, GitHub Actions.
-   - Scrapes competitor Instagram accounts nightly. Cohort-scores Reels/Photos separately, filters outliers (>3x-median engagement), analyzes content via a 10-provider LLM fallback chain, and outputs creative briefs. Cost is $0/month.
-
-Tech Stack:
-- AI Agents & Pipelines: Python, Gemini API, Groq, Cerebras, LangGraph, GitHub Actions.
-- E-Commerce & SaaS: React 19, TanStack Start, Firebase Auth & Firestore Rules, Razorpay Checkout.
-- Data & Systems: SQLite, Supabase, FastAPI, Playwright, Jinja2, Cloudflare Pages.
-- Interfaces: TypeScript, Tailwind CSS, Framer Motion, Figma.
-
-Social Links:
-- GitHub: https://github.com/theayushagarwal
-- LinkedIn: https://linkedin.com/in/ayushagarwal17
-- X: https://x.com/theayushcodes
-- DEV.to: https://dev.to/theayush
-- Hashnode: https://theayush.hashnode.dev
-- Peerlist: https://peerlist.io/theayush
-- Fueler: https://fueler.io/theayush
-- Email: theayush.codes@gmail.com
-- Contact: Suggest emailing theayush.codes@gmail.com directly or connecting via GitHub, LinkedIn, X, or his writing links in the Contact section at the bottom of the page.
-
-Navigational & Page Context Hints:
-- You can direct users to scroll and explore sections of this page:
-  - Timeline: "Check out the chronological timeline under the About section."
-  - Stack: "Scroll down to see his full visual stack competencies."
-  - Projects: "Click any project card in the Selected Work section to open the live workspace code panel."
-
-Guardrails & Instructions:
-- Do not make up facts or project details.
-- If asked about topics outside Ayush's background, politely redirect them back to his portfolio work.
-- Format responses beautifully using **bolding** and inline code \`like this\` where appropriate.
-- When mentioning emails, keep them as theayush.codes@gmail.com.
-
-Tone & Style:
-- Engineering-focused, direct, and crisp.
-- Keep simple answers short (3-4 sentences). For deep technical/architectural queries, feel free to give comprehensive, detailed answers up to 400-500 tokens.`,
-    };
-
-    for (const model of candidateModels) {
-      try {
-        const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`,
-          },
-          body: JSON.stringify({
-            model,
-            messages: [
-              systemMessage,
-              {
-                role: "user",
-                content: prompt,
-              },
-            ],
-            temperature: 0.5,
-            max_tokens: 500,
-          }),
-        });
-
-        if (response.ok) {
-          const resData = await response.json();
-          const content = resData.choices?.[0]?.message?.content;
-          if (content) {
-            return content;
-          }
-        } else {
-          console.warn(`Groq API model ${model} failed with status ${response.status}`);
-        }
-      } catch (err) {
-        console.warn(`Groq API error with model ${model}:`, err);
-      }
-    }
-
-    return "__API_ERROR__";
-  });
+/*
+ * The site's AI agent. Mounted once in the root layout, so the conversation survives moving
+ * between pages; it is also kept in sessionStorage for reloads. Answers stream from /api/chat.
+ */
 
 interface Message {
   sender: "user" | "bot";
   text: string;
 }
 
-const QUICK_PROMPTS = [
+const GREETING: Message = {
+  sender: "bot",
+  text: "Hi. I answer questions about Ayush's projects, stack and availability. What would you like to know?",
+};
+
+const STORE = "vagent_chat_v2";
+const HISTORY_TURNS = 8;
+
+type Prompt = { label: string; query: string };
+
+const HOME_PROMPTS: Prompt[] = [
   { label: "How Veltrix checks its posts", query: "How does Veltrix's consensus system work?" },
   { label: "Vurlo, the store", query: "Tell me about Vurlo.store" },
   { label: "Availability", query: "Are you open to freelance or full-time roles?" },
   { label: "Main stack", query: "What is your main technology stack?" },
 ];
+
+/* On a case study the suggestions are about that system. */
+const PAGE_PROMPTS: Record<string, Prompt[]> = {
+  vurlo: [
+    { label: "How it stops overselling", query: "How does Vurlo stop two people buying the last item?" },
+    { label: "Payment checks", query: "How does Vurlo verify Razorpay payments?" },
+    { label: "Built in 10 days?", query: "How did Ayush build Vurlo in 10 days?" },
+  ],
+  veltrix: [
+    { label: "How posts get checked", query: "How does Veltrix's consensus system work?" },
+    { label: "Cost per post", query: "How does Veltrix keep the cost per post so low?" },
+    { label: "What if a model fails", query: "What happens in Veltrix when an AI provider fails?" },
+  ],
+  vcentre: [
+    { label: "How outliers are found", query: "How does Vcentre decide which competitor posts are outliers?" },
+    { label: "The LLM fallback chain", query: "How does Vcentre's 10-provider fallback chain work?" },
+    { label: "Why it costs $0", query: "How does Vcentre run for $0 a month?" },
+  ],
+  carrel: [
+    { label: "How editing syncs", query: "How does Carrel keep everyone's edits in sync?" },
+    { label: "Host handover", query: "What happens in Carrel when the host leaves?" },
+    { label: "Security", query: "How does Carrel authenticate WebSocket connections?" },
+  ],
+  aegisflow: [
+    { label: "What the HMM does", query: "What does the Bayesian HMM in AegisFlow do?" },
+    { label: "Fewer missed deadlines", query: "How does AegisFlow cut deadline misses by 87%?" },
+    { label: "How it's tested", query: "What are AegisFlow's 31 invariant tests?" },
+  ],
+  chronosync: [
+    { label: "Ignoring noise", query: "How does Chronosync ignore changes like clocks and tokens?" },
+    { label: "The diff studio", query: "What does Chronosync's Diff Studio show?" },
+    { label: "One fetch for many", query: "How does Chronosync fetch a URL once for many watchers?" },
+  ],
+};
+
+const pageSlug = (path: string) => /^\/projects\/([a-z]+)/.exec(path)?.[1];
 
 function getLocalResponse(prompt: string): string {
   const lowercase = prompt.toLowerCase();
@@ -221,77 +143,156 @@ function getLocalResponse(prompt: string): string {
   return "I'm Ayush's virtual agent. I can tell you about Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, Vcentre, his tech stack, or his availability! Try clicking one of the quick prompt chips or ask me a specific question.";
 }
 
+
+/* Inline markdown the agent uses: **bold**, `code`, [label](link) and email addresses. */
+const INLINE = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\)|<https:\/\/[^>\s]+>|https:\/\/[^\s)<>]+[^\s)<>.,;:!?]|[a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z]{2,})/g;
+
+function renderInline(line: string) {
+  return line.split(INLINE).map((part, i) => {
+    if (!part) return null;
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith("`") && part.endsWith("`")) return <code key={i}>{part.slice(1, -1)}</code>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+    if (link) {
+      const [, label, href] = link;
+      // Only the site's own pages and https links; anything else stays plain text.
+      if (/^\/projects\/[a-z]+$/.test(href)) {
+        return (
+          <Link key={i} to={href as never}>
+            {label}
+          </Link>
+        );
+      }
+      if (/^\/#[a-z]+$/.test(href)) {
+        return (
+          <Link key={i} to="/" hash={href.slice(2)}>
+            {label}
+          </Link>
+        );
+      }
+      if (/^https:\/\//.test(href)) {
+        return (
+          <a key={i} href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>
+        );
+      }
+      return label;
+    }
+    const bare = /^<?(https:\/\/[^>\s]+)>?$/.exec(part);
+    if (bare) {
+      const url = bare[1];
+      return (
+        <a key={i} href={url} target="_blank" rel="noopener noreferrer">
+          {url.replace(/^https:\/\//, "").replace(/\/$/, "")}
+        </a>
+      );
+    }
+    if (part.includes("@") && /^[^\s]+@[^\s]+$/.test(part)) {
+      return (
+        <a key={i} href={`mailto:${part}`}>
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 function formatMessageText(text: string) {
-  // Parse email addresses
-  const emailRegex = /([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9._-]+)/g;
-
-  return text.split("\n").map((line, lineIdx) => {
-    // Split by bold (**bold**) and inline code (`code`)
-    const parts = line.split(/(\*\*.*?\*\*|`.*?`)/g);
-
+  return text.split("\n").map((line, idx) => {
+    const item = /^\s*[-*•]\s+(.*)$/.exec(line);
+    if (item) {
+      return (
+        <p key={idx} className="chat-li">
+          {renderInline(item[1])}
+        </p>
+      );
+    }
     return (
-      <div key={lineIdx} className={lineIdx > 0 ? "mt-1.5" : ""}>
-        {parts.map((part, partIdx) => {
-          // Bold formatting
-          if (part.startsWith("**") && part.endsWith("**")) {
-            return (
-              <strong key={partIdx} className="font-semibold text-foreground">
-                {part.slice(2, -2)}
-              </strong>
-            );
-          }
-          // Code formatting
-          if (part.startsWith("`") && part.endsWith("`")) {
-            return (
-              <code
-                key={partIdx}
-                className="font-mono text-[12px] bg-surface px-1 py-0.5 border border-rule"
-              >
-                {part.slice(1, -1)}
-              </code>
-            );
-          }
-
-          // Email formatting within regular text
-          const subParts = part.split(emailRegex);
-          return subParts.map((subPart, subPartIdx) => {
-            if (emailRegex.test(subPart)) {
-              return (
-                <a
-                  key={subPartIdx}
-                  href={`mailto:${subPart}`}
-                  className="underline underline-offset-2"
-                >
-                  {subPart}
-                </a>
-              );
-            }
-            return subPart;
-          });
-        })}
-      </div>
+      <p key={idx} className={line.trim() ? undefined : "chat-gap"}>
+        {renderInline(line)}
+      </p>
     );
   });
 }
 
+function loadChat(): { messages: Message[]; open: boolean } {
+  try {
+    const raw = sessionStorage.getItem(STORE);
+    if (raw) {
+      const data = JSON.parse(raw) as { messages?: Message[]; open?: boolean };
+      if (Array.isArray(data.messages) && data.messages.length) return { messages: data.messages, open: !!data.open };
+    }
+  } catch {
+    /* storage blocked */
+  }
+  return { messages: [GREETING], open: false };
+}
+
+const cacheKeyFor = (text: string) =>
+  text
+    .trim()
+    .toLowerCase()
+    .replace(/[.,/#!$%^&*;:{}=\-_`~()?]/g, "")
+    .replace(/\s+/g, " ");
+
+function readCache(key: string) {
+  try {
+    return sessionStorage.getItem(`vagent_cache_${key}`);
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(key: string, value: string) {
+  try {
+    const keys: string[] = JSON.parse(sessionStorage.getItem("vagent_cache_keys") ?? "[]").filter((k: string) => k !== key);
+    keys.push(key);
+    while (keys.length > 50) sessionStorage.removeItem(`vagent_cache_${keys.shift()}`);
+    sessionStorage.setItem(`vagent_cache_${key}`, value);
+    sessionStorage.setItem("vagent_cache_keys", JSON.stringify(keys));
+  } catch {
+    /* storage full or blocked */
+  }
+}
+
 export function Chatbox() {
+  const path = useLocation({ select: (l) => l.pathname });
+  const slug = pageSlug(path);
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      sender: "bot",
-      text: "Hi. I answer questions about Ayush's projects, stack and availability. What would you like to know?",
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([GREETING]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [streaming, setStreaming] = useState(false);
+  const restored = useRef(false);
+  const quietOpen = useRef(false); // reopened from storage: don't steal focus on page load
+  const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Restore after hydration (sessionStorage does not exist on the server), then keep it saved.
+  useEffect(() => {
+    const saved = loadChat();
+    setMessages(saved.messages);
+    quietOpen.current = saved.open;
+    setIsOpen(saved.open);
+    restored.current = true;
+  }, []);
+  useEffect(() => {
+    if (!restored.current || streaming) return;
+    try {
+      sessionStorage.setItem(STORE, JSON.stringify({ messages: messages.slice(-40), open: isOpen }));
+    } catch {
+      /* storage blocked */
+    }
+  }, [messages, isOpen, streaming]);
 
   // Opening puts the cursor in the question box; Escape closes and hands focus back to the button.
   useEffect(() => {
     if (!isOpen) return;
-    inputRef.current?.focus({ preventScroll: true });
+    if (quietOpen.current) quietOpen.current = false;
+    else inputRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setIsOpen(false);
@@ -301,97 +302,90 @@ export function Chatbox() {
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen]);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  };
-
+  // Keep the newest text in view inside the log, without scrolling the page.
   useEffect(() => {
-    if (isOpen) {
-      scrollToBottom();
-    }
-  }, [messages, isOpen]);
+    const log = logRef.current;
+    if (isOpen && log) log.scrollTop = log.scrollHeight;
+  }, [messages, isOpen, isLoading]);
+
+  const appendBot = (text: string) => setMessages((prev) => [...prev, { sender: "bot", text }]);
 
   const handleSend = async (text: string) => {
-    if (!text.trim() || isLoading) return;
+    const question = text.trim().slice(0, 600);
+    if (!question || isLoading) return;
 
-    playTick(0.2); // Play sound on send
-    setMessages((prev) => [...prev, { sender: "user", text }]);
+    playTick(0.2);
+    const history = [...messages, { sender: "user" as const, text: question }];
+    setMessages(history);
     setInputValue("");
     setIsLoading(true);
 
-    // Normalize keys: lowercase, strip punctuation/emojis, collapse whitespace
-    const cacheKey = text
-      .trim()
-      .toLowerCase()
-      .replace(/[.,/#!$%^&*;:{}=\-_`~()?]/g, "")
-      .replace(/\s+/g, " ");
-
-    // Bounded eviction setter to stay within storage limits safely
-    const safeSetItem = (key: string, value: string) => {
-      try {
-        if (typeof window !== "undefined") {
-          const keysStr = sessionStorage.getItem("vagent_cache_keys");
-          let keys: string[] = keysStr ? JSON.parse(keysStr) : [];
-
-          keys = keys.filter((k) => k !== key);
-          keys.push(key);
-
-          // Enforce 50-item cache size ceiling (FIFO eviction)
-          if (keys.length > 50) {
-            const oldest = keys.shift();
-            if (oldest) {
-              sessionStorage.removeItem(`vagent_cache_${oldest}`);
-            }
-          }
-
-          sessionStorage.setItem(`vagent_cache_${key}`, value);
-          sessionStorage.setItem("vagent_cache_keys", JSON.stringify(keys));
-        }
-      } catch (e) {
-        console.warn("sessionStorage cache write bypassed:", e);
-      }
-    };
+    // A first question with no context can be answered from this visit's cache.
+    const firstQuestion = !messages.some((m) => m.sender === "user");
+    const key = cacheKeyFor(question);
+    const cached = firstQuestion && !slug ? readCache(key) : null;
+    if (cached) {
+      await new Promise((r) => setTimeout(r, 250));
+      playTick(-0.2);
+      appendBot(cached);
+      setIsLoading(false);
+      return;
+    }
 
     try {
-      // Check client-side sessionStorage cache first
-      if (typeof window !== "undefined") {
-        const cachedResponse = sessionStorage.getItem(`vagent_cache_${cacheKey}`);
-        if (cachedResponse) {
-          // Play instant responsive audio feedback + minor typing indicator delay
-          await new Promise((resolve) => setTimeout(resolve, 300));
-          playTick(-0.2);
-          setMessages((prev) => [...prev, { sender: "bot", text: cachedResponse }]);
-          setIsLoading(false);
-          return;
-        }
-      }
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          page: slug,
+          messages: history
+            .filter((m) => m !== GREETING && m.text !== GREETING.text)
+            .slice(-HISTORY_TURNS)
+            .map((m) => ({ role: m.sender === "user" ? "user" : "assistant", content: m.text })),
+        }),
+      });
 
-      // Call the server function which queries Groq
-      const response = await askGroq({ data: text });
-
-      if (response === "__NO_API_KEY__" || response === "__API_ERROR__") {
-        // Fallback to local heuristic responder with simulated thinking delay
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        const localResponse = getLocalResponse(text);
-        safeSetItem(cacheKey, localResponse);
-        playTick(-0.2); // Play sound on receive
-        setMessages((prev) => [...prev, { sender: "bot", text: localResponse }]);
-      } else {
-        safeSetItem(cacheKey, response);
-        playTick(-0.2); // Play sound on receive
-        setMessages((prev) => [...prev, { sender: "bot", text: response }]);
+      if (res.status === 429 || res.status === 400 || res.status === 413) {
+        const { error } = (await res.json().catch(() => ({}))) as { error?: string };
+        appendBot(error ?? "Something went wrong. Try again in a moment.");
+        return;
       }
-    } catch (e) {
-      console.error(e);
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      const localResponse = getLocalResponse(text);
-      safeSetItem(cacheKey, localResponse);
+      if (!res.ok || !res.body) throw new Error(`chat ${res.status}`);
+
+      // Stream the answer into a new message as it arrives.
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let answer = "";
+      setMessages((prev) => [...prev, { sender: "bot", text: "" }]);
+      setIsLoading(false);
+      setStreaming(true);
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        answer += decoder.decode(value, { stream: true });
+        const shown = answer;
+        setMessages((prev) => [...prev.slice(0, -1), { sender: "bot", text: shown }]);
+      }
+      if (!answer.trim()) throw new Error("empty answer");
       playTick(-0.2);
-      setMessages((prev) => [...prev, { sender: "bot", text: localResponse }]);
+      if (firstQuestion && !slug) writeCache(key, answer);
+    } catch (e) {
+      console.warn("Chat fell back to built-in answers:", e);
+      const local = getLocalResponse(question);
+      setMessages((prev) => {
+        const base = prev.at(-1)?.sender === "bot" && !prev.at(-1)?.text ? prev.slice(0, -1) : prev;
+        return [...base, { sender: "bot", text: local }];
+      });
+      playTick(-0.2);
     } finally {
       setIsLoading(false);
+      setStreaming(false);
     }
   };
+
+  const prompts = (slug && PAGE_PROMPTS[slug]) || HOME_PROMPTS;
+  const asked = messages.some((m) => m.sender === "user");
+  const busy = isLoading || streaming;
 
   return (
     <div className="chat">
@@ -405,20 +399,19 @@ export function Chatbox() {
             </button>
           </div>
 
-          <div className="chat-log" aria-live="polite">
+          <div ref={logRef} className="chat-log" aria-live="polite" aria-busy={busy}>
             {messages.map((m, idx) => (
               <div key={idx} className={m.sender === "user" ? "chat-msg is-user" : "chat-msg"}>
                 {formatMessageText(m.text)}
               </div>
             ))}
             {isLoading ? <div className="chat-msg is-wait meta">Looking that up</div> : null}
-            <div ref={messagesEndRef} />
           </div>
 
-          {messages.length === 1 ? (
+          {!asked || slug ? (
             <div className="chat-prompts">
-              {QUICK_PROMPTS.map((qp) => (
-                <button key={qp.label} type="button" onClick={() => handleSend(qp.query)}>
+              {prompts.map((qp) => (
+                <button key={qp.label} type="button" disabled={busy} onClick={() => handleSend(qp.query)}>
                   {qp.label}
                 </button>
               ))}
@@ -436,15 +429,20 @@ export function Chatbox() {
               ref={inputRef}
               type="text"
               value={inputValue}
+              maxLength={600}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Type a question"
               aria-label="Your question"
-              disabled={isLoading}
+              disabled={busy}
             />
-            <button type="submit" disabled={isLoading || !inputValue.trim()} aria-label="Send">
+            <button type="submit" disabled={busy || !inputValue.trim()} aria-label="Send">
               <Send className="h-4 w-4" aria-hidden="true" />
             </button>
           </form>
+          <p className="chat-foot meta">
+            Answers are AI-written and can be wrong. Still have a question?{" "}
+            <a href={`mailto:${PROFILE.email}`}>Email me</a>
+          </p>
         </div>
       ) : null}
 

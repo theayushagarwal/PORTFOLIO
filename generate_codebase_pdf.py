@@ -47,6 +47,10 @@ def generate_pdf():
         for file in sorted(files):
             if file in exclude_files:
                 continue
+            # Never put secrets in the PDF: .env, .env.local, .dev.vars, keys and certificates.
+            low = file.lower()
+            if low.startswith('.env') or low == '.dev.vars' or low.endswith(('.pem', '.key')) or 'secret' in low:
+                continue
             ext = os.path.splitext(file)[1].lower()
             if ext in exclude_exts:
                 continue

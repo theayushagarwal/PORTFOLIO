@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
-import { Chatbox } from "./Chatbox";
 import { iso } from "./field/model";
 import { PROJECT_DETAILS } from "@/lib/project-details";
 import { PROJECTS, getProjectSlug, type Project } from "@/lib/site-data";
@@ -371,7 +370,6 @@ export function CaseStudy({ project }: { project: Project }) {
         </nav>
       </main>
       <Footer />
-      <Chatbox />
     </div>
   );
 }

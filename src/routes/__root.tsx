@@ -329,6 +329,7 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+import { Chatbox } from "@/components/portfolio/Chatbox";
 import { CommandPalette } from "../components/portfolio/CommandPalette";
 
 function RootComponent() {
@@ -342,6 +343,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <CommandPalette />
+      <Chatbox />
     </QueryClientProvider>
   );
 }

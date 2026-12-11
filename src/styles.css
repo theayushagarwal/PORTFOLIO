@@ -663,7 +663,16 @@
     font-size: 14px;
     color: var(--muted-foreground);
     max-width: 60ch;
+  }  .hero-status.is-demo::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    background: var(--signal);
+    vertical-align: 1px;
   }
+
   /* Caption above, chips below and left-aligned, so the floating chat button never covers a chip. */
   .hero-foot {
     display: flex;
@@ -1834,6 +1843,58 @@
   .chat-form button:disabled {
     opacity: 0.35;
     cursor: not-allowed;
+  }
+  .chat-msg p {
+    margin: 0;
+  }
+  .chat-msg p + p {
+    margin-top: 6px;
+  }
+  .chat-msg p.chat-gap {
+    margin-top: 0;
+    height: 4px;
+  }
+  .chat-msg p.chat-li {
+    position: relative;
+    padding-left: 14px;
+  }
+  .chat-msg p.chat-li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+  }
+  .chat-msg a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .chat-msg strong {
+    font-weight: 600;
+  }
+  .chat-msg code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 0 3px;
+    border: 1px solid var(--rule);
+  }
+  .chat-prompts button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .chat-foot {
+    margin: 0;
+    padding: 8px 16px 10px;
+    border-top: 1px solid var(--rule);
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+  }
+  .chat-foot a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
 }

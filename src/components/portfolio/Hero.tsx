@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SystemsField } from "./field/SystemsField";
 import { DEFAULT_SELECTED, LINKS, MODULES, N, allConnected, buildGrid, describeDown, stackSentence } from "./field/model";
 import { playReroute, playSnap, playTick } from "@/lib/sound";
@@ -13,6 +13,74 @@ export function Hero() {
   const [explode, setExplode] = useState(false);
   const [down, setDown] = useState<ReadonlySet<number>>(() => new Set());
   const [status, setStatus] = useState(HINT);
+  const [demo, setDemo] = useState(false);
+  const touched = useRef(false);
+  const section = useRef<HTMLElement>(null);
+
+  // Any real interaction ends the self-running demo for good.
+  const touch = useCallback(() => {
+    touched.current = true;
+    setDemo(false);
+  }, []);
+
+  /*
+   * Self-running demo for visitors who never click: after a quiet spell, one link goes down,
+   * traffic reroutes, and a few seconds later it comes back. Silent, a few rounds at most, only
+   * while the hero is on screen, and never when the visitor prefers reduced motion.
+   */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = section.current;
+    if (!el) return;
+    let visible = false;
+    let timer = 0;
+    let rounds = 0;
+    const IDLE_MS = 7000;
+    const DOWN_MS = 4500;
+
+    const schedule = (fn: () => void, ms: number) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (touched.current) return;
+        if (!visible || document.hidden) {
+          schedule(fn, 1500); // wait until the hero is back in view
+          return;
+        }
+        fn();
+      }, ms);
+    };
+    const breakOne = () => {
+      const ok = LINKS.map((_, i) => i).filter((i) => allConnected(new Set([i])));
+      const li = ok[(rounds * 3 + 1) % ok.length];
+      const next = new Set([li]);
+      setDemo(true);
+      setDown(next);
+      setStatus(`Simulated outage: ${describeDown(next, GRID)}`);
+      schedule(restoreAll, DOWN_MS);
+    };
+    const restoreAll = () => {
+      rounds += 1;
+      setDown(new Set());
+      setStatus("Link restored. Click a dashed link to break one yourself.");
+      setDemo(false);
+      if (rounds < 3) schedule(breakOne, IDLE_MS + 3000);
+    };
+
+    const io = new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+    });
+    io.observe(el);
+    schedule(breakOne, IDLE_MS);
+    const stop = () => touch();
+    el.addEventListener("pointerdown", stop);
+    el.addEventListener("keydown", stop);
+    return () => {
+      window.clearTimeout(timer);
+      io.disconnect();
+      el.removeEventListener("pointerdown", stop);
+      el.removeEventListener("keydown", stop);
+    };
+  }, [touch]);
 
   const pick = useCallback((i: number) => {
     setSelected(i);
@@ -66,7 +134,7 @@ export function Hero() {
   );
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="hero wrap">
+    <section ref={section} id="top" aria-labelledby="hero-title" className="hero wrap">
       <div className="hero-copy">
         <h1 id="hero-title">I build systems that keep working when things break.</h1>
         <p className="hero-lede">
@@ -131,7 +199,7 @@ export function Hero() {
             }}
           />
         </div>
-        <p className="hero-status" aria-live="polite">
+        <p className={demo ? "hero-status is-demo" : "hero-status"} aria-live={demo ? "off" : "polite"}>
           {status}
         </p>
         <div className="hero-foot">

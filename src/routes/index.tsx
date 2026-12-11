@@ -7,7 +7,6 @@ import { Stack } from "@/components/portfolio/Stack";
 import { Faq } from "@/components/portfolio/Faq";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
-import { Chatbox } from "@/components/portfolio/Chatbox";
 import { FAQ_JSON_LD } from "@/lib/faq";
 
 export const Route = createFileRoute("/")({
@@ -58,7 +57,6 @@ function Portfolio() {
         <Contact />
       </main>
       <Footer />
-      <Chatbox />
     </div>
   );
 }
