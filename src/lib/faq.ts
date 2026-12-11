@@ -5,7 +5,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "How does Veltrix's adversarial AI consensus loop work?",
     answer:
-      "Veltrix is an autonomous pipeline that orchestrates 18+ active APIs (content channels, competitor scrapers, database logs, alerting systems). Every social post drafts through a gated validation loop: Gemini is selectively invoked as the paid copywriting model only after free/low-cost Llama audits (Groq + Cerebras) approve the draft. A statistically-adaptive embedding check prevents duplicate topics.",
+      "Veltrix is an autonomous pipeline that orchestrates 18+ active API keys (content channels, competitor scrapers, database logs, alerting systems). Every social post drafts through a gated validation loop: Gemini is selectively invoked as the paid copywriting model only after free/low-cost Llama audits (Groq + Cerebras) approve the draft. A statistically-adaptive embedding check prevents duplicate topics.",
   },
   {
     question: "What is Vcentre and how does it analyze competitor engagement?",
@@ -35,7 +35,7 @@ export const FAQS: FAQItem[] = [
   {
     question: "Is Ayush available for remote internships, freelance, or contract work?",
     answer:
-      "Yes. Ayush is a 17-year-old Systems & Agent Engineer currently in his 1st semester pursuing his B.Tech in Computer Science & Engineering (CSE) at VIT Vellore (Batch 2026–2030, Class of 2030, graduating in 2030). He is actively seeking remote part-time software engineering roles, high-velocity contracts, and freelance projects. Get in touch via the email or social links below.",
+      "Yes. Ayush is a 17-year-old Systems & Agent Engineer who started his B.Tech in Computer Science & Engineering (CSE) at VIT Vellore in 2026 (Batch 2026–2030, Class of 2030). He is actively seeking remote part-time software engineering roles, high-velocity contracts, and freelance projects. Get in touch via the email or social links below.",
   },
   {
     question: "How was the Vurlo e-commerce SaaS platform optimized for performance?",

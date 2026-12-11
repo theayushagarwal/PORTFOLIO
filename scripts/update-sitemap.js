@@ -2,27 +2,27 @@ import fs from "fs";
 import path from "path";
 
 const sitemapPath = path.resolve("public/sitemap.xml");
-const sitemapPagesPath = path.resolve("public/sitemap-pages.xml");
 const rssPath = path.resolve("public/rss.xml");
 const now = new Date();
-const currentDate = now.toISOString().split("T")[0];
 const rfcDate = now.toUTCString();
 
+// lastmod is the date each page's content last really changed (keep in step with
+// src/lib/project-dates.ts), not the build date: Google ignores a lastmod that moves on every deploy.
 const routes = [
-  { loc: "https://theayush.pages.dev/", changefreq: "weekly", priority: "1.0" },
-  { loc: "https://theayush.pages.dev/projects/vurlo", changefreq: "monthly", priority: "0.8" },
-  { loc: "https://theayush.pages.dev/projects/carrel", changefreq: "monthly", priority: "0.8" },
-  { loc: "https://theayush.pages.dev/projects/aegisflow", changefreq: "monthly", priority: "0.8" },
-  { loc: "https://theayush.pages.dev/projects/chronosync", changefreq: "monthly", priority: "0.8" },
-  { loc: "https://theayush.pages.dev/projects/veltrix", changefreq: "monthly", priority: "0.8" },
-  { loc: "https://theayush.pages.dev/projects/vcentre", changefreq: "monthly", priority: "0.8" },
+  { loc: "https://theayush.pages.dev/", changefreq: "weekly", priority: "1.0", lastmod: "2026-12-11" },
+  { loc: "https://theayush.pages.dev/projects/vurlo", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },
+  { loc: "https://theayush.pages.dev/projects/carrel", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },
+  { loc: "https://theayush.pages.dev/projects/aegisflow", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },
+  { loc: "https://theayush.pages.dev/projects/chronosync", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },
+  { loc: "https://theayush.pages.dev/projects/veltrix", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },
+  { loc: "https://theayush.pages.dev/projects/vcentre", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },
 ];
 
 const urlEntries = routes
   .map(
     (r) => `  <url>
     <loc>${r.loc}</loc>
-    <lastmod>${currentDate}</lastmod>
+    <lastmod>${r.lastmod}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`,
@@ -116,7 +116,7 @@ const rssItems = [
     imageFile: "veltrix-preview.webp",
     categories: ["Python", "AI Agents", "Multi-Model Consensus", "Playwright"],
     description:
-      "Autonomous publishing pipeline orchestrating 18+ APIs with dual independent LLM audits (Groq + Cerebras) gating Gemini copywriting, statistically adaptive embedding deduplication, and headless Playwright 4K rendering at ~$0.0002/post.",
+      "Autonomous publishing pipeline orchestrating 18+ API keys with dual independent LLM audits (Groq + Cerebras) gating Gemini copywriting, statistically adaptive embedding deduplication, and headless Playwright 4K rendering at ~$0.0002/post.",
     highlights: [
       "Adversarial dual-vendor LLM audit gate (Groq + Cerebras) before Gemini copywriting",
       "Adaptive embedding similarity deduplication & 30-minute human review checkpoint",
@@ -172,6 +172,5 @@ ${imageUrl ? `      <media:content url="${imageUrl}" medium="image" type="image/
 `;
 
 fs.writeFileSync(sitemapPath, sitemapContent, "utf8");
-fs.writeFileSync(sitemapPagesPath, sitemapContent, "utf8");
 fs.writeFileSync(rssPath, rssXml, "utf8");
-console.log(`Updated sitemap.xml, sitemap-pages.xml, and rss.xml with lastmod date: ${currentDate}`);
+console.log("Updated sitemap.xml and rss.xml");

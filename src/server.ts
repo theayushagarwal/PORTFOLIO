@@ -46,6 +46,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // One address per page: /projects/carrel/ moves permanently (301) to /projects/carrel,
+    // so search engines merge the two instead of treating the redirect as temporary.
+    const url = new URL(request.url);
+    if (url.pathname.length > 1 && url.pathname.endsWith("/") && (request.method === "GET" || request.method === "HEAD")) {
+      url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+      return Response.redirect(url.toString(), 301);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

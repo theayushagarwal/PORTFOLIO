@@ -10,15 +10,18 @@ export const Route = createFileRoute("/projects/veltrix")({
       {
         name: "description",
         content:
-          "Veltrix case study: autonomous AI publishing engine orchestrating 18 API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
+          "Veltrix case study: autonomous AI publishing engine orchestrating 18+ API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
       },
       { property: "og:title", content: "Veltrix Case Study | Ayush Agarwal" },
       {
         property: "og:description",
         content:
-          "Veltrix case study: autonomous AI publishing engine orchestrating 18 API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
+          "Veltrix case study: autonomous AI publishing engine orchestrating 18+ API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
       },
       { property: "og:type", content: "article" },
+      { property: "article:published_time", content: "2026-07-16" },
+      { property: "article:modified_time", content: "2026-12-11" },
+      { property: "article:author", content: "https://theayush.pages.dev/" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/veltrix" },
       { property: "og:image", content: "https://theayush.pages.dev/veltrix-preview.webp" },
       { property: "og:image:width", content: "1024" },
@@ -30,7 +33,7 @@ export const Route = createFileRoute("/projects/veltrix")({
       {
         name: "twitter:description",
         content:
-          "Veltrix case study: autonomous AI publishing engine orchestrating 18 API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
+          "Veltrix case study: autonomous AI publishing engine orchestrating 18+ API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
       },
       { name: "twitter:image", content: "https://theayush.pages.dev/veltrix-preview.webp" },
       {
@@ -54,7 +57,7 @@ const VELTRIX_PROJECT_JSON_LD = JSON.stringify({
   name: "Veltrix",
   url: "https://theayush.pages.dev/projects/veltrix",
   description:
-    "An autonomous publishing engine orchestrating 18+ APIs. Employs a multi-model adversarial consensus group (Gemini, Groq, Cerebras) to audit captions, and schedules Playwright slide renders.",
+    "An autonomous publishing engine orchestrating 18+ API keys. Employs a multi-model adversarial consensus group (Gemini, Groq, Cerebras) to audit captions, and schedules Playwright slide renders.",
   programmingLanguage: ["Python"],
   codeRepository: "https://github.com/theayushagarwal/vmatrix",
   author: {
@@ -76,12 +79,6 @@ const VELTRIX_BREADCRUMB_JSON_LD = JSON.stringify({
     {
       "@type": "ListItem",
       position: 2,
-      name: "Projects",
-      item: "https://theayush.pages.dev/#projects",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
       name: "Veltrix",
       item: "https://theayush.pages.dev/projects/veltrix",
     },

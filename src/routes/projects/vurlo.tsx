@@ -19,6 +19,9 @@ export const Route = createFileRoute("/projects/vurlo")({
           "Vurlo case study: full-stack e-commerce SaaS engineered in 10 days with Firebase Auth, atomic stock locking, Razorpay & 100/100 Lighthouse SEO.",
       },
       { property: "og:type", content: "article" },
+      { property: "article:published_time", content: "2026-07-19" },
+      { property: "article:modified_time", content: "2026-12-11" },
+      { property: "article:author", content: "https://theayush.pages.dev/" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/vurlo" },
       { property: "og:image", content: "https://theayush.pages.dev/vurlo-preview.webp" },
       { property: "og:image:width", content: "1024" },
@@ -76,12 +79,6 @@ const VURLO_BREADCRUMB_JSON_LD = JSON.stringify({
     {
       "@type": "ListItem",
       position: 2,
-      name: "Projects",
-      item: "https://theayush.pages.dev/#projects",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
       name: "Vurlo",
       item: "https://theayush.pages.dev/projects/vurlo",
     },

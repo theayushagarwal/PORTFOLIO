@@ -6,6 +6,7 @@ import { iso } from "./field/model";
 import { PROJECT_DETAILS } from "@/lib/project-details";
 import { PROJECTS, getProjectSlug, type Project } from "@/lib/site-data";
 import { imageSize } from "@/lib/images";
+import { PROJECT_DATES, formatDate } from "@/lib/project-dates";
 import { SHOT, rememberCase } from "@/lib/view-transition";
 import { Floor } from "./iso/Floor";
 import { SectionRules } from "./iso/SectionRules";
@@ -119,19 +120,51 @@ export function CaseStudy({ project }: { project: Project }) {
   const idx = PROJECTS.findIndex((p) => p.name === project.name);
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
   const [w, h] = imageSize(project.image ?? "");
+  const dates = PROJECT_DATES[slug];
+  // Veltrix and Vcentre live in one repository: say so, so the shared link doesn't look like a mistake.
+  const sharesRepo = PROJECTS.filter((p) => p.repoUrl && p.repoUrl === project.repoUrl && p.name !== project.name).map((p) => p.name);
+  const url = `https://theayush.pages.dev/projects/${slug}`;
+  const articleLd = dates
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        headline: `${project.name} case study: ${project.tagline}`,
+        description: project.summary,
+        url,
+        mainEntityOfPage: url,
+        image: project.image ? `https://theayush.pages.dev${project.image}` : undefined,
+        datePublished: dates.published,
+        dateModified: dates.updated,
+        inLanguage: "en",
+        author: { "@type": "Person", "@id": "https://theayush.pages.dev/#person", name: "Ayush Agarwal" },
+        about: { "@type": "SoftwareSourceCode", name: project.name },
+      })
+    : null;
 
   const spec: [string, React.ReactNode][] = [
     ["Role", project.role],
     ["Year", project.year],
+    [
+      "Published",
+      dates ? (
+        <>
+          <time dateTime={dates.published}>{formatDate(dates.published)}</time>, updated{" "}
+          <time dateTime={dates.updated}>{formatDate(dates.updated)}</time>
+        </>
+      ) : null,
+    ],
     ["Type", project.deployment],
     ["Core", project.coreStack],
     ["Stack", project.stack.join(", ")],
     [
       "Source",
       project.repoUrl ? (
-        <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-          {project.repoUrl.replace("https://", "")}
-        </a>
+        <>
+          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+            {project.repoUrl.replace("https://", "")}
+          </a>
+          {sharesRepo.length ? ` (shared with ${sharesRepo.join(", ")})` : null}
+        </>
       ) : null,
     ],
     [
@@ -146,6 +179,7 @@ export function CaseStudy({ project }: { project: Project }) {
 
   return (
     <div className="floor-page min-h-screen bg-background text-foreground">
+      {articleLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleLd }} /> : null}
       <Floor />
       <SectionRules />
       <a href="#main" className="skip-link">
@@ -353,10 +387,10 @@ export function CaseStudy({ project }: { project: Project }) {
             <div className="decisions">
               {d.decisions.map((x) => (
                 <div key={x.title} className="stack-row">
-                  <h3>
-                    {x.title}
-                    <span className="meta">{x.tech}</span>
-                  </h3>
+                  <div>
+                    <h3>{x.title}</h3>
+                    <p className="meta decision-tech">{x.tech}</p>
+                  </div>
                   <p>{x.explanation}</p>
                 </div>
               ))}

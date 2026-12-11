@@ -44,18 +44,36 @@ export function useBuildOnView<T extends Element>(threshold = 0.3) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    let raf = 0;
+    const build = () => {
+      el.classList.add("is-in");
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
     const io = new IntersectionObserver(
       ([e]) => {
         // Also build if a fast scroll carried it past without an "in view" report.
-        if (e.isIntersecting || e.boundingClientRect.top < 0) {
-          el.classList.add("is-in");
-          io.disconnect();
-        }
+        if (e.isIntersecting || e.boundingClientRect.top < 0) build();
       },
       { threshold },
     );
+    // Backup for very fast scrolling on a busy page: the observer only reports when visibility
+    // changes between its checks, so a drawing jumped over in one go would never build.
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (el.getBoundingClientRect().top < window.innerHeight) build();
+      });
+    };
     io.observe(el);
-    return () => io.disconnect();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, [threshold]);
   return ref;
 }

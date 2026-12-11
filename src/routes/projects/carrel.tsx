@@ -19,6 +19,9 @@ export const Route = createFileRoute("/projects/carrel")({
           "Carrel case study: real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL & CodeMirror 6.",
       },
       { property: "og:type", content: "article" },
+      { property: "article:published_time", content: "2026-11-25" },
+      { property: "article:modified_time", content: "2026-12-11" },
+      { property: "article:author", content: "https://theayush.pages.dev/" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/carrel" },
       { property: "og:image", content: "https://theayush.pages.dev/carrel-preview.webp" },
       { property: "og:image:width", content: "1280" },
@@ -76,12 +79,6 @@ const CARREL_BREADCRUMB_JSON_LD = JSON.stringify({
     {
       "@type": "ListItem",
       position: 2,
-      name: "Projects",
-      item: "https://theayush.pages.dev/#projects",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
       name: "Carrel",
       item: "https://theayush.pages.dev/projects/carrel",
     },

@@ -8,6 +8,7 @@ import { Faq } from "@/components/portfolio/Faq";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
 import { FAQ_JSON_LD } from "@/lib/faq";
+import { ITEM_LIST_JSON_LD, PROFILE_PAGE_JSON_LD } from "@/lib/home-schema";
 import { Floor } from "@/components/portfolio/iso/Floor";
 import { SectionRules } from "@/components/portfolio/iso/SectionRules";
 
@@ -45,6 +46,8 @@ export const Route = createFileRoute("/")({
 function Portfolio() {
   return (
     <div className="floor-page min-h-screen bg-background text-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PROFILE_PAGE_JSON_LD }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ITEM_LIST_JSON_LD }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_JSON_LD }} />
       <a href="#main" className="skip-link">
         Skip to content

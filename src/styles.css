@@ -625,7 +625,7 @@
     gap: 8px;
     max-width: 440px;
   }
-  .hero-panel h2 {
+  .hero-panel .hero-panel-title {
     margin: 0;
     font-size: 28px;
     font-weight: 500;
@@ -1648,7 +1648,7 @@
     border-top: 0;
     padding-top: 0;
   }
-  .decisions h3 .meta {
+  .decisions .decision-tech {
     display: block;
     margin-top: 4px;
     font-weight: 400;

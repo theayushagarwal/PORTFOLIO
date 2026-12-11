@@ -19,6 +19,9 @@ export const Route = createFileRoute("/projects/aegisflow")({
           "AegisFlow case study: zero-dependency Python Bayesian HMM cluster scheduler with 99.58% node accuracy, 87% fewer deadline misses & 0.64 ms/step.",
       },
       { property: "og:type", content: "article" },
+      { property: "article:published_time", content: "2026-11-24" },
+      { property: "article:modified_time", content: "2026-12-11" },
+      { property: "article:author", content: "https://theayush.pages.dev/" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/aegisflow" },
       { property: "og:image", content: "https://theayush.pages.dev/aegisflow-preview.webp" },
       { property: "og:image:width", content: "1280" },
@@ -76,12 +79,6 @@ const AEGISFLOW_BREADCRUMB_JSON_LD = JSON.stringify({
     {
       "@type": "ListItem",
       position: 2,
-      name: "Projects",
-      item: "https://theayush.pages.dev/#projects",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
       name: "AegisFlow",
       item: "https://theayush.pages.dev/projects/aegisflow",
     },

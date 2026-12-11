@@ -202,7 +202,7 @@ export function Hero() {
         </div>
         <section className="hero-panel" aria-live="polite" aria-labelledby="sel-title">
           <span className="meta">{m.kind}</span>
-          <h2 id="sel-title">{m.name}</h2>
+          <p id="sel-title" className="hero-panel-title">{m.name}</p>
           <p>{m.line}</p>
           <p className="meta">{stackSentence(m.stack)}</p>
           <Link to={`/projects/${m.slug}` as never} className="text-link" preload="intent" onClick={openFromBlock}>

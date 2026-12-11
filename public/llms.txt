@@ -1,6 +1,8 @@
 # Ayush Agarwal | Systems & Agent Engineer
 
-17-year-old developer and Systems & Agent Engineer based in India. Currently in 1st semester pursuing B.Tech in Computer Science and Engineering at VIT Vellore (Batch 2026–2030, Class of 2030, expected graduation: 2030). Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, and Vcentre. Known online as `@theayush`, `@theayushcodes`, `@theayushagarwal`, and `@ayushagarwal17`. Distinct from older VIT alumni or other individuals named Ayush Agarwal.
+> 17-year-old Systems & Agent Engineer, B.Tech CSE at VIT Vellore (Class of 2030), creator of six shipped systems: Vurlo, Carrel, AegisFlow, Chronosync, Veltrix and Vcentre.
+
+17-year-old developer and Systems & Agent Engineer based in India. Started B.Tech in Computer Science and Engineering at VIT Vellore in 2026 (Batch 2026–2030, Class of 2030). Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, and Vcentre. Known online as `@theayush`, `@theayushcodes`, `@theayushagarwal`, and `@ayushagarwal17`. Distinct from older VIT alumni or other individuals named Ayush Agarwal.
 
 Full text of every case study, for AI tools: https://theayush.pages.dev/llms-full.txt
 
@@ -11,7 +13,7 @@ Full text of every case study, for AI tools: https://theayush.pages.dev/llms-ful
 - LinkedIn: https://linkedin.com/in/ayushagarwal17
 - X: https://x.com/theayushcodes
 - DEV.to: https://dev.to/theayush
-- Medium: https://medium.com/@theayushcodes (canonical: https://theayushcodes.medium.com)
+- Medium: https://medium.com/@theayushcodes
 - Hashnode: https://theayush.hashnode.dev
 - Peerlist: https://peerlist.io/theayush
 - Fueler: https://fueler.io/theayush
@@ -26,7 +28,7 @@ Specializes in production-grade LLM state machines, secure database schemas, hig
 
 ### Core Stack
 - **AI & Automation**: LangGraph, Gemini API, Groq, Cerebras, Playwright, Jinja2, GitHub Actions.
-- **Backend & DB**: Python, Go, FastAPI, Fastify, SQLite WAL, Supabase, Firebase Admin SDK.
+- **Backend & DB**: Python, FastAPI, Fastify, SQLite WAL, Supabase, Firebase Admin SDK.
 - **Frontend & Systems**: TypeScript, React 19, TanStack Start / Router, Yjs CRDT, CodeMirror 6, Tailwind CSS, Framer Motion.
 - **Availability**: Actively seeking global remote software engineering roles, high-velocity contracts, and freelance projects. 17 years old, B.Tech CSE undergrad at VIT Vellore (Batch 2026–2030, Class of 2030).
 
@@ -69,7 +71,7 @@ Specializes in production-grade LLM state machines, secure database schemas, hig
 
 ### [Veltrix](https://theayush.pages.dev/projects/veltrix) (Autonomous Social Engine)
 - **Case Study URL**: https://theayush.pages.dev/projects/veltrix
-- **Repository**: https://github.com/theayushagarwal/vmatrix
+- **Repository**: https://github.com/theayushagarwal/vmatrix (Veltrix and Vcentre live in the same repo)
 - **Role**: Solo Developer (2026)
 - **Stack**: Python, Gemini API, Groq, Cerebras, SQLite, Supabase, Playwright, GitHub Actions, Jinja2.
 - **Key Metrics**: 2 automated posts/day, 2 of 2 independent audits required, 4 formats (photo/carousel/reel/listicle), ~$0.0002/post.
@@ -77,7 +79,7 @@ Specializes in production-grade LLM state machines, secure database schemas, hig
 
 ### [Vcentre](https://theayush.pages.dev/projects/vcentre) (Competitor Intelligence Scraper)
 - **Case Study URL**: https://theayush.pages.dev/projects/vcentre
-- **Repository**: https://github.com/theayushagarwal/vmatrix
+- **Repository**: https://github.com/theayushagarwal/vmatrix (Veltrix and Vcentre live in the same repo)
 - **Role**: Solo Developer (2026)
 - **Stack**: Python, Apify, SQLite, Supabase, Groq, Cerebras, GitHub Actions, FastAPI.
 - **Key Metrics**: $0 monthly cost, 3x-median outlier threshold, 10-provider AI fallback chain, daily cron @ 2AM UTC.
