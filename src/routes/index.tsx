@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
           "Ayush Agarwal — 17yo Systems & Agent Engineer, B.Tech CSE @ VIT Vellore '30. Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix & Vcentre.",
       },
       { property: "og:url", content: "https://theayush.pages.dev/" },
-      { property: "og:image", content: "https://theayush.pages.dev/portfolio-preview.webp" },
+      { property: "og:image", content: "https://theayush.pages.dev/og-home.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Ayush Agarwal | Systems & Agent Engineer" },
       {
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
         content:
           "Ayush Agarwal — 17yo Systems & Agent Engineer, B.Tech CSE @ VIT Vellore '30. Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix & Vcentre.",
       },
-      { name: "twitter:image", content: "https://theayush.pages.dev/portfolio-preview.webp" },
+      { name: "twitter:image", content: "https://theayush.pages.dev/og-home.png" },
     ],
     links: [{ rel: "canonical", href: "https://theayush.pages.dev/" }],
   }),

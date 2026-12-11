@@ -21,6 +21,10 @@ export const Route = createFileRoute("/projects/carrel")({
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/carrel" },
       { property: "og:image", content: "https://theayush.pages.dev/carrel-preview.webp" },
+      { property: "og:image:width", content: "1280" },
+      { property: "og:image:height", content: "762" },
+      { property: "og:image:type", content: "image/webp" },
+      { property: "og:image:alt", content: "Carrel screenshot" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Carrel Case Study | Ayush Agarwal" },
       {

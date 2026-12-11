@@ -21,6 +21,10 @@ export const Route = createFileRoute("/projects/vcentre")({
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/vcentre" },
       { property: "og:image", content: "https://theayush.pages.dev/vcentre-preview.webp" },
+      { property: "og:image:width", content: "1024" },
+      { property: "og:image:height", content: "466" },
+      { property: "og:image:type", content: "image/webp" },
+      { property: "og:image:alt", content: "Vcentre screenshot" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Vcentre Case Study | Ayush Agarwal" },
       {

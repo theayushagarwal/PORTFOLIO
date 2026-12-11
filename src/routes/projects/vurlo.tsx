@@ -21,6 +21,10 @@ export const Route = createFileRoute("/projects/vurlo")({
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://theayush.pages.dev/projects/vurlo" },
       { property: "og:image", content: "https://theayush.pages.dev/vurlo-preview.webp" },
+      { property: "og:image:width", content: "1024" },
+      { property: "og:image:height", content: "553" },
+      { property: "og:image:type", content: "image/webp" },
+      { property: "og:image:alt", content: "Vurlo screenshot" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Vurlo Case Study | Ayush Agarwal" },
       {
