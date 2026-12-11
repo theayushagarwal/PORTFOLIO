@@ -3,7 +3,7 @@
  * boxes with a top and two side faces, drawn as static SVG (no script, in the HTML). Sections build
  * themselves when they scroll into view: see `useBuildOnView` and the `.iso-build` styles.
  */
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export const S = 30; // px per unit
 
@@ -59,36 +59,67 @@ export function useBuildOnView<T extends Element>(threshold = 0.3) {
   return ref;
 }
 
-/** A system's layers: a tower rises out of the floor, then splits, with a name on each layer. */
-export function SystemBuild({ layers }: { layers: string[] }) {
-  const ref = useBuildOnView<HTMLDivElement>(0.35);
+/** Asks the hero to open a system (Hero listens for this). */
+export const PICK_SYSTEM = "pick-system";
+
+/**
+ * A system's layers: a tower rises out of the floor, then splits, with a name on each layer.
+ * Hovering a layer shows what it does; clicking opens the system in the 3D field at the top.
+ */
+export function SystemBuild({ slug, name, layers, notes }: { slug: string; name: string; layers: string[]; notes: string[] }) {
+  const ref = useBuildOnView<HTMLButtonElement>(0.35);
+  const [hover, setHover] = useState(-1);
   const SL = 0.42;
   const GAP = 0.62;
+  const open = () => {
+    window.dispatchEvent(new CustomEvent(PICK_SYSTEM, { detail: slug }));
+    document.getElementById("top")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   return (
-    <div ref={ref} className="iso iso-build work-build" aria-hidden="true">
-      <svg viewBox="-120 -170 430 300">
+    <button
+      ref={ref}
+      type="button"
+      className="iso iso-build work-build"
+      onClick={open}
+      onPointerLeave={() => setHover(-1)}
+    >
+      <svg viewBox="-120 -170 430 300" aria-hidden="true">
         <Plates x0={0} y0={0} n={3} m={3} />
         <g className="b-rise">
           {layers.map((_, i) => (
-            <g key={i} className="b-split" style={vars({ "--i": i, "--split": `${-i * GAP * S}px` })}>
-              <Box x={1} y={1} w={1} d={1} z={i * SL} h={SL} on={i === layers.length - 1} />
+            <g
+              key={i}
+              className="b-split"
+              style={vars({ "--i": i, "--split": `${-i * GAP * S}px` })}
+              onPointerEnter={() => setHover(i)}
+            >
+              <Box x={1} y={1} w={1} d={1} z={i * SL} h={SL} on={hover === -1 ? i === layers.length - 1 : i === hover} />
             </g>
           ))}
         </g>
-        {layers.map((name, i) => {
+        {layers.map((layer, i) => {
           const [ax, ay] = isoPt(2, 1.5, i * SL + SL / 2);
           const ly = ay - i * GAP * S;
           return (
-            <g key={name} className="b-label" style={vars({ "--i": i })}>
+            <g
+              key={layer}
+              className={i === hover ? "b-label is-hot" : "b-label"}
+              style={vars({ "--i": i })}
+              onPointerEnter={() => setHover(i)}
+            >
+              <rect className="hit" x={fx(ax)} y={fx(ly - 12)} width="190" height="24" />
               <path className="lead" d={`M${fx(ax)} ${fx(ly)}H${fx(ax + 64)}`} />
               <text x={fx(ax + 72)} y={fx(ly + 4)}>
-                {String(i + 1).padStart(2, "0")} {name}
+                {String(i + 1).padStart(2, "0")} {layer}
               </text>
             </g>
           );
         })}
       </svg>
-    </div>
+      <span className="build-note">
+        {hover >= 0 ? notes[hover] : `Point at a layer to see what it does. Click to open ${name} in the field above.`}
+      </span>
+    </button>
   );
 }
 

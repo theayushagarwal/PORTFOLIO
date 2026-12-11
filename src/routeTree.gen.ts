@@ -16,6 +16,7 @@ import { Route as ProjectsVcentreRouteImport } from './routes/projects/vcentre'
 import { Route as ProjectsChronosyncRouteImport } from './routes/projects/chronosync'
 import { Route as ProjectsCarrelRouteImport } from './routes/projects/carrel'
 import { Route as ProjectsAegisflowRouteImport } from './routes/projects/aegisflow'
+import { Route as ApiStatusRouteImport } from './routes/api/status'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const ProjectsAegisflowRoute = ProjectsAegisflowRouteImport.update({
   path: '/projects/aegisflow',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStatusRoute = ApiStatusRouteImport.update({
+  id: '/api/status',
+  path: '/api/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiChatRoute = ApiChatRouteImport.update({
   id: '/api/chat',
   path: '/api/chat',
@@ -62,6 +68,7 @@ const ApiChatRoute = ApiChatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/status': typeof ApiStatusRoute
   '/projects/aegisflow': typeof ProjectsAegisflowRoute
   '/projects/carrel': typeof ProjectsCarrelRoute
   '/projects/chronosync': typeof ProjectsChronosyncRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/status': typeof ApiStatusRoute
   '/projects/aegisflow': typeof ProjectsAegisflowRoute
   '/projects/carrel': typeof ProjectsCarrelRoute
   '/projects/chronosync': typeof ProjectsChronosyncRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/status': typeof ApiStatusRoute
   '/projects/aegisflow': typeof ProjectsAegisflowRoute
   '/projects/carrel': typeof ProjectsCarrelRoute
   '/projects/chronosync': typeof ProjectsChronosyncRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/api/chat'
+    | '/api/status'
     | '/projects/aegisflow'
     | '/projects/carrel'
     | '/projects/chronosync'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/api/chat'
+    | '/api/status'
     | '/projects/aegisflow'
     | '/projects/carrel'
     | '/projects/chronosync'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/api/chat'
+    | '/api/status'
     | '/projects/aegisflow'
     | '/projects/carrel'
     | '/projects/chronosync'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiStatusRoute: typeof ApiStatusRoute
   ProjectsAegisflowRoute: typeof ProjectsAegisflowRoute
   ProjectsCarrelRoute: typeof ProjectsCarrelRoute
   ProjectsChronosyncRoute: typeof ProjectsChronosyncRoute
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsAegisflowRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/status': {
+      id: '/api/status'
+      path: '/api/status'
+      fullPath: '/api/status'
+      preLoaderRoute: typeof ApiStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/chat': {
       id: '/api/chat'
       path: '/api/chat'
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiStatusRoute: ApiStatusRoute,
   ProjectsAegisflowRoute: ProjectsAegisflowRoute,
   ProjectsCarrelRoute: ProjectsCarrelRoute,
   ProjectsChronosyncRoute: ProjectsChronosyncRoute,

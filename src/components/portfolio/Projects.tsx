@@ -5,6 +5,7 @@ import { imageSize } from "@/lib/images";
 import { markOrigin, takeBackSlug } from "@/lib/view-transition";
 import { MODULES } from "./field/model";
 import { SystemBuild } from "./iso/IsoParts";
+import { WorkStatus } from "./WorkStatus";
 
 const rowShot = (slug: string) => document.querySelector(`.work-row[data-slug="${slug}"] .work-shot img`);
 
@@ -26,7 +27,7 @@ export function Projects() {
           {PROJECTS.map((p) => {
             const slug = getProjectSlug(p.name);
             const [w, h] = imageSize(p.image ?? "");
-            const layers = MODULES.find((m) => m.slug === slug)?.layers;
+            const mod = MODULES.find((m) => m.slug === slug);
             return (
               <li key={p.name} className="work-row" data-slug={slug}>
                 <div className="work-body">
@@ -52,6 +53,7 @@ export function Projects() {
                     ))}
                   </dl>
                   <p className="meta">Built with {p.stack.join(", ")}</p>
+                  <WorkStatus slug={slug} />
                   <div className="work-links">
                     <Link onClick={() => markOrigin(rowShot(slug))} to={`/projects/${slug}` as never} className="text-link">
                       Read the {p.name} case study
@@ -68,7 +70,7 @@ export function Projects() {
                     ) : null}
                   </div>
                 </div>
-                {layers ? <SystemBuild layers={layers} /> : null}
+                {mod ? <SystemBuild slug={mod.slug} name={mod.name} layers={mod.layers} notes={mod.notes} /> : null}
               </li>
             );
           })}

@@ -1126,6 +1126,11 @@
     border-bottom: 1px solid var(--rule);
     text-decoration: none;
   }
+  .contact-links a .meta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
   .contact-links a:hover span:first-child {
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -1972,8 +1977,8 @@
   z-index: 0;
   display: none;
 }
-.home #main,
-.home footer {
+.floor-page #main,
+.floor-page footer {
   position: relative;
   z-index: 1;
 }
@@ -1982,16 +1987,22 @@
     display: block;
   }
   /* Text sits on plain paper with a soft edge, so the floor only shows around it. */
-  .home .hero-copy,
-  .home .hero-status,
-  .home .hero-foot,
-  .home .block-head,
-  .home .work-body,
-  .home .about > h2,
-  .home .about-body,
-  .home .stack-rows,
-  .home .faq-list,
-  .home .contact > div {
+  .floor-page .crumb,
+  .floor-page .cs-hero > *,
+  .floor-page .cs-section > h2,
+  .floor-page .cs-section > :not(h2):not(.arch),
+  .floor-page .arch-list,
+  .floor-page .next,
+  .floor-page .hero-copy,
+  .floor-page .hero-status,
+  .floor-page .hero-foot,
+  .floor-page .block-head,
+  .floor-page .work-body,
+  .floor-page .about > h2,
+  .floor-page .about-body,
+  .floor-page .stack-rows,
+  .floor-page .faq-list,
+  .floor-page .contact > div {
     background: var(--background);
     box-shadow: 0 0 32px 18px var(--background);
   }
@@ -2147,12 +2158,33 @@
     transition-delay: calc(0.6s + var(--i) * 120ms);
   }
 
+  /* Case pages: the architecture stack builds itself, bottom layer first. */
+  .arch-rise {
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.5s;
+    transition-delay: calc(var(--k) * 110ms);
+  }
+  .arch-stage:not(.is-in) .arch-rise {
+    transform: translateY(1.2px);
+    opacity: 0;
+  }
+  .arch-stage .arch-tag {
+    transition: opacity 0.4s;
+    transition-delay: calc(0.5s + var(--k) * 110ms);
+  }
+  .arch-stage:not(.is-in) .arch-tag {
+    opacity: 0;
+  }
+
   /* Section rules draw themselves across. */
-  .home .section-block {
+  .floor-page .section-block,
+  .floor-page .cs-section {
     position: relative;
     border-top-color: transparent;
   }
-  .home .section-block::before {
+  .floor-page .section-block::before,
+  .floor-page .cs-section::before {
     content: "";
     position: absolute;
     left: 0;
@@ -2164,7 +2196,74 @@
     transform-origin: left;
     transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .home .section-block.is-in::before {
+  .floor-page .section-block.is-in::before,
+  .floor-page .cs-section.is-in::before {
     transform: scaleX(1);
   }
+}
+
+/* Work towers: a button you can point at and click. */
+.work-build {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.work-build:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 6px;
+}
+.work-build .hit {
+  fill: transparent;
+  stroke: none;
+}
+.work-build .b-label.is-hot text {
+  font-weight: 600;
+}
+.work-build .b-label.is-hot .lead {
+  opacity: 1;
+}
+.work-build .on polygon,
+.work-build polygon {
+  transition: fill 0.15s;
+}
+.build-note {
+  display: block;
+  min-height: 3em;
+  margin: 8px 0 0;
+  max-width: 420px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+/* Proof line under each project. Reserved height so nothing shifts when it arrives. */
+.work-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  min-height: 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+.work-status .is-up::before,
+.work-status .is-down::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  vertical-align: 1px;
+  background: #2f8f4e;
+}
+.work-status .is-down::before {
+  background: var(--muted-foreground);
 }

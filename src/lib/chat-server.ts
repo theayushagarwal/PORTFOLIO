@@ -96,17 +96,31 @@ export const LIMITS = {
   replyChars: 2_500,
   perMinute: 6,
   perHour: 30,
+  // Everyone together, per server copy: caps what many addresses at once can cost.
+  allPerMinute: 40,
+  allPerHour: 400,
   maxTokens: 500,
 };
 
 /*
- * Per-visitor rate limit, kept in memory. On Cloudflare each isolate has its own copy, so this is
- * a first line of defence; a Cloudflare rate-limiting rule on /api/chat is the hard limit.
+ * Rate limits, kept in memory: per visitor, and for all visitors together. On Cloudflare each server
+ * copy (isolate) keeps its own count. The site runs on a pages.dev address, where Cloudflare's
+ * dashboard rate-limiting rules aren't available (they need your own domain), so the shared cap
+ * below plus the token cap and Groq's spending limit are what bound the cost.
  */
 const hits = new Map<string, number[]>();
+let all: number[] = [];
 
 export function rateLimit(ip: string, now = Date.now()): { ok: true } | { ok: false; retryAfter: number } {
   const hour = 3_600_000;
+  all = all.filter((t) => now - t < hour);
+  const allMinute = all.filter((t) => now - t < 60_000);
+  if (allMinute.length >= LIMITS.allPerMinute) {
+    return { ok: false, retryAfter: Math.ceil((allMinute[0] + 60_000 - now) / 1000) };
+  }
+  if (all.length >= LIMITS.allPerHour) {
+    return { ok: false, retryAfter: Math.ceil((all[0] + hour - now) / 1000) };
+  }
   const list = (hits.get(ip) ?? []).filter((t) => now - t < hour);
   const lastMinute = list.filter((t) => now - t < 60_000);
   if (lastMinute.length >= LIMITS.perMinute) {
@@ -117,6 +131,7 @@ export function rateLimit(ip: string, now = Date.now()): { ok: true } | { ok: fa
   }
   list.push(now);
   hits.set(ip, list);
+  all.push(now);
   if (hits.size > 5_000) {
     // Drop the oldest visitors so the map cannot grow without bound.
     for (const key of [...hits.keys()].slice(0, 1_000)) hits.delete(key);

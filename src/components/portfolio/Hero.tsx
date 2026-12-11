@@ -5,6 +5,7 @@ import { DEFAULT_SELECTED, LINKS, MODULES, N, allConnected, buildGrid, describeD
 import { playReroute, playSnap, playTick } from "@/lib/sound";
 import { markOrigin } from "@/lib/view-transition";
 import type { FieldScene } from "./field/scene";
+import { PICK_SYSTEM } from "./iso/IsoParts";
 
 const GRID = buildGrid(N);
 const HINT = "Click a dashed link to cut it and watch traffic find another way. Links heal on their own.";
@@ -144,6 +145,20 @@ export function Hero() {
       el.removeEventListener("keydown", mark);
     };
   }, [breakLink]);
+
+  // A tower in the Work list asks for its system: open it here, and pause the tour.
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const i = MODULES.findIndex((m) => m.slug === (e as CustomEvent<string>).detail);
+      if (i < 0) return;
+      lastInput.current = Date.now();
+      setSelected(i);
+      setFocused(true);
+      setExplode(true);
+    };
+    window.addEventListener(PICK_SYSTEM, onPick);
+    return () => window.removeEventListener(PICK_SYSTEM, onPick);
+  }, []);
 
   // Picking a system opens its layers; picking the open one again closes them.
   const pick = useCallback(

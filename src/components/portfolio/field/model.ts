@@ -15,6 +15,8 @@ export type FieldModule = {
   y: number;
   /** Layers shown when the module is pulled apart, bottom to top. */
   layers: string[];
+  /** One line per layer, same order: what that layer does. */
+  notes: string[];
 };
 
 export const MODULES: FieldModule[] = [
@@ -27,6 +29,13 @@ export const MODULES: FieldModule[] = [
     x: 2,
     y: 3,
     layers: ["Storefront routes", "Cart and checkout", "Firestore stock lock", "Razorpay verify", "Order email"],
+    notes: [
+      "File-based routes for the shop, product pages and admin panel.",
+      "Cart synced live across tabs; checkout validates shipping and coupons.",
+      "Stock is reserved in one transaction, so two buyers never get the last item.",
+      "The server re-checks Razorpay's signature, so a faked payment gets nothing.",
+      "Confirmation emails go out in the background without slowing checkout.",
+    ],
   },
   {
     slug: "veltrix",
@@ -37,6 +46,13 @@ export const MODULES: FieldModule[] = [
     x: 6,
     y: 1,
     layers: ["Cron trigger", "Gemini draft", "Two-model audit", "Duplicate check", "Review and publish"],
+    notes: [
+      "A GitHub Actions cron fires at set hours and picks the day's format.",
+      "Gemini drafts the topic and caption from a weighted pool of voices.",
+      "Groq and Cerebras must both approve before a post is trusted.",
+      "An adaptive embedding check catches repeat topics without a fixed cutoff.",
+      "A 30-minute human review window, then it publishes to Instagram and Threads.",
+    ],
   },
   {
     slug: "vcentre",
@@ -47,6 +63,13 @@ export const MODULES: FieldModule[] = [
     x: 10,
     y: 3,
     layers: ["Nightly scrape", "Outlier scoring", "10-provider LLM router", "Brief writer", "Feedback loop"],
+    notes: [
+      "One batched Apify call scrapes every handle, with a 12-hour cooldown.",
+      "Rolling medians per format flag the posts that beat their own account.",
+      "Each AI task goes to its preferred model across 10 providers, with fallbacks.",
+      "Vision, caption and hook audits turn into one strategy brief.",
+      "Health checks after every run catch empty scrapes and silent failures.",
+    ],
   },
   {
     slug: "carrel",
@@ -57,6 +80,13 @@ export const MODULES: FieldModule[] = [
     x: 2,
     y: 9,
     layers: ["Shared protocol", "Fastify and HMAC tickets", "Y.Doc and SQLite WAL", "Host state machine", "CodeMirror 6 editor"],
+    notes: [
+      "Shared schemas, binary frame constants and close codes for both ends.",
+      "Single-use HMAC tickets guard the WebSocket upgrade, with rate limits.",
+      "One Y.Doc per room, saved as binary snapshots to SQLite in WAL mode.",
+      "A 5-second grace timer and atomic handover when the host drops.",
+      "CodeMirror 6 with smooth remote carets and live presence.",
+    ],
   },
   {
     slug: "aegisflow",
@@ -67,6 +97,13 @@ export const MODULES: FieldModule[] = [
     x: 6,
     y: 6,
     layers: ["Exact Bayesian HMM", "Analytical triage gate", "Cold-restart EV barrier", "Recovery probation ramp", "31 invariants and fallback"],
+    notes: [
+      "A 3-state hidden Markov model tracks each node from noisy signals.",
+      "Drops tasks that can't finish in time instead of starving ones that can.",
+      "Restarts only when it's worth the lost progress, so no churn.",
+      "Recovering nodes get load slowly, so flaky ones can't cause a stampede.",
+      "31 checked invariants and a fallback that kicks in under 0.1 ms.",
+    ],
   },
   {
     slug: "chronosync",
@@ -77,6 +114,13 @@ export const MODULES: FieldModule[] = [
     x: 10,
     y: 9,
     layers: ["URL normalizer", "Playwright fetcher", "Four-layer differ", "Deduped alerts", "Diff Studio UI"],
+    notes: [
+      "Many watches of the same page collapse into one row and one queue.",
+      "Fresh browser contexts that respect robots.txt and per-site pacing.",
+      "Strips clocks and tokens, and needs two matching checks before alerting.",
+      "Each alert is sent once, to Discord, Telegram, email or RSS.",
+      "A swipe slider, pixel heatmap and text diff to see what changed.",
+    ],
   },
 ];
 

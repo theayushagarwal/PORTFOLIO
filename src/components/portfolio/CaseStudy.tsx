@@ -7,6 +7,9 @@ import { PROJECT_DETAILS } from "@/lib/project-details";
 import { PROJECTS, getProjectSlug, type Project } from "@/lib/site-data";
 import { imageSize } from "@/lib/images";
 import { SHOT, rememberCase } from "@/lib/view-transition";
+import { Floor } from "./iso/Floor";
+import { SectionRules } from "./iso/SectionRules";
+import { useBuildOnView } from "./iso/IsoParts";
 
 const r = (v: number) => Math.round(v * 100) / 100;
 const pt = (x: number, y: number, h: number) => {
@@ -47,19 +50,26 @@ function ArchitectureStack({ labels, active, onPick }: { labels: string[]; activ
       style={{ fontSize: FONT }}
       aria-hidden="true"
     >
-      {slabs.map(({ i, zb, zt }) => (
-        <g key={i} className={i === active ? "arch-slab is-on" : "arch-slab"} onClick={() => onPick(i)}>
+      {slabs.map(({ i, zb, zt }, k) => (
+        <g key={i} className="arch-rise" style={{ "--k": k } as React.CSSProperties}>
+        <g className={i === active ? "arch-slab is-on" : "arch-slab"} onClick={() => onPick(i)}>
           <path className="s1" d={`M${pt(0, W, zt)}L${pt(W, W, zt)}L${pt(W, W, zb)}L${pt(0, W, zb)}Z`} />
           <path className="s2" d={`M${pt(W, 0, zt)}L${pt(W, W, zt)}L${pt(W, W, zb)}L${pt(W, 0, zb)}Z`} />
           <path className="top" d={`M${pt(0, 0, zt)}L${pt(W, 0, zt)}L${pt(W, W, zt)}L${pt(0, W, zt)}Z`} />
         </g>
+        </g>
       ))}
-      {slabs.map(({ i, zb }) => {
+      {slabs.map(({ i, zb }, k) => {
         // Leader from the slab's right-hand corner out to its label.
         const [ax, ay] = iso(W, 0, zb + 0.16);
         const lx = maxX + 0.35;
         return (
-          <g key={`l${i}`} className={i === active ? "arch-tag is-on" : "arch-tag"} onClick={() => onPick(i)}>
+          <g
+            key={`l${i}`}
+            className={i === active ? "arch-tag is-on" : "arch-tag"}
+            style={{ "--k": k } as React.CSSProperties}
+            onClick={() => onPick(i)}
+          >
             <path d={`M${r(ax)} ${r(ay)}H${r(lx)}`} />
             <text x={r(lx + 0.15)} y={r(ay + FONT * 0.35)}>
               {String(i + 1).padStart(2, "0")} {short(labels[i])}
@@ -75,6 +85,7 @@ export function CaseStudy({ project }: { project: Project }) {
   const d = PROJECT_DETAILS[project.name];
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLOListElement>(null);
+  const stageRef = useBuildOnView<HTMLDivElement>(0.3);
   const slug = getProjectSlug(project.name);
   useEffect(() => rememberCase(slug), [slug]);
 
@@ -134,7 +145,9 @@ export function CaseStudy({ project }: { project: Project }) {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="floor-page min-h-screen bg-background text-foreground">
+      <Floor />
+      <SectionRules />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -228,7 +241,7 @@ export function CaseStudy({ project }: { project: Project }) {
         <section className="cs-section is-wide" aria-labelledby="arch-h">
           <h2 id="arch-h">Architecture, layer by layer</h2>
           <div className="arch">
-            <div className="arch-stage">
+            <div ref={stageRef} className="arch-stage">
               <ArchitectureStack labels={d.architecture.map((a) => a.label)} active={active} onPick={setActive} />
             </div>
             <ol ref={listRef} className="arch-list">

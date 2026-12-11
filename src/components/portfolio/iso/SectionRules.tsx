@@ -13,7 +13,7 @@ export function SectionRules() {
       },
       { threshold: 0.05 },
     );
-    for (const el of document.querySelectorAll(".section-block")) io.observe(el);
+    for (const el of document.querySelectorAll(".section-block, .cs-section")) io.observe(el);
     return () => io.disconnect();
   }, []);
   return null;

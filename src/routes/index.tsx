@@ -44,7 +44,7 @@ export const Route = createFileRoute("/")({
 
 function Portfolio() {
   return (
-    <div className="home min-h-screen bg-background text-foreground">
+    <div className="floor-page min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_JSON_LD }} />
       <a href="#main" className="skip-link">
         Skip to content
