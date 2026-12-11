@@ -290,8 +290,9 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     let cx = px * 0.7;
     let cy = fr.cy + (py - fr.cy) * 0.7;
     if (input.explode) {
-      cx += (W * (narrow ? 0.24 : 0.08)) / s;
-      cy += (narrow ? 25 : 20) / s;
+      cx += (W * (narrow ? 0.24 : 0.12)) / s;
+      cy += (narrow ? 25 : 10) / s;
+      return { cx, cy, z: narrow ? z : 1.55 };
     }
     return { cx, cy, z };
   }
@@ -369,16 +370,18 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
   }
 
   function writeColors() {
-    const dimmed = (c: RGB) => mix(c, pal.bg, 0.45 * dimT);
+    const dimmed = (c: RGB) => mix(c, pal.bg, 0.45 * dimT + 0.3 * explodeT);
     const gTop = dimmed(pal.top);
     const gS1 = dimmed(pal.s1);
     const gS2 = dimmed(pal.s2);
+    // Other systems fade back while a stack is open, so the layers read on their own.
+    const fade = (c: RGB) => mix(c, pal.bg, 0.6 * explodeT);
     blockCells.forEach((c, i) => {
       if (c.mod < 0) return setFaces(i, gTop, gS1, gS2);
       if (c.mod === input.selected) return setFaces(i, pal.acc, pal.accDark, pal.acc);
       if (flashOn() && flashMods.includes(c.mod)) return setFaces(i, pal.acc, pal.accDark, pal.acc);
       if (c.mod === hover) return setFaces(i, pal.ink, pal.s1, pal.s2);
-      setFaces(i, pal.top, pal.s1, pal.s2);
+      setFaces(i, fade(pal.top), fade(pal.s1), fade(pal.s2));
     });
     for (let j = 0; j < SLABS; j++) {
       const isTop = j === SLABS - 1;
@@ -530,9 +533,11 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
       cam[key] = Math.abs(nv - ct[key]) > 0.0005 ? nv : ct[key];
     }
     const et = input.explode && input.selected >= 0 ? 1 : 0;
+    const prevExplode = explodeT;
     explodeT += (et - explodeT) * k;
     if (Math.abs(explodeT - et) > 0.002) moving = true;
     else explodeT = et;
+    if (explodeT !== prevExplode) colorsDirty = true;
     const dTarget = input.focused ? 1 : 0;
     const nd = dimT + (dTarget - dimT) * k;
     if (Math.abs(nd - dTarget) > 0.002) {
@@ -634,7 +639,7 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
       const c = modCell[i];
       let [x, y] = project(c.x + 0.5, heights[modIdx[i]], c.y + 0.5);
       // Off-canvas blocks lose their label; near the edge the label slides inside instead of clipping.
-      const show = !(on && explodeT > 0.5) && (!narrow || on || i === hover) && x > 0 && x < W;
+      const show = !(sel >= 0 && explodeT > 0.5) && (!narrow || on || i === hover) && x > 0 && x < W;
       el.style.opacity = show ? "1" : "0";
       if (!show) return;
       if (!labelHalf[i]) labelHalf[i] = el.offsetWidth / 2;

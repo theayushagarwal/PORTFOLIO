@@ -103,9 +103,11 @@ export function Hero() {
     };
   }, [touch]);
 
+  // Picking a system opens its layers straight away; "Hide layers" or the ground closes them.
   const pick = useCallback((i: number) => {
     setSelected(i);
     setFocused(true);
+    setExplode(true);
     playTick();
   }, []);
 
