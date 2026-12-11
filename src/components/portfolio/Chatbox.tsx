@@ -285,9 +285,24 @@ export function Chatbox() {
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Opening puts the cursor in the question box; Escape closes and hands focus back to the button.
+  useEffect(() => {
+    if (!isOpen) return;
+    inputRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   };
 
   useEffect(() => {
@@ -418,6 +433,7 @@ export function Chatbox() {
             }}
           >
             <input
+              ref={inputRef}
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
@@ -433,6 +449,7 @@ export function Chatbox() {
       ) : null}
 
       <button
+        ref={toggleRef}
         type="button"
         className="chat-toggle"
         onClick={() => setIsOpen(!isOpen)}

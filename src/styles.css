@@ -664,11 +664,12 @@
     color: var(--muted-foreground);
     max-width: 60ch;
   }
+  /* Caption above, chips below and left-aligned, so the floating chat button never covers a chip. */
   .hero-foot {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
     padding-bottom: 32px;
   }
   .hero-cap {
@@ -680,7 +681,7 @@
   .hero-chips {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 6px;
   }
 

@@ -75,12 +75,12 @@ export function Hero() {
           one fails.
         </p>
         <div className="hero-ctas">
-          <a className="btn-primary" href="#work">
+          <Link className="btn-primary" to="/" hash="work">
             See the six systems
-          </a>
-          <a className="btn-ghost" href="#contact">
+          </Link>
+          <Link className="btn-ghost" to="/" hash="contact">
             Email me
-          </a>
+          </Link>
         </div>
         <section className="hero-panel" aria-live="polite" aria-labelledby="sel-title">
           <span className="meta">{m.kind}</span>

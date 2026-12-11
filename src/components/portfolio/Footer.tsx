@@ -29,7 +29,16 @@ export function Footer() {
         <div className="foot-base meta">
           <span>{PROFILE.name}, 2026</span>
           <span>Built with TanStack Start and three.js</span>
-          <a href="#top">Back to top</a>
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0 });
+              document.getElementById("top")?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
+            }}
+          >
+            Back to top
+          </a>
         </div>
       </div>
     </footer>

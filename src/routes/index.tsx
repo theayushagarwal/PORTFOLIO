@@ -1,5 +1,4 @@
-import { createFileRoute, useLocation } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
 import { Projects } from "@/components/portfolio/Projects";
@@ -43,17 +42,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Portfolio() {
-  // Arriving with #section (from a case-study header or a shared link): scroll there once the
-  // router has finished restoring scroll, which otherwise leaves the page at the top.
-  const hash = useLocation({ select: (l) => l.hash });
-  useEffect(() => {
-    if (!hash) return;
-    const id = window.setTimeout(() => {
-      document.getElementById(hash)?.scrollIntoView({ block: "start" });
-    }, 60);
-    return () => window.clearTimeout(id);
-  }, [hash]);
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_JSON_LD }} />

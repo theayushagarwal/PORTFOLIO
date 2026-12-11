@@ -190,6 +190,7 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
   let raf = 0;
   let visible = true;
   let started = 0;
+  const labelHalf: number[] = [];
   let readyFired = false;
   let colorsDirty = true;
   let lowPower = false;
@@ -606,11 +607,14 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     MODULES.forEach((m, i) => {
       const el = modLabels[i];
       const on = i === sel;
-      const show = !(on && explodeT > 0.5) && (!narrow || on || i === hover);
+      const c = modCell[i];
+      let [x, y] = project(c.x + 0.5, heights[modIdx[i]], c.y + 0.5);
+      // Off-canvas blocks lose their label; near the edge the label slides inside instead of clipping.
+      const show = !(on && explodeT > 0.5) && (!narrow || on || i === hover) && x > 0 && x < W;
       el.style.opacity = show ? "1" : "0";
       if (!show) return;
-      const c = modCell[i];
-      const [x, y] = project(c.x + 0.5, heights[modIdx[i]], c.y + 0.5);
+      if (!labelHalf[i]) labelHalf[i] = el.offsetWidth / 2;
+      x = Math.min(Math.max(x, labelHalf[i] + 4), W - labelHalf[i] - 4);
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     });
     const la = leaderPos.array as Float32Array;
