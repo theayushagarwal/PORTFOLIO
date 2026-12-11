@@ -28,7 +28,6 @@ export function Footer() {
         </div>
         <div className="foot-base meta">
           <span>{PROFILE.name}, 2026</span>
-          <span>Built with TanStack Start and three.js</span>
           <a
             href="#top"
             onClick={(e) => {

@@ -46,7 +46,8 @@ export function useBuildOnView<T extends Element>(threshold = 0.3) {
     if (!el) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
+        // Also build if a fast scroll carried it past without an "in view" report.
+        if (e.isIntersecting || e.boundingClientRect.top < 0) {
           el.classList.add("is-in");
           io.disconnect();
         }
@@ -68,7 +69,7 @@ export const PICK_SYSTEM = "pick-system";
  * system in the 3D field at the top of the page.
  */
 export function SystemBuild({ slug, name, layers, notes }: { slug: string; name: string; layers: string[]; notes: string[] }) {
-  const ref = useBuildOnView<HTMLDivElement>(0.35);
+  const ref = useBuildOnView<HTMLDivElement>(0.2);
   const [hover, setHover] = useState(-1);
   const [picked, setPicked] = useState(-1);
   const SL = 0.42;
@@ -128,7 +129,7 @@ export function SystemBuild({ slug, name, layers, notes }: { slug: string; name:
 
 /** About: a staircase, one step per stretch of work, each with a label on a leader to the right. */
 export function Staircase({ steps }: { steps: [string, string][] }) {
-  const ref = useBuildOnView<HTMLDivElement>(0.4);
+  const ref = useBuildOnView<HTMLDivElement>(0.2);
   const n = steps.length;
   const endX = isoPt((n - 1) * 1.25 + 1.1, -(n - 1) * 1.25, 0)[0] + 30;
   return (
@@ -164,7 +165,7 @@ export function Staircase({ steps }: { steps: [string, string][] }) {
 
 /** Stack: four slabs that separate as you reach them. Names run bottom to top. */
 export function StackSlabs({ names }: { names: string[] }) {
-  const ref = useBuildOnView<HTMLDivElement>(0.4);
+  const ref = useBuildOnView<HTMLDivElement>(0.2);
   const SL = 0.5;
   const GAP = 0.9;
   const n = names.length;

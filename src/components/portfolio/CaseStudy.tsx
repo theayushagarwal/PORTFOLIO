@@ -85,7 +85,7 @@ export function CaseStudy({ project }: { project: Project }) {
   const d = PROJECT_DETAILS[project.name];
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLOListElement>(null);
-  const stageRef = useBuildOnView<HTMLDivElement>(0.3);
+  const stageRef = useBuildOnView<HTMLDivElement>(0.2);
   const slug = getProjectSlug(project.name);
   useEffect(() => rememberCase(slug), [slug]);
 
