@@ -801,6 +801,33 @@
     overflow: hidden;
     visibility: hidden;
   }
+  /* Stand-in for the selected block during the page transition; invisible otherwise. */
+  .field-vt {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .field-vt.is-on {
+    opacity: 1;
+  }
+  .field-vt svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .field-vt polygon {
+    stroke: var(--foreground);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+  .field-vt .t,
+  .field-vt .r {
+    fill: var(--signal);
+  }
+  .field-vt .l {
+    fill: var(--signal-dark);
+  }
   .field.is-live > .field-labels {
     visibility: visible;
   }
@@ -1467,6 +1494,11 @@
   }
   .arch-slab {
     cursor: pointer;
+    transition: transform 0.22s ease;
+  }
+  /* The active slab lifts a little (SVG user units). */
+  .arch-slab.is-on {
+    transform: translateY(-0.16px);
   }
   .arch-slab.is-on .top,
   .arch-slab.is-on .s2 {
@@ -1897,4 +1929,26 @@
     text-underline-offset: 3px;
   }
 
+}
+
+/* Page transitions: the screenshot (or the hero block) grows into place; the rest cross-fades. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+::view-transition-group(shot) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+::view-transition-old(shot),
+::view-transition-new(shot) {
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

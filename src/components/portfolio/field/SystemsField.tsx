@@ -6,6 +6,8 @@ type Props = FieldInput & {
   onModule: (i: number) => void;
   onLink: (li: number) => void;
   onGround: () => void;
+  /** Filled with the live 3D scene once it exists (null while the SVG is showing). */
+  sceneRef?: { current: FieldScene | null };
 };
 
 function canUseWebGL() {
@@ -55,6 +57,7 @@ export function SystemsField(props: Props) {
             onReady: () => setLive(true),
           });
           const p = handlers.current;
+          if (p.sceneRef) p.sceneRef.current = scene.current;
           scene.current.update({ selected: p.selected, focused: p.focused, explode: p.explode, down: p.down });
         })
         .catch(() => {
@@ -75,6 +78,7 @@ export function SystemsField(props: Props) {
       window.clearTimeout(idle);
       scene.current?.dispose();
       scene.current = null;
+      if (handlers.current.sceneRef) handlers.current.sceneRef.current = null;
     };
   }, []);
 
@@ -85,6 +89,13 @@ export function SystemsField(props: Props) {
   return (
     <div ref={host} className={live ? "field is-live" : "field"}>
       <FieldSvg {...props} narrow={narrow} />
+      <div className="field-vt" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polygon className="t" points="50,0 100,22 50,44 0,22" />
+          <polygon className="l" points="0,22 50,44 50,100 0,78" />
+          <polygon className="r" points="50,44 100,22 100,78 50,100" />
+        </svg>
+      </div>
       <canvas ref={canvas} aria-hidden="true" />
       <div ref={labels} className="field-labels" aria-hidden="true" />
     </div>

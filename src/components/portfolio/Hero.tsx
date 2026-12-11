@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SystemsField } from "./field/SystemsField";
 import { DEFAULT_SELECTED, LINKS, MODULES, N, allConnected, buildGrid, describeDown, stackSentence } from "./field/model";
 import { playReroute, playSnap, playTick } from "@/lib/sound";
+import { markOrigin } from "@/lib/view-transition";
+import type { FieldScene } from "./field/scene";
 
 const GRID = buildGrid(N);
 const HINT = "Click a dashed link, or use Break a link, to cut a connection and watch traffic find another way.";
@@ -16,6 +18,25 @@ export function Hero() {
   const [demo, setDemo] = useState(false);
   const touched = useRef(false);
   const section = useRef<HTMLElement>(null);
+  const sceneRef = useRef<FieldScene | null>(null);
+
+  // "Read the case study": the selected block is where the page transition starts.
+  const openFromBlock = () => {
+    const field = section.current?.querySelector<HTMLElement>(".field");
+    const ghost = field?.querySelector<HTMLElement>(".field-vt");
+    if (!field || !ghost) return;
+    let r: { x: number; y: number; w: number; h: number } | null = sceneRef.current?.blockRect(selected) ?? null;
+    if (!r) {
+      const el = field.querySelector(".field-svg .fs-mod.is-on");
+      const fb = field.getBoundingClientRect();
+      const b = el?.getBoundingClientRect();
+      if (b) r = { x: b.left - fb.left, y: b.top - fb.top, w: b.width, h: b.height };
+    }
+    if (!r) return;
+    Object.assign(ghost.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px`, height: `${r.h}px` });
+    ghost.classList.add("is-on");
+    markOrigin(ghost);
+  };
 
   // Any real interaction ends the self-running demo for good.
   const touch = useCallback(() => {
@@ -155,7 +176,7 @@ export function Hero() {
           <h2 id="sel-title">{m.name}</h2>
           <p>{m.line}</p>
           <p className="meta">{stackSentence(m.stack)}</p>
-          <Link to={`/projects/${m.slug}` as never} className="text-link" preload="intent">
+          <Link to={`/projects/${m.slug}` as never} className="text-link" preload="intent" onClick={openFromBlock}>
             Read the {m.name} case study
           </Link>
         </section>
@@ -191,6 +212,7 @@ export function Hero() {
         >
           <SystemsField
             {...field}
+            sceneRef={sceneRef}
             onModule={pick}
             onLink={toggleLink}
             onGround={() => {

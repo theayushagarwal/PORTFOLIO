@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { iso } from "./field/model";
 import { PROJECT_DETAILS } from "@/lib/project-details";
 import { PROJECTS, getProjectSlug, type Project } from "@/lib/site-data";
 import { imageSize } from "@/lib/images";
+import { SHOT, rememberCase } from "@/lib/view-transition";
 
 const r = (v: number) => Math.round(v * 100) / 100;
 const pt = (x: number, y: number, h: number) => {
@@ -73,6 +74,37 @@ function ArchitectureStack({ labels, active, onPick }: { labels: string[]; activ
 export function CaseStudy({ project }: { project: Project }) {
   const d = PROJECT_DETAILS[project.name];
   const [active, setActive] = useState(0);
+  const listRef = useRef<HTMLOListElement>(null);
+  const slug = getProjectSlug(project.name);
+  useEffect(() => rememberCase(slug), [slug]);
+
+  // The stack follows the reading position: the last layer whose text has reached the reading
+  // line (40% down the screen) lights up. Hover and click still pick a layer directly.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const items = [...list.children] as HTMLElement[];
+      const box = list.getBoundingClientRect();
+      const line = window.innerHeight * 0.4;
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
+      let on = 0;
+      items.forEach((el, i) => {
+        if (el.getBoundingClientRect().top <= line) on = i;
+      });
+      setActive(on);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [project.name]);
   const idx = PROJECTS.findIndex((p) => p.name === project.name);
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
   const [w, h] = imageSize(project.image ?? "");
@@ -132,7 +164,7 @@ export function CaseStudy({ project }: { project: Project }) {
           </div>
           <figure className="cs-shot">
             {project.image ? (
-              <img src={project.image} alt={`${project.name}: ${project.visualLabel}`} width={w} height={h} fetchPriority="high" />
+              <img src={project.image} alt={`${project.name}: ${project.visualLabel}`} width={w} height={h} fetchPriority="high" style={{ viewTransitionName: SHOT }} />
             ) : null}
             <figcaption className="meta">{project.visualLabel}</figcaption>
           </figure>
@@ -199,10 +231,10 @@ export function CaseStudy({ project }: { project: Project }) {
             <div className="arch-stage">
               <ArchitectureStack labels={d.architecture.map((a) => a.label)} active={active} onPick={setActive} />
             </div>
-            <ol className="arch-list">
+            <ol ref={listRef} className="arch-list">
               {d.architecture.map((a, i) => (
                 <li key={a.id} className={i === active ? "is-on" : undefined}>
-                  <button type="button" aria-pressed={i === active} onClick={() => setActive(i)} onMouseEnter={() => setActive(i)}>
+                  <button type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
                     <span className="meta">{String(i + 1).padStart(2, "0")}</span>
                     <span className="arch-label">{a.label}</span>
                   </button>

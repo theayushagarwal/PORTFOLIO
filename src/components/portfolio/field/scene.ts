@@ -56,7 +56,12 @@ export type FieldEvents = {
   onGround: () => void;
   onReady: () => void;
 };
-export type FieldScene = { update: (s: FieldInput) => void; dispose: () => void };
+export type FieldScene = {
+  update: (s: FieldInput) => void;
+  dispose: () => void;
+  /** Screen box of a system's block, relative to the canvas (used for page transitions). */
+  blockRect: (i: number) => { x: number; y: number; w: number; h: number };
+};
 
 type RGB = [number, number, number];
 const ISO_POLAR = Math.acos(1 / Math.sqrt(3));
@@ -193,6 +198,11 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
   const labelHalf: number[] = [];
   let readyFired = false;
   let colorsDirty = true;
+  // A link that just broke: its two systems blink orange, then traffic reroutes.
+  const FLASH_MS = 520;
+  let flashMods: number[] = [];
+  let flashStart = 0;
+  let routeTimer = 0;
   let lowPower = false;
   let skip = false;
   const slow: number[] = [];
@@ -366,6 +376,7 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     blockCells.forEach((c, i) => {
       if (c.mod < 0) return setFaces(i, gTop, gS1, gS2);
       if (c.mod === input.selected) return setFaces(i, pal.acc, pal.accDark, pal.acc);
+      if (flashOn() && flashMods.includes(c.mod)) return setFaces(i, pal.acc, pal.accDark, pal.acc);
       if (c.mod === hover) return setFaces(i, pal.ink, pal.s1, pal.s2);
       setFaces(i, pal.top, pal.s1, pal.s2);
     });
@@ -473,6 +484,14 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     return [((pv.x + 1) / 2) * W, ((1 - pv.y) / 2) * H];
   }
 
+  // Two blinks across FLASH_MS.
+  function flashOn() {
+    if (!flashMods.length) return false;
+    const t = performance.now() - flashStart;
+    if (t > FLASH_MS) return false;
+    return Math.floor(t / (FLASH_MS / 4)) % 2 === 0;
+  }
+
   function kick() {
     if (!raf) raf = requestAnimationFrame(tick);
   }
@@ -570,6 +589,11 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     blocks.instanceMatrix.needsUpdate = true;
     linePos.needsUpdate = true;
     lineCol.needsUpdate = true;
+    if (flashMods.length) {
+      if (performance.now() - flashStart > FLASH_MS) flashMods = [];
+      colorsDirty = true;
+      moving = true;
+    }
     if (colorsDirty) {
       writeColors();
       colorsDirty = false;
@@ -660,12 +684,37 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     update(next) {
       const routesChanged = next.down !== input.down;
       if (next.selected !== input.selected) colorsDirty = true;
+      const broke = [...next.down].filter((li) => !input.down.has(li));
       input = next;
-      if (routesChanged) rebuildRoutes();
+      window.clearTimeout(routeTimer);
+      if (routesChanged && broke.length) {
+        // Show the hit first, then the reroute.
+        flashMods = [...new Set(broke.flatMap((li) => LINKS[li]))];
+        flashStart = performance.now();
+        routeTimer = window.setTimeout(() => {
+          rebuildRoutes();
+          kick();
+        }, FLASH_MS - 120);
+      } else if (routesChanged) rebuildRoutes();
       kick();
+    },
+    blockRect(i) {
+      const c = modCell[i];
+      const top = heights[modIdx[i]];
+      const half = 0.5 - GAP;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const dx of [-half, half])
+        for (const dz of [-half, half])
+          for (const y of [0, top]) {
+            const [px, py] = project(c.x + 0.5 + dx, y, c.y + 0.5 + dz);
+            x0 = Math.min(x0, px); x1 = Math.max(x1, px);
+            y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+          }
+      return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     },
     dispose() {
       cancelAnimationFrame(raf);
+      window.clearTimeout(routeTimer);
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("scroll", onScroll);

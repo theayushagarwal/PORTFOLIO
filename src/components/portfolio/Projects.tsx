@@ -1,9 +1,18 @@
 import { Link } from "@tanstack/react-router";
+import { useLayoutEffect } from "react";
 import { PROJECTS, getProjectSlug } from "@/lib/site-data";
 import { imageSize } from "@/lib/images";
+import { markOrigin, takeBackSlug } from "@/lib/view-transition";
 
+const rowShot = (slug: string) => document.querySelector(`.work-row[data-slug="${slug}"] .work-shot img`);
 
 export function Projects() {
+  // Back from a case study: that row's screenshot is where the page transition settles.
+  useLayoutEffect(() => {
+    const slug = takeBackSlug();
+    if (slug) markOrigin(rowShot(slug));
+  }, []);
+
   return (
     <section id="work" aria-labelledby="work-h" className="section-block">
       <div className="wrap">
@@ -16,8 +25,8 @@ export function Projects() {
             const slug = getProjectSlug(p.name);
             const [w, h] = imageSize(p.image ?? "");
             return (
-              <li key={p.name} className="work-row">
-                <Link to={`/projects/${slug}` as never} className="work-shot" tabIndex={-1} aria-hidden="true">
+              <li key={p.name} className="work-row" data-slug={slug}>
+                <Link onClick={() => markOrigin(rowShot(slug))} to={`/projects/${slug}` as never} className="work-shot" tabIndex={-1} aria-hidden="true">
                   {p.image ? (
                     <img src={p.image} alt={`${p.name} screenshot: ${p.visualLabel}`} width={w} height={h} loading="lazy" decoding="async" />
                   ) : null}
@@ -27,7 +36,7 @@ export function Projects() {
                     {p.role}, {p.year}
                   </p>
                   <h3>
-                    <Link to={`/projects/${slug}` as never}>{p.name}</Link>
+                    <Link onClick={() => markOrigin(rowShot(slug))} to={`/projects/${slug}` as never}>{p.name}</Link>
                   </h3>
                   <p className="work-tagline">{p.tagline}</p>
                   <p className="work-summary">{p.summary}</p>
@@ -41,7 +50,7 @@ export function Projects() {
                   </dl>
                   <p className="meta">Built with {p.stack.join(", ")}</p>
                   <div className="work-links">
-                    <Link to={`/projects/${slug}` as never} className="text-link">
+                    <Link onClick={() => markOrigin(rowShot(slug))} to={`/projects/${slug}` as never} className="text-link">
                       Read the {p.name} case study
                     </Link>
                     {p.href ? (
