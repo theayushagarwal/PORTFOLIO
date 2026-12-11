@@ -101,7 +101,7 @@ export const SELECTED_LIFT = 0.55;
 export const GAP = 0.14;
 /** Pulled-apart layers: slab height and the space between slabs (bigger on narrow screens). */
 export const SLAB = 0.25;
-export const slabGap = (narrow: boolean) => (narrow ? 0.85 : 0.4);
+export const slabGap = (narrow: boolean) => (narrow ? 0.85 : 0.8);
 
 /**
  * 2D isometric projection in cell units. x goes right-down, y goes left-down, h goes up.

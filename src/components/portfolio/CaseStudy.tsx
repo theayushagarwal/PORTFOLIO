@@ -22,10 +22,10 @@ const short = (t: string, n = 30) => (t.length > n ? `${t.slice(0, n - 1).trimEn
  */
 function ArchitectureStack({ labels, active, onPick }: { labels: string[]; active: number; onPick: (i: number) => void }) {
   const count = labels.length;
-  const SLAB = 0.32;
-  const GAP = 0.5;
+  const SLAB = 0.3;
+  const GAP = 0.85;
   const W = 3;
-  const FONT = 0.3;
+  const FONT = 0.26;
   const total = count * SLAB + (count - 1) * GAP;
   const [minX] = iso(0, W, 0);
   const [maxX] = iso(W, 0, 0);
@@ -225,7 +225,7 @@ export function CaseStudy({ project }: { project: Project }) {
           </div>
         </section>
 
-        <section className="cs-section" aria-labelledby="arch-h">
+        <section className="cs-section is-wide" aria-labelledby="arch-h">
           <h2 id="arch-h">Architecture, layer by layer</h2>
           <div className="arch">
             <div className="arch-stage">

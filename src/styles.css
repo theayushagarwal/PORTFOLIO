@@ -1458,9 +1458,13 @@
   table.results td.detail {
     color: var(--muted-foreground);
   }
+  /* Architecture gets the full width: heading on top, a big stack beside the list. */
+  .cs-section.is-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .arch {
     display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 32px;
     align-items: start;
   }
@@ -1474,7 +1478,7 @@
   .arch-svg {
     width: 100%;
     height: auto;
-    max-height: 78vh;
+    max-height: calc(100vh - 140px);
     display: block;
   }
   .arch-svg path {
@@ -1498,7 +1502,7 @@
   }
   /* The active slab lifts a little (SVG user units). */
   .arch-slab.is-on {
-    transform: translateY(-0.16px);
+    transform: translate(-0.45px, -0.12px);
   }
   .arch-slab.is-on .top,
   .arch-slab.is-on .s2 {
@@ -1681,7 +1685,7 @@
       position: static;
     }
     .arch-svg {
-      max-height: 360px;
+      max-height: 440px;
     }
     .scenario li {
       grid-template-columns: minmax(0, 1fr);
