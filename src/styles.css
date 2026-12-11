@@ -1982,6 +1982,9 @@
     display: block;
   }
   /* Text sits on plain paper with a soft edge, so the floor only shows around it. */
+  .home .hero-copy,
+  .home .hero-status,
+  .home .hero-foot,
   .home .block-head,
   .home .work-body,
   .home .about > h2,

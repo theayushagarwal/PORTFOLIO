@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * A faint isometric floor behind the page below the hero. Tiles near the pointer lift a little, and
+ * A faint isometric floor behind the whole page. In the hero it fades out around the 3D field, which
+ * has its own ground and interaction. Tiles near the pointer lift a little, and
  * the floor scrolls at half speed. One canvas, drawn only when something changes. Desktop with a
  * mouse only; nothing at all on touch screens, narrow windows or with reduced motion.
  */
@@ -25,7 +26,8 @@ export function Floor() {
     let mouse: [number, number] | null = null;
     let ink = "18,18,18";
     const lift = new Map<string, number>();
-    const hero = document.getElementById("top");
+    const field = document.querySelector<HTMLElement>(".hero-field");
+    const EDGE = 90; // px over which the floor fades out next to the 3D field
 
     const readInk = () => {
       const m = getComputedStyle(document.body).color.match(/\d+/g);
@@ -47,12 +49,18 @@ export function Floor() {
 
     function draw() {
       raf = 0;
-      // The hero keeps its own clean space: the floor starts under it, with a soft edge.
-      const start = hero ? hero.getBoundingClientRect().bottom : 0;
-      if (start >= H) {
-        ctx!.clearRect(0, 0, W, H);
-        return;
-      }
+      // Around the 3D field the floor fades out, so the field keeps its own clean ground.
+      const fr = field?.getBoundingClientRect();
+      // The field's ground is a diamond in the middle of its box: cut out that diamond, not the box.
+      const fcx = fr ? fr.left + fr.width / 2 : 0;
+      const fcy = fr ? fr.top + fr.height * 0.58 : 0;
+      const fhw = fr ? fr.width * 0.5 : 0;
+      const fhh = fhw * 0.6;
+      const away = (x: number, y: number) => {
+        if (!fr || fr.bottom < 0 || fr.height === 0) return 1;
+        const m = Math.abs(x - fcx) / fhw + Math.abs(y - fcy) / fhh;
+        return Math.min(1, Math.max(0, ((m - 1) * fhw) / EDGE));
+      };
       const off = (window.scrollY * 0.5) % TH;
       const base = Math.floor((window.scrollY * 0.5) / TH) * 2;
       const cols = Math.ceil(W / TW) + 2;
@@ -65,7 +73,7 @@ export function Floor() {
             const x = c * TW + (r & 1 ? TW / 2 : 0);
             const y = r * (TH / 2) - off;
             const d = Math.hypot(x - mouse[0], y - mouse[1]);
-            if (d < R && y > start) target.set(`${c},${r + base}`, (1 - d / R) ** 2 * 18);
+            if (d < R && away(x, y) > 0.5) target.set(`${c},${r + base}`, (1 - d / R) ** 2 * 18);
           }
       }
       let moving = false;
@@ -84,10 +92,6 @@ export function Floor() {
 
       const c2 = ctx!;
       c2.clearRect(0, 0, W, H);
-      c2.save();
-      c2.beginPath();
-      c2.rect(0, Math.max(0, start), W, H);
-      c2.clip();
       c2.lineWidth = 1;
       const hw = TW / 2 - 9;
       const hh = TH / 2 - 4.5;
@@ -95,9 +99,10 @@ export function Floor() {
         for (let c = -1; c < cols; c++) {
           const x = c * TW + (r & 1 ? TW / 2 : 0);
           const y = r * (TH / 2) - off;
-          if (y < start - TH || y > H + TH) continue;
+          if (y < -TH || y > H + TH) continue;
           const h = lift.get(`${c},${r + base}`) ?? 0;
-          const fade = Math.min(1, Math.max(0, (y - start) / 140)); // soft edge under the hero
+          const fade = away(x, y);
+          if (fade <= 0) continue;
           const ty = y - h;
           if (h > 0.6) {
             c2.fillStyle = `rgba(${ink},${(0.05 + h / 140) * fade})`;
@@ -126,7 +131,6 @@ export function Floor() {
           c2.closePath();
           c2.stroke();
         }
-      c2.restore();
       if (moving) kick();
     }
 
