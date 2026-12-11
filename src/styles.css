@@ -642,16 +642,6 @@
     flex-direction: column;
     min-width: 0;
   }
-  .hero-tools {
-    position: absolute;
-    top: 24px;
-    right: 0;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 6px;
-  }
   .hero-field {
     flex: 1;
     min-height: 540px;
@@ -874,6 +864,17 @@
   .fl-layer {
     background: linear-gradient(to right, transparent 14px, var(--background) 14px);
     padding: 3px 4px 3px 0;
+  }
+  /* Stack near the right edge: names sit to its left, leader on the right of the text. */
+  .fl-layer.is-left {
+    flex-direction: row-reverse;
+    translate: -100% 0;
+    background: linear-gradient(to left, transparent 14px, var(--background) 14px);
+    padding: 3px 0 3px 4px;
+  }
+  .fl-layer.is-left::before {
+    margin-right: 0;
+    margin-left: 4px;
   }
 
   /* Work */
@@ -1220,11 +1221,6 @@
       flex: none;
       min-height: 0;
       height: 340px;
-    }
-    .hero-tools {
-      position: static;
-      justify-content: flex-start;
-      margin-bottom: 8px;
     }
     .hero-status {
       margin-top: 4px;

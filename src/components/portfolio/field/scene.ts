@@ -196,6 +196,7 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
   let visible = true;
   let started = 0;
   const labelHalf: number[] = [];
+  const layerW: number[] = [];
   let readyFired = false;
   let colorsDirty = true;
   // A link that just broke: its two systems blink orange, then traffic reroutes.
@@ -279,22 +280,10 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     kick();
   }
 
+  // The whole field always stays in view, so every system can be picked from any state.
   function camTarget() {
     const fr = frame();
-    const sel = input.selected;
-    if (!input.focused || sel < 0) return { cx: 0, cy: fr.cy, z: 1 };
-    const p = grid.pos[sel];
-    const [px, py] = iso(p.x + 0.5, p.y + 0.5, 1);
-    const narrow = W < 520;
-    const z = narrow ? 1.25 : 1.35;
-    let cx = px * 0.7;
-    let cy = fr.cy + (py - fr.cy) * 0.7;
-    if (input.explode) {
-      cx += (W * (narrow ? 0.24 : 0.12)) / s;
-      cy += (narrow ? 25 : 10) / s;
-      return { cx, cy, z: narrow ? z : 1.55 };
-    }
-    return { cx, cy, z };
+    return { cx: 0, cy: fr.cy, z: 1 };
   }
 
   const target = new Vector3();
@@ -375,7 +364,7 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     const gS1 = dimmed(pal.s1);
     const gS2 = dimmed(pal.s2);
     // Other systems fade back while a stack is open, so the layers read on their own.
-    const fade = (c: RGB) => mix(c, pal.bg, 0.6 * explodeT);
+    const fade = (c: RGB) => mix(c, pal.bg, 0.35 * explodeT);
     blockCells.forEach((c, i) => {
       if (c.mod < 0) return setFaces(i, gTop, gS1, gS2);
       if (c.mod === input.selected) return setFaces(i, pal.acc, pal.accDark, pal.acc);
@@ -632,41 +621,58 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
       packetPos.needsUpdate = true;
     }
 
-    // Labels.
+    // Layer labels first: out to the right of the stack, or to the left when the right has no room.
+    const la = leaderPos.array as Float32Array;
+    leaders.visible = showLayers && explodeT > 0.5;
+    const taken: { l: number; r: number; t: number; b: number }[] = [];
+    if (leaders.visible) {
+      const p = grid.pos[sel];
+      const reach = narrow ? 0.86 : 1.1;
+      let maxW = 0;
+      for (let j = 0; j < SLABS; j++) {
+        const el = layerLabels[j];
+        if (el.textContent !== MODULES[sel].layers[j]) {
+          el.textContent = MODULES[sel].layers[j];
+          layerW[j] = 0;
+        }
+        if (!layerW[j]) layerW[j] = el.offsetWidth;
+        maxW = Math.max(maxW, layerW[j]);
+      }
+      const [rx] = project(p.x + 1 + reach, 0, p.y + 0.5 - reach);
+      const left = rx + maxW > W - 6;
+      for (let j = 0; j < SLABS; j++) {
+        const el = layerLabels[j];
+        const z = j * (SLAB + gap) + SLAB / 2;
+        const ax = left ? p.x + GAP : p.x + 1 - GAP;
+        const az = p.y + 0.5;
+        const bx = left ? p.x - reach : p.x + 1 + reach;
+        const bz = left ? p.y + 0.5 + reach : p.y + 0.5 - reach;
+        la.set([ax, z, az, bx, z, bz], j * 6);
+        const [sx, sy] = project(bx, z, bz);
+        el.classList.toggle("is-left", left);
+        el.style.opacity = String(Math.min(1, (explodeT - 0.5) * 2));
+        el.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
+        const l = left ? sx - layerW[j] : sx;
+        taken.push({ l: l - 4, r: l + layerW[j] + 4, t: sy - 16, b: sy + 12 });
+      }
+    } else for (const el of layerLabels) el.style.opacity = "0";
+
+    // System names: hidden for the open stack itself and wherever they'd run into a layer name.
     MODULES.forEach((m, i) => {
       const el = modLabels[i];
       const on = i === sel;
       const c = modCell[i];
       let [x, y] = project(c.x + 0.5, heights[modIdx[i]], c.y + 0.5);
-      // Off-canvas blocks lose their label; near the edge the label slides inside instead of clipping.
-      const show = !(sel >= 0 && explodeT > 0.5) && (!narrow || on || i === hover) && x > 0 && x < W;
-      el.style.opacity = show ? "1" : "0";
-      if (!show) return;
-      if (!labelHalf[i]) labelHalf[i] = el.offsetWidth / 2;
-      x = Math.min(Math.max(x, labelHalf[i] + 4), W - labelHalf[i] - 4);
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    });
-    const la = leaderPos.array as Float32Array;
-    leaders.visible = showLayers && explodeT > 0.5;
-    for (let j = 0; j < SLABS; j++) {
-      const el = layerLabels[j];
-      if (!leaders.visible) {
-        el.style.opacity = "0";
-        continue;
+      let show = !(on && explodeT > 0.5) && (!narrow || on || i === hover) && x > 0 && x < W;
+      if (show) {
+        if (!labelHalf[i]) labelHalf[i] = el.offsetWidth / 2;
+        x = Math.min(Math.max(x, labelHalf[i] + 4), W - labelHalf[i] - 4);
+        const box = { l: x - labelHalf[i], r: x + labelHalf[i], t: y - 44, b: y - 20 };
+        if (taken.some((t) => box.l < t.r && box.r > t.l && box.t < t.b && box.b > t.t)) show = false;
       }
-      const p = grid.pos[sel];
-      const z = j * (SLAB + gap) + SLAB / 2;
-      const reach = narrow ? 0.86 : 1.1;
-      const ax = p.x + 1 - GAP;
-      const az = p.y + 0.5;
-      const bx = p.x + 1 + reach;
-      const bz = p.y + 0.5 - reach;
-      la.set([ax, z, az, bx, z, bz], j * 6);
-      const [sx, sy] = project(bx, z, bz);
-      el.textContent = MODULES[sel].layers[j];
-      el.style.opacity = String(Math.min(1, (explodeT - 0.5) * 2));
-      el.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
-    }
+      el.style.opacity = show ? "1" : "0";
+      if (show) el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    });
     leaderPos.needsUpdate = true;
 
     // When nothing but packets moves, draw every other frame.

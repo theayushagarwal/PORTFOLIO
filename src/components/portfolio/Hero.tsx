@@ -7,7 +7,11 @@ import { markOrigin } from "@/lib/view-transition";
 import type { FieldScene } from "./field/scene";
 
 const GRID = buildGrid(N);
-const HINT = "Click a dashed link, or use Break a link, to cut a connection and watch traffic find another way.";
+const HINT = "Click a dashed link to cut it and watch traffic find another way. Links heal on their own.";
+const HEAL_MS = 5000; // a broken link reconnects by itself after this long
+const TOUR_START_MS = 8000; // quiet time before the tour starts
+const TOUR_RESUME_MS = 20000; // quiet time after an interaction before it starts again
+const TOUR_STEP_MS = 8000; // time on each system
 
 export function Hero() {
   const [selected, setSelected] = useState(DEFAULT_SELECTED);
@@ -16,7 +20,6 @@ export function Hero() {
   const [down, setDown] = useState<ReadonlySet<number>>(() => new Set());
   const [status, setStatus] = useState(HINT);
   const [demo, setDemo] = useState(false);
-  const touched = useRef(false);
   const section = useRef<HTMLElement>(null);
   const sceneRef = useRef<FieldScene | null>(null);
 
@@ -38,117 +41,126 @@ export function Hero() {
     markOrigin(ghost);
   };
 
-  // Any real interaction ends the self-running demo for good.
-  const touch = useCallback(() => {
-    touched.current = true;
-    setDemo(false);
+  const lastInput = useRef(0);
+  const heal = useRef(new Map<number, number>());
+  const downRef = useRef(down);
+  downRef.current = down;
+
+  const linkName = (li: number) => `${MODULES[LINKS[li][0]].name} to ${MODULES[LINKS[li][1]].name}`;
+
+  // Break a link; it reconnects by itself after HEAL_MS.
+  const breakLink = useCallback((li: number, byTour: boolean) => {
+    const next = new Set(downRef.current);
+    next.add(li);
+    if (!allConnected(next)) {
+      setStatus(`Cutting ${linkName(li)} now would cut a system off completely, so it stays up.`);
+      return false;
+    }
+    setDown(next);
+    setDemo(byTour);
+    setStatus(`${byTour ? "Simulated outage: " : ""}${describeDown(next, GRID)}`);
+    if (!byTour) {
+      playSnap();
+      playReroute();
+    }
+    window.clearTimeout(heal.current.get(li));
+    heal.current.set(
+      li,
+      window.setTimeout(() => {
+        heal.current.delete(li);
+        setDown((cur) => {
+          const after = new Set(cur);
+          after.delete(li);
+          return after;
+        });
+        setStatus(`${linkName(li)} is back up.`);
+        setDemo(false);
+      }, HEAL_MS),
+    );
+    return true;
   }, []);
 
+  useEffect(() => () => heal.current.forEach((t) => window.clearTimeout(t)), []);
+
+  // Clicking a dashed link breaks it; clicking a broken one reconnects it straight away.
+  const toggleLink = useCallback(
+    (li: number) => {
+      lastInput.current = Date.now();
+      if (downRef.current.has(li)) {
+        window.clearTimeout(heal.current.get(li));
+        heal.current.delete(li);
+        const next = new Set(downRef.current);
+        next.delete(li);
+        setDown(next);
+        setStatus(`${linkName(li)} is back up.`);
+        playReroute();
+        return;
+      }
+      breakLink(li, false);
+    },
+    [breakLink],
+  );
+
   /*
-   * Self-running demo for visitors who never click: after a quiet spell, one link goes down,
-   * traffic reroutes, and a few seconds later it comes back. Silent, a few rounds at most, only
-   * while the hero is on screen, and never when the visitor prefers reduced motion.
+   * Slow tour for visitors who just watch: every few seconds the next system opens its layers,
+   * and every third step a link breaks and heals. Any hover, click or key press pauses it; it
+   * picks up again after a quiet spell. Only while the hero is on screen, never with reduced motion.
    */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = section.current;
     if (!el) return;
     let visible = false;
-    let timer = 0;
-    let rounds = 0;
-    const IDLE_MS = 7000;
-    const DOWN_MS = 4500;
-
-    const schedule = (fn: () => void, ms: number) => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        if (touched.current) return;
-        if (!visible || document.hidden) {
-          schedule(fn, 1500); // wait until the hero is back in view
-          return;
-        }
-        fn();
-      }, ms);
-    };
-    const breakOne = () => {
-      const ok = LINKS.map((_, i) => i).filter((i) => allConnected(new Set([i])));
-      const li = ok[(rounds * 3 + 1) % ok.length];
-      const next = new Set([li]);
-      setDemo(true);
-      setDown(next);
-      setStatus(`Simulated outage: ${describeDown(next, GRID)}`);
-      schedule(restoreAll, DOWN_MS);
-    };
-    const restoreAll = () => {
-      rounds += 1;
-      setDown(new Set());
-      setStatus("Link restored. Click a dashed link to break one yourself.");
-      setDemo(false);
-      if (rounds < 3) schedule(breakOne, IDLE_MS + 3000);
-    };
-
+    let step = 0;
+    const started = Date.now();
     const io = new IntersectionObserver(([en]) => {
       visible = en.isIntersecting;
     });
     io.observe(el);
-    schedule(breakOne, IDLE_MS);
-    const stop = () => touch();
-    el.addEventListener("pointerdown", stop);
-    el.addEventListener("keydown", stop);
-    return () => {
-      window.clearTimeout(timer);
-      io.disconnect();
-      el.removeEventListener("pointerdown", stop);
-      el.removeEventListener("keydown", stop);
+    const timer = window.setInterval(() => {
+      const quiet = lastInput.current ? Date.now() - lastInput.current >= TOUR_RESUME_MS : Date.now() - started >= TOUR_START_MS;
+      if (!visible || document.hidden || !quiet) return;
+      step += 1;
+      setSelected((cur) => (cur + 1) % MODULES.length);
+      setFocused(true);
+      setExplode(true);
+      if (step % 3 === 0) {
+        const ok = LINKS.map((_, i) => i).filter((i) => !downRef.current.has(i) && allConnected(new Set([...downRef.current, i])));
+        if (ok.length) breakLink(ok[step % ok.length], true);
+      }
+    }, TOUR_STEP_MS);
+    const mark = () => {
+      lastInput.current = Date.now();
     };
-  }, [touch]);
+    const stage = el.querySelector(".hero-stage") ?? el;
+    stage.addEventListener("pointermove", mark, { passive: true });
+    el.addEventListener("pointerdown", mark);
+    el.addEventListener("keydown", mark);
+    return () => {
+      window.clearInterval(timer);
+      io.disconnect();
+      stage.removeEventListener("pointermove", mark);
+      el.removeEventListener("pointerdown", mark);
+      el.removeEventListener("keydown", mark);
+    };
+  }, [breakLink]);
 
-  // Picking a system opens its layers straight away; "Hide layers" or the ground closes them.
-  const pick = useCallback((i: number) => {
-    setSelected(i);
-    setFocused(true);
-    setExplode(true);
-    playTick();
-  }, []);
-
-  const toggleLink = useCallback(
-    (li: number) => {
-      const next = new Set(down);
-      if (next.has(li)) {
-        next.delete(li);
-        setDown(next);
-        setStatus(next.size ? describeDown(next, GRID) : "All links are back up.");
-        playReroute();
+  // Picking a system opens its layers; picking the open one again closes them.
+  const pick = useCallback(
+    (i: number) => {
+      lastInput.current = Date.now();
+      playTick();
+      if (i === selected && explode) {
+        setExplode(false);
+        setFocused(false);
         return;
       }
-      next.add(li);
-      if (!allConnected(next)) {
-        const [a, b] = LINKS[li];
-        setStatus(`Cutting ${MODULES[a].name} to ${MODULES[b].name} now would cut a system off completely, so it stays up.`);
-        return;
-      }
-      setDown(next);
-      setStatus(describeDown(next, GRID));
-      playSnap();
-      playReroute();
+      setSelected(i);
+      setFocused(true);
+      setExplode(true);
     },
-    [down],
+    [selected, explode],
   );
-
-  const breakRandom = () => {
-    const ok = LINKS.map((_, i) => i).filter((i) => !down.has(i) && allConnected(new Set([...down, i])));
-    if (!ok.length) {
-      setStatus("Every remaining link is the last way to reach some system, so none can go down safely.");
-      return;
-    }
-    toggleLink(ok[Math.floor(Math.random() * ok.length)]);
-  };
-
-  const restore = () => {
-    setDown(new Set());
-    setStatus("All links are back up.");
-    playReroute();
-  };
 
   const m = MODULES[selected];
   const field = useMemo(
@@ -185,32 +197,10 @@ export function Hero() {
       </div>
 
       <div className="hero-stage">
-        <div className="hero-tools">
-          <button type="button" className="btn-chip" onClick={breakRandom}>
-            Break a link
-          </button>
-          {down.size ? (
-            <button type="button" className="btn-chip" onClick={restore}>
-              Restore links
-            </button>
-          ) : null}
-          <button
-            type="button"
-            className="btn-chip"
-            aria-pressed={explode}
-            onClick={() => {
-              setExplode(!explode);
-              setFocused(true);
-              playTick();
-            }}
-          >
-            {explode ? "Hide layers" : "Show layers"}
-          </button>
-        </div>
         <div
           className="hero-field"
           role="img"
-          aria-label="Map of six shipped systems connected by data links. Use the buttons to pick a system, break a link or show its layers."
+          aria-label="Map of six shipped systems connected by data links. Use the buttons below to pick a system and see its layers."
         >
           <SystemsField
             {...field}
@@ -218,6 +208,7 @@ export function Hero() {
             onModule={pick}
             onLink={toggleLink}
             onGround={() => {
+              lastInput.current = Date.now();
               setFocused(false);
               setExplode(false);
             }}
