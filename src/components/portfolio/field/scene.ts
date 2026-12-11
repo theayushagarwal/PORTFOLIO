@@ -166,7 +166,9 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
   const modLabels = MODULES.map((m) => {
     const el = document.createElement("div");
     el.className = "fl fl-mod";
-    el.textContent = m.name;
+    const name = document.createElement("span");
+    name.textContent = m.name;
+    el.appendChild(name);
     labelsEl.appendChild(el);
     return el;
   });
@@ -659,21 +661,35 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
     } else for (const el of layerLabels) el.style.opacity = "0";
 
     // System names: hidden for the open stack itself and wherever they'd run into a layer name.
-    MODULES.forEach((m, i) => {
+    // Where two names would overlap, the later one climbs on a longer tick until it is clear.
+    const placed: { l: number; r: number; t: number; b: number }[] = [];
+    const hits = (b: { l: number; r: number; t: number; b: number }, list: typeof placed) =>
+      list.some((t) => b.l < t.r && b.r > t.l && b.t < t.b && b.b > t.t);
+    const order = MODULES.map((_, i) => i).sort((a, b) => (a === sel ? -1 : b === sel ? 1 : 0));
+    for (const i of order) {
       const el = modLabels[i];
       const on = i === sel;
       const c = modCell[i];
       let [x, y] = project(c.x + 0.5, heights[modIdx[i]], c.y + 0.5);
       let show = !(on && explodeT > 0.5) && (!narrow || on || i === hover) && x > 0 && x < W;
+      let lift = 0;
       if (show) {
         if (!labelHalf[i]) labelHalf[i] = el.offsetWidth / 2;
         x = Math.min(Math.max(x, labelHalf[i] + 4), W - labelHalf[i] - 4);
-        const box = { l: x - labelHalf[i], r: x + labelHalf[i], t: y - 44, b: y - 20 };
-        if (taken.some((t) => box.l < t.r && box.r > t.l && box.t < t.b && box.b > t.t)) show = false;
+        const at = (l: number) => ({ l: x - labelHalf[i] - 3, r: x + labelHalf[i] + 3, t: y - 46 - l, b: y - 20 - l });
+        if (hits(at(0), taken)) show = false;
+        else {
+          while (lift < 72 && hits(at(lift), placed)) lift += 9;
+          if (hits(at(lift), placed) || hits(at(lift), taken)) show = false;
+          else placed.push(at(lift));
+        }
       }
       el.style.opacity = show ? "1" : "0";
-      if (show) el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    });
+      if (show) {
+        el.style.transform = `translate(${x.toFixed(1)}px, ${(y - lift).toFixed(1)}px)`;
+        el.style.setProperty("--lift", `${lift}px`);
+      }
+    }
     leaderPos.needsUpdate = true;
 
     // When nothing but packets moves, draw every other frame.

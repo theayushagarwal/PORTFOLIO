@@ -833,17 +833,22 @@
   }
   /* Module name sits above a short tick that points at the block. */
   .fl-mod {
-    margin-top: -40px;
+    margin-top: -44px;
     translate: -50% 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 6px;
   }
+  /* A paper backing so a name stays readable where it crosses blocks. */
+  .fl-mod > span {
+    background: var(--background);
+    padding: 2px 5px;
+  }
   .fl-mod::after {
     content: "";
     width: 1px;
-    height: 14px;
+    height: calc(14px + var(--lift, 0px));
     background: currentColor;
   }
   .fl-layer {
@@ -1226,6 +1231,13 @@
       flex: none;
       min-height: 0;
       height: 340px;
+    }
+  }
+  /* Tablets: the field gets the full width and more height. */
+  @media (min-width: 520px) and (max-width: 900px) {
+    .hero-field {
+      margin-inline: -20px;
+      height: min(70vw, 600px);
     }
   }
   /* Phones: the field runs edge to edge (it is wider than tall, so width is what limits it). */
