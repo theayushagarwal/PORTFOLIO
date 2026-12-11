@@ -51,3 +51,6 @@ posts/
 *.tgz
 
 
+
+# Generated codebase dump (can contain private files)
+portfolio_codebase_complete.pdf
