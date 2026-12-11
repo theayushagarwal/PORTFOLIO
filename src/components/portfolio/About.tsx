@@ -1,4 +1,5 @@
 import { PROFILE } from "@/lib/site-data";
+import { Staircase } from "./iso/IsoParts";
 
 const MILESTONES = [
   {
@@ -43,6 +44,13 @@ const MILESTONES = [
   },
 ];
 
+const STEPS: [string, string][] = [
+  ["June 2026", "Veltrix and Vurlo"],
+  ["July 2026", "Vcentre and this portfolio"],
+  ["Nov 2026", "Carrel, AegisFlow, Chronosync"],
+  ["2026 to 2030", "B.Tech CSE, VIT Vellore"],
+];
+
 export function About() {
   return (
     <section id="about" aria-labelledby="about-h" className="section-block">
@@ -64,6 +72,7 @@ export function About() {
               <dd>{PROFILE.previously}</dd>
             </div>
           </dl>
+          <Staircase steps={STEPS} />
           <h3 className="about-sub">Milestones</h3>
           <ol className="timeline">
             {MILESTONES.map((m) => (

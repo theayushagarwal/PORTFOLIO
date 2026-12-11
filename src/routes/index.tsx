@@ -8,6 +8,8 @@ import { Faq } from "@/components/portfolio/Faq";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
 import { FAQ_JSON_LD } from "@/lib/faq";
+import { Floor } from "@/components/portfolio/iso/Floor";
+import { SectionRules } from "@/components/portfolio/iso/SectionRules";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,11 +44,13 @@ export const Route = createFileRoute("/")({
 
 function Portfolio() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="home min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_JSON_LD }} />
       <a href="#main" className="skip-link">
         Skip to content
       </a>
+      <Floor />
+      <SectionRules />
       <Nav />
       <main id="main">
         <Hero />

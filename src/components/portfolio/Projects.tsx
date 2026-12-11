@@ -3,6 +3,8 @@ import { useLayoutEffect } from "react";
 import { PROJECTS, getProjectSlug } from "@/lib/site-data";
 import { imageSize } from "@/lib/images";
 import { markOrigin, takeBackSlug } from "@/lib/view-transition";
+import { MODULES } from "./field/model";
+import { SystemBuild } from "./iso/IsoParts";
 
 const rowShot = (slug: string) => document.querySelector(`.work-row[data-slug="${slug}"] .work-shot img`);
 
@@ -24,14 +26,15 @@ export function Projects() {
           {PROJECTS.map((p) => {
             const slug = getProjectSlug(p.name);
             const [w, h] = imageSize(p.image ?? "");
+            const layers = MODULES.find((m) => m.slug === slug)?.layers;
             return (
               <li key={p.name} className="work-row" data-slug={slug}>
-                <Link onClick={() => markOrigin(rowShot(slug))} to={`/projects/${slug}` as never} className="work-shot" tabIndex={-1} aria-hidden="true">
-                  {p.image ? (
-                    <img src={p.image} alt={`${p.name} screenshot: ${p.visualLabel}`} width={w} height={h} loading="lazy" decoding="async" />
-                  ) : null}
-                </Link>
                 <div className="work-body">
+                  <Link onClick={() => markOrigin(rowShot(slug))} to={`/projects/${slug}` as never} className="work-shot" tabIndex={-1} aria-hidden="true">
+                    {p.image ? (
+                      <img src={p.image} alt={`${p.name} screenshot: ${p.visualLabel}`} width={w} height={h} loading="lazy" decoding="async" />
+                    ) : null}
+                  </Link>
                   <p className="meta">
                     {p.role}, {p.year}
                   </p>
@@ -65,6 +68,7 @@ export function Projects() {
                     ) : null}
                   </div>
                 </div>
+                {layers ? <SystemBuild layers={layers} /> : null}
               </li>
             );
           })}

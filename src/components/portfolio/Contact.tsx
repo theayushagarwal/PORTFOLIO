@@ -1,4 +1,5 @@
 import { PLATFORM_PROFILES, PROFILE } from "@/lib/site-data";
+import { ContactWire } from "./iso/IsoParts";
 
 const handle = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
@@ -14,6 +15,7 @@ export function Contact() {
           <a className="contact-mail" href={`mailto:${PROFILE.email}`}>
             {PROFILE.email}
           </a>
+          <ContactWire trigger=".contact-mail" />
         </div>
         <div>
           <p className="contact-note">
