@@ -23,8 +23,8 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="eyebrow mb-4">404 — not found</p>
-        <h1 className="text-4xl font-semibold text-foreground">
+        <p className="meta mb-4">Error 404</p>
+        <h1 className="text-4xl font-medium tracking-tight text-foreground">
           This page slipped through the cracks
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
@@ -33,7 +33,7 @@ function NotFoundComponent() {
         <div className="mt-8">
           <Link
             to="/"
-            className="btn-primary inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-medium"
+            className="btn-primary"
           >
             Back to home
           </Link>
@@ -53,7 +53,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <p className="eyebrow mb-4">Something broke</p>
+        <p className="meta mb-4">Something broke</p>
         <h1 className="text-2xl font-semibold text-foreground">This page didn't load</h1>
         <p className="mt-2 text-sm text-muted-foreground">Try refreshing, or head back home.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
@@ -62,13 +62,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="btn-primary inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-medium"
+            className="btn-primary"
           >
             Try again
           </button>
           <a
             href="/"
-            className="btn-ghost inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-medium"
+            className="btn-ghost"
           >
             Go home
           </a>
@@ -91,9 +91,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Ayush Agarwal — 17yo Systems & Agent Engineer, B.Tech CSE @ VIT Vellore '30. Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix & Vcentre.",
       },
       { name: "author", content: "Ayush Agarwal" },
-      { name: "theme-color", content: "#09090B" },
+      { name: "theme-color", content: "#EEECE6", media: "(prefers-color-scheme: light)" },
+      { name: "theme-color", content: "#22201C", media: "(prefers-color-scheme: dark)" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: "Ayush Portfolio" },
       {
         property: "og:title",
@@ -112,7 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Ayush Agarwal — 17yo Systems & Agent Engineer, B.Tech CSE @ VIT Vellore '30. Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix & Vcentre.",
       },
-      { name: "color-scheme", content: "dark" },
+      { name: "color-scheme", content: "light dark" },
       { property: "og:url", content: "https://theayush.pages.dev/" },
       { property: "og:image", content: "https://theayush.pages.dev/vurlo-preview.webp" },
       { property: "og:image:width", content: "1024" },
@@ -154,7 +155,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },
-      { rel: "preload", href: "/vurlo-preview.webp?v=1.2", as: "image", type: "image/webp" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
@@ -163,7 +163,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap",
       },
     ],
   }),
@@ -307,10 +307,14 @@ const ITEM_LIST_JSON_LD = JSON.stringify({
   }),
 });
 
+// Runs before first paint so a returning visitor who chose dark mode never sees a light flash.
+const THEME_INIT = `try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.classList.add("dark");if(t)document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",t==="dark"?"#22201C":"#EEECE6")})})}catch(e){}`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
         <HeadContent />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: PERSON_JSON_LD }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }} />
@@ -318,7 +322,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ITEM_LIST_JSON_LD }} />
       </head>
       <body>
-        <div className="noise-overlay" />
         {children}
         <Scripts />
       </body>

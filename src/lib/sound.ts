@@ -39,8 +39,36 @@ function jitter(base: number, percent: number): number {
   return base + (Math.random() * 2 - 1) * range;
 }
 
+// Sound is off until the visitor turns it on with the speaker button. The choice is remembered.
+const SOUND_KEY = "sound";
+let soundEnabled = false;
+if (typeof window !== "undefined") {
+  try {
+    soundEnabled = localStorage.getItem(SOUND_KEY) === "on";
+  } catch {
+    soundEnabled = false;
+  }
+}
+
+export function isSoundEnabled(): boolean {
+  return soundEnabled;
+}
+
+export function setSoundEnabled(on: boolean) {
+  soundEnabled = on;
+  try {
+    localStorage.setItem(SOUND_KEY, on ? "on" : "off");
+  } catch {
+    /* storage unavailable: keep the in-memory setting */
+  }
+  if (on) resumeAudio().catch(() => {});
+  else if (audioCtx && audioCtx.state === "running") audioCtx.suspend().catch(() => {});
+  window.dispatchEvent(new CustomEvent("soundchange", { detail: on }));
+}
+
 // Synchronously ensure audio context is active (avoids async/await microtask delay)
 function resumeContextSync(): boolean {
+  if (!soundEnabled) return false;
   if (!audioCtx) {
     initAudio();
   }
@@ -77,6 +105,7 @@ export function initAudioOnFirstInteraction() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
 
   const handleInteraction = () => {
+    if (!soundEnabled) return cleanup();
     resumeAudio().catch((e) => console.warn("Failed to resume context on interaction:", e));
     cleanup();
   };
@@ -347,4 +376,50 @@ export function playExit() {
 
   noiseSource.start(now);
   noiseSource.stop(now + duration);
+}
+
+/** A short falling "snap" for a link going down. */
+export function playSnap() {
+  if (!resumeContextSync() || !audioCtx) return;
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(520, now);
+  osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+  gain.gain.setValueAtTime(0.07, now);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.onended = () => {
+    osc.disconnect();
+    gain.disconnect();
+  };
+  osc.start(now);
+  osc.stop(now + 0.21);
+}
+
+/** Two rising notes: traffic found another way, or links came back. */
+export function playReroute() {
+  if (!resumeContextSync() || !audioCtx) return;
+  const ctx = audioCtx;
+  const now = ctx.currentTime;
+  [660, 880].forEach((f, i) => {
+    const t = now + 0.12 + i * 0.09;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(f, t);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.onended = () => {
+      osc.disconnect();
+      gain.disconnect();
+    };
+    osc.start(t);
+    osc.stop(t + 0.17);
+  });
 }

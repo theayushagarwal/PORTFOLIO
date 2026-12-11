@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PROJECTS } from "@/lib/site-data";
-import { WorkspacePanel } from "@/components/portfolio/WorkspacePanel";
+import { CaseStudy } from "@/components/portfolio/CaseStudy";
 
 export const Route = createFileRoute("/projects/chronosync")({
   head: () => ({
@@ -97,7 +97,7 @@ function ChronosyncCaseStudy() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: CHRONOSYNC_BREADCRUMB_JSON_LD }}
       />
-      <WorkspacePanel project={project} />
+      <CaseStudy project={project} />
     </>
   );
 }

@@ -192,29 +192,30 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-foreground/30 animate-in fade-in duration-150"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/95 shadow-2xl shadow-cyan-950/40 focus:outline-none"
+        role="dialog" aria-label="Command menu" className="w-full max-w-xl overflow-hidden border border-foreground bg-background text-foreground focus:outline-none"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleModalKeyDown}
         tabIndex={0}
       >
         {/* Search Header */}
-        <div className="flex items-center border-b border-slate-800 px-4 py-3">
-          <Search className="h-5 w-5 text-cyan-400 mr-3 shrink-0" />
+        <div className="flex items-center border-b border-rule px-4 py-3">
+          <Search className="h-5 w-5 mr-3 shrink-0 text-muted-foreground" aria-hidden="true" />
           <input
             type="text"
-            placeholder="Type a command or search projects, tech stack..."
+            placeholder="Search projects, sections and links"
+            aria-label="Search commands"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none"
+            className="w-full min-h-8 bg-transparent text-[15px] placeholder:text-muted-foreground focus:outline-none"
             autoFocus
           />
           <button
             onClick={() => setOpen(false)}
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+            aria-label="Close" className="grid h-11 w-11 place-items-center text-muted-foreground hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
@@ -223,7 +224,7 @@ export function CommandPalette() {
         {/* Results List */}
         <div className="max-h-80 overflow-y-auto p-2">
           {filteredItems.length === 0 ? (
-            <div className="py-8 text-center text-sm text-slate-500">
+            <div className="py-8 text-center text-sm text-muted-foreground">
               No matching commands found.
             </div>
           ) : (
@@ -239,17 +240,17 @@ export function CommandPalette() {
                     setOpen(false);
                   }}
                   onMouseEnter={() => setSelectedIndex(idx)}
-                  className={`flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-xs transition-colors ${
-                    isSelected ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/30" : "text-slate-300 hover:bg-slate-800/60"
+                  className={`flex min-h-11 cursor-pointer items-center justify-between px-3.5 py-2 text-sm ${
+                    isSelected ? "bg-foreground text-background" : "text-foreground"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <Icon className={`h-4 w-4 ${isSelected ? "text-cyan-400" : "text-slate-400"}`} />
+                    <Icon className="h-4 w-4 opacity-70" aria-hidden="true" />
                     <span className="font-medium">{item.title}</span>
                   </div>
 
                   {item.badge && (
-                    <span className="rounded-md border border-slate-700 bg-slate-800/80 px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                    <span className="font-mono text-[12px] opacity-70">
                       {item.badge}
                     </span>
                   )}
@@ -260,12 +261,12 @@ export function CommandPalette() {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="flex items-center justify-between border-t border-slate-800/80 bg-slate-950/60 px-4 py-2 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between border-t border-rule px-4 py-2 font-mono text-[12px] text-muted-foreground">
           <div className="flex items-center gap-3">
-            <span><kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">↑↓</kbd> Navigate</span>
-            <span><kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">↵</kbd> Select</span>
+            <span><kbd className="font-mono">↑↓</kbd> Navigate</span>
+            <span><kbd className="font-mono">↵</kbd> Select</span>
           </div>
-          <span><kbd className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">ESC</kbd> Close</span>
+          <span><kbd className="font-mono">ESC</kbd> Close</span>
         </div>
       </div>
     </div>
@@ -280,11 +281,13 @@ export function CommandPaletteTrigger() {
   return (
     <button
       onClick={trigger}
-      className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/80 px-2.5 sm:px-3 py-1.5 text-xs text-slate-400 hover:border-slate-700 hover:text-slate-200 transition-colors"
-      title="Open Command Palette (Cmd+K)"
+      type="button"
+      className="hidden h-11 items-center gap-2 border border-input px-3 text-foreground transition-colors hover:border-foreground sm:inline-flex"
+      aria-label="Command menu, Ctrl K"
+      title="Command menu (Ctrl or Cmd + K)"
     >
-      <Command className="h-3.5 w-3.5 text-cyan-400" />
-      <span className="hidden sm:inline font-mono text-[11px]">⌘K</span>
+      <Command className="h-4 w-4" aria-hidden="true" />
+      <span className="font-mono text-[12px]">Ctrl K</span>
     </button>
   );
 }
