@@ -281,9 +281,10 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
   }
 
   // The whole field always stays in view, so every system can be picked from any state.
+  // On phones the outer corners are plain paving, so the view crops them to make the systems bigger.
   function camTarget() {
     const fr = frame();
-    return { cx: 0, cy: fr.cy, z: 1 };
+    return { cx: 0, cy: fr.cy, z: W < 520 ? 1.22 : 1 };
   }
 
   const target = new Vector3();
@@ -689,6 +690,7 @@ export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, labels
   applyStaticColors();
   rebuildRoutes();
   resize();
+  Object.assign(cam, camTarget()); // start at the resting view, no zoom on load
   onScroll();
 
   return {

@@ -60,6 +60,13 @@ type Props = {
  * shown while three.js loads, and kept as the whole experience for reduced motion or no WebGL.
  * It still responds: picking, breaking links and layers all work, just without movement.
  */
+/** Same crop as the 3D view on phones: zoom in on the centre of the frame. */
+function crop(fr: { x: number; y: number; w: number; h: number }, z: number) {
+  const w = fr.w / z;
+  const h = fr.h / z;
+  return `${r(fr.x + (fr.w - w) / 2)} ${r(fr.y + (fr.h - h) / 2)} ${r(w)} ${r(h)}`;
+}
+
 export function FieldSvg({ selected, focused, explode, down, narrow, onModule, onLink, onGround }: Props) {
   const fr = frame();
   const fl = useMemo(() => flows(GRID, down), [down]);
@@ -67,7 +74,7 @@ export function FieldSvg({ selected, focused, explode, down, narrow, onModule, o
 
   return (
     <svg
-      viewBox={`${r(fr.x)} ${r(fr.y)} ${r(fr.w)} ${r(fr.h)}`}
+      viewBox={narrow ? crop(fr, 1.22) : `${r(fr.x)} ${r(fr.y)} ${r(fr.w)} ${r(fr.h)}`}
       preserveAspectRatio="xMidYMid meet"
       aria-hidden="true"
       className="field-svg"

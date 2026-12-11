@@ -1222,6 +1222,13 @@
       min-height: 0;
       height: 340px;
     }
+  }
+  /* Phones: the field runs edge to edge (it is wider than tall, so width is what limits it). */
+  @media (max-width: 519px) {
+    .hero-field {
+      margin-inline: -20px;
+      height: 290px;
+    }
     .hero-status {
       margin-top: 4px;
     }

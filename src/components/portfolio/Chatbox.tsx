@@ -25,10 +25,10 @@ const HISTORY_TURNS = 8;
 type Prompt = { label: string; query: string };
 
 const HOME_PROMPTS: Prompt[] = [
+  { label: "Which project should I look at?", query: "Which of your projects should I look at first?" },
   { label: "How Veltrix checks its posts", query: "How does Veltrix's consensus system work?" },
   { label: "Vurlo, the store", query: "Tell me about Vurlo.store" },
   { label: "Availability", query: "Are you open to freelance or full-time roles?" },
-  { label: "Main stack", query: "What is your main technology stack?" },
 ];
 
 /* On a case study the suggestions are about that system. */
@@ -69,6 +69,18 @@ const pageSlug = (path: string) => /^\/projects\/([a-z]+)/.exec(path)?.[1];
 
 function getLocalResponse(prompt: string): string {
   const lowercase = prompt.toLowerCase();
+
+  if (/which (of your )?projects?|where (should i|do i) start|look at first/.test(lowercase)) {
+    return [
+      "Depends on what you care about most:",
+      "- Backend reliability: [AegisFlow](/projects/aegisflow), a scheduler with 31 invariants and a recovery ramp.",
+      "- AI agents: [Veltrix](/projects/veltrix), a multi-model pipeline where two models must agree before a post ships.",
+      "- Real-time collaboration: [Carrel](/projects/carrel), a CRDT code editor with host handover.",
+      "- Full-stack commerce: [Vurlo](/projects/vurlo), a live store with Razorpay and atomic stock locks.",
+      "- Testing tools: [Chronosync](/projects/chronosync), a visual regression studio.",
+      "Tell me which one fits and I'll go deeper.",
+    ].join("\n");
+  }
 
   if (
     lowercase.includes("veltrix") ||

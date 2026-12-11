@@ -43,7 +43,7 @@ export function CommandPalette() {
   const items: CommandItem[] = [
     {
       id: "proj-vurlo",
-      title: "Vurlo — E-commerce SaaS Storefront",
+      title: "Vurlo: E-commerce SaaS Storefront",
       category: "Projects",
       icon: Code,
       badge: "Razorpay + Firebase",
@@ -53,7 +53,7 @@ export function CommandPalette() {
     },
     {
       id: "proj-carrel",
-      title: "Carrel — Real-Time Collaborative Workspace",
+      title: "Carrel: Real-Time Collaborative Workspace",
       category: "Projects",
       icon: Code,
       badge: "Yjs CRDT + WebSockets",
@@ -63,7 +63,7 @@ export function CommandPalette() {
     },
     {
       id: "proj-aegisflow",
-      title: "AegisFlow — Bayesian HMM Cluster Scheduler",
+      title: "AegisFlow: Bayesian HMM Cluster Scheduler",
       category: "Projects",
       icon: Cpu,
       badge: "-87% Misses · 0.64ms",
@@ -73,7 +73,7 @@ export function CommandPalette() {
     },
     {
       id: "proj-chronosync",
-      title: "Chronosync — Visual Diff & Web Monitor",
+      title: "Chronosync: Visual Diff & Web Monitor",
       category: "Projects",
       icon: Database,
       badge: "Playwright + FastAPI",
@@ -83,7 +83,7 @@ export function CommandPalette() {
     },
     {
       id: "proj-veltrix",
-      title: "Veltrix — Autonomous Instagram AI Pipeline",
+      title: "Veltrix: Autonomous Instagram AI Pipeline",
       category: "Projects",
       icon: Cpu,
       badge: "Gemini + Adversarial AI",
@@ -93,7 +93,7 @@ export function CommandPalette() {
     },
     {
       id: "proj-vcentre",
-      title: "Vcentre — Competitor Intelligence Scraper",
+      title: "Vcentre: Competitor Intelligence Scraper",
       category: "Projects",
       icon: Database,
       badge: "Nightly Analytics",
