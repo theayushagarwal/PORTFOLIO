@@ -2218,16 +2218,22 @@
 .work-build {
   display: block;
   width: 100%;
+}
+.work-build svg .b-split,
+.work-build svg .b-label {
+  cursor: pointer;
+}
+.build-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: none;
-  color: inherit;
-  text-align: left;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 15px;
   cursor: pointer;
-}
-.work-build:focus-visible {
-  outline: 2px solid var(--foreground);
-  outline-offset: 6px;
 }
 .work-build .hit {
   fill: transparent;
@@ -2246,7 +2252,7 @@
 .build-note {
   display: block;
   min-height: 3em;
-  margin: 8px 0 0;
+  margin: 8px 0 4px;
   max-width: 420px;
   font-size: 14px;
   line-height: 1.45;

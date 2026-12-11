@@ -64,25 +64,23 @@ export const PICK_SYSTEM = "pick-system";
 
 /**
  * A system's layers: a tower rises out of the floor, then splits, with a name on each layer.
- * Hovering a layer shows what it does; clicking opens the system in the 3D field at the top.
+ * Pointing at a layer shows what it does; clicking keeps it selected. A separate link opens the
+ * system in the 3D field at the top of the page.
  */
 export function SystemBuild({ slug, name, layers, notes }: { slug: string; name: string; layers: string[]; notes: string[] }) {
-  const ref = useBuildOnView<HTMLButtonElement>(0.35);
+  const ref = useBuildOnView<HTMLDivElement>(0.35);
   const [hover, setHover] = useState(-1);
+  const [picked, setPicked] = useState(-1);
   const SL = 0.42;
   const GAP = 0.62;
+  const shown = hover >= 0 ? hover : picked;
+  const pick = (i: number) => setPicked((cur) => (cur === i ? -1 : i));
   const open = () => {
     window.dispatchEvent(new CustomEvent(PICK_SYSTEM, { detail: slug }));
     document.getElementById("top")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   return (
-    <button
-      ref={ref}
-      type="button"
-      className="iso iso-build work-build"
-      onClick={open}
-      onPointerLeave={() => setHover(-1)}
-    >
+    <div ref={ref} className="iso iso-build work-build" onPointerLeave={() => setHover(-1)}>
       <svg viewBox="-120 -170 430 300" aria-hidden="true">
         <Plates x0={0} y0={0} n={3} m={3} />
         <g className="b-rise">
@@ -92,8 +90,9 @@ export function SystemBuild({ slug, name, layers, notes }: { slug: string; name:
               className="b-split"
               style={vars({ "--i": i, "--split": `${-i * GAP * S}px` })}
               onPointerEnter={() => setHover(i)}
+              onClick={() => pick(i)}
             >
-              <Box x={1} y={1} w={1} d={1} z={i * SL} h={SL} on={hover === -1 ? i === layers.length - 1 : i === hover} />
+              <Box x={1} y={1} w={1} d={1} z={i * SL} h={SL} on={shown === -1 ? i === layers.length - 1 : i === shown} />
             </g>
           ))}
         </g>
@@ -103,9 +102,10 @@ export function SystemBuild({ slug, name, layers, notes }: { slug: string; name:
           return (
             <g
               key={layer}
-              className={i === hover ? "b-label is-hot" : "b-label"}
+              className={i === shown ? "b-label is-hot" : "b-label"}
               style={vars({ "--i": i })}
               onPointerEnter={() => setHover(i)}
+              onClick={() => pick(i)}
             >
               <rect className="hit" x={fx(ax)} y={fx(ly - 12)} width="190" height="24" />
               <path className="lead" d={`M${fx(ax)} ${fx(ly)}H${fx(ax + 64)}`} />
@@ -116,10 +116,13 @@ export function SystemBuild({ slug, name, layers, notes }: { slug: string; name:
           );
         })}
       </svg>
-      <span className="build-note">
-        {hover >= 0 ? notes[hover] : `Point at a layer to see what it does. Click to open ${name} in the field above.`}
-      </span>
-    </button>
+      <p className="build-note" aria-hidden="true">
+        {shown >= 0 ? notes[shown] : "Point at or click a layer to see what it does."}
+      </p>
+      <button type="button" className="text-link build-open" onClick={open}>
+        Open {name} in the 3D field
+      </button>
+    </div>
   );
 }
 
