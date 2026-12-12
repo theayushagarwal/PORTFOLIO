@@ -575,7 +575,7 @@
     margin-bottom: 48px;
   }
   .block-head h2,
-  .about > h2 {
+  .about-side > h2 {
     margin: 0;
     font-size: clamp(28px, 3vw, 40px);
     line-height: 1.1;
@@ -974,6 +974,30 @@
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     gap: 48px;
+  }
+  .about-photo {
+    margin: 28px 0 0;
+    max-width: 240px;
+  }
+  .about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--rule-strong);
+    background: var(--surface);
+  }
+  .about-photo figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted-foreground);
+  }
+  @media (max-width: 767px) {
+    .about-photo {
+      max-width: 160px;
+      margin: 20px 0 8px;
+    }
   }
   .about-bio {
     margin: 0 0 16px;
@@ -2017,7 +2041,7 @@
   .floor-page .hero-foot,
   .floor-page .block-head,
   .floor-page .work-body,
-  .floor-page .about > h2,
+  .floor-page .about-side,
   .floor-page .about-body,
   .floor-page .stack-rows,
   .floor-page .faq-list,

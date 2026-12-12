@@ -5,6 +5,7 @@ export const IMAGE_SIZE: Record<string, [number, number]> = {
   "/aegisflow-invariants-terminal.webp": [1280, 720],
   "/aegisflow-preview.webp": [1280, 720],
   "/aegisflow-telemetry-audit.webp": [1280, 720],
+  "/ayush-agarwal.webp": [400, 400],
   "/carrel-preview.webp": [1280, 762],
   "/carrel-roles.webp": [1280, 762],
   "/chronosync-heatmap.webp": [1280, 720],

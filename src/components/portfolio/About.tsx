@@ -55,7 +55,20 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-h" className="section-block">
       <div className="wrap about">
-        <h2 id="about-h">About</h2>
+        <div className="about-side">
+          <h2 id="about-h">About</h2>
+          <figure className="about-photo">
+            <img
+              src="/ayush-agarwal.webp"
+              alt="Ayush Agarwal, standing with his arms crossed"
+              width={400}
+              height={400}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>Ayush Agarwal, B.Tech CSE at VIT Vellore</figcaption>
+          </figure>
+        </div>
         <div className="about-body">
           {PROFILE.bio.map((para) => (
             <p key={para.slice(0, 16)} className="about-bio">
