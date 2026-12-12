@@ -75,6 +75,11 @@ export function Projects() {
             );
           })}
         </ol>
+        <p className="work-more">
+          <Link to="/projects" className="btn-ghost">
+            See every project on one map
+          </Link>
+        </p>
       </div>
     </section>
   );

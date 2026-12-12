@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
 import { Route as ProjectsVurloRouteImport } from './routes/projects/vurlo'
 import { Route as ProjectsVeltrixRouteImport } from './routes/projects/veltrix'
 import { Route as ProjectsVcentreRouteImport } from './routes/projects/vcentre'
@@ -28,6 +29,11 @@ const LlmsFullDottxtRoute = LlmsFullDottxtRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsVurloRoute = ProjectsVurloRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/projects/vcentre': typeof ProjectsVcentreRoute
   '/projects/veltrix': typeof ProjectsVeltrixRoute
   '/projects/vurlo': typeof ProjectsVurloRoute
+  '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/projects/vcentre': typeof ProjectsVcentreRoute
   '/projects/veltrix': typeof ProjectsVeltrixRoute
   '/projects/vurlo': typeof ProjectsVurloRoute
+  '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/projects/vcentre': typeof ProjectsVcentreRoute
   '/projects/veltrix': typeof ProjectsVeltrixRoute
   '/projects/vurlo': typeof ProjectsVurloRoute
+  '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/projects/vcentre'
     | '/projects/veltrix'
     | '/projects/vurlo'
+    | '/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
     | '/projects/vcentre'
     | '/projects/veltrix'
     | '/projects/vurlo'
+    | '/projects'
   id:
     | '__root__'
     | '/'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/projects/vcentre'
     | '/projects/veltrix'
     | '/projects/vurlo'
+    | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +170,7 @@ export interface RootRouteChildren {
   ProjectsVcentreRoute: typeof ProjectsVcentreRoute
   ProjectsVeltrixRoute: typeof ProjectsVeltrixRoute
   ProjectsVurloRoute: typeof ProjectsVurloRoute
+  ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects/': {
+      id: '/projects/'
+      path: '/projects'
+      fullPath: '/projects/'
+      preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects/vurlo': {
@@ -246,6 +266,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsVcentreRoute: ProjectsVcentreRoute,
   ProjectsVeltrixRoute: ProjectsVeltrixRoute,
   ProjectsVurloRoute: ProjectsVurloRoute,
+  ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

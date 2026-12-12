@@ -49,8 +49,21 @@ export function takeBackSlug(): string | null {
 }
 
 /** Router option: transition only when the page changes, and never with reduced motion. */
-export const viewTransitionTypes = ({ pathChanged }: { pathChanged: boolean }) => {
+export const viewTransitionTypes = ({
+  pathChanged,
+  fromLocation,
+  toLocation,
+}: {
+  pathChanged: boolean;
+  fromLocation?: { pathname: string };
+  toLocation: { pathname: string };
+}) => {
   if (!pathChanged) return false as const;
   if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false as const;
+  // Between home and /projects the old page tilts into a slab and sinks, and the new one drops onto it.
+  const a = fromLocation?.pathname.replace(/\/$/, "") || "/";
+  const b = toLocation.pathname.replace(/\/$/, "") || "/";
+  const pair = [a || "/", b || "/"].sort().join(" ");
+  if (pair === "/ /projects") return ["stack"];
   return ["page"];
 };

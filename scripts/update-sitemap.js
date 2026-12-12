@@ -10,6 +10,7 @@ const rfcDate = now.toUTCString();
 // src/lib/project-dates.ts), not the build date: Google ignores a lastmod that moves on every deploy.
 const routes = [
   { loc: "https://theayush.pages.dev/", changefreq: "weekly", priority: "1.0", lastmod: "2026-12-11" },
+  { loc: "https://theayush.pages.dev/projects", changefreq: "weekly", priority: "0.9", lastmod: "2026-12-12" },
   { loc: "https://theayush.pages.dev/projects/vurlo", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },
   { loc: "https://theayush.pages.dev/projects/carrel", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },
   { loc: "https://theayush.pages.dev/projects/aegisflow", changefreq: "monthly", priority: "0.8", lastmod: "2026-12-11" },

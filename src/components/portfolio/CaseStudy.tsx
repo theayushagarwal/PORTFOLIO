@@ -11,6 +11,8 @@ import { SHOT, rememberCase } from "@/lib/view-transition";
 import { Floor } from "./iso/Floor";
 import { SectionRules } from "./iso/SectionRules";
 import { useBuildOnView } from "./iso/IsoParts";
+import { BreakIt } from "./iso/BreakIt";
+import { FAILURES } from "@/lib/project-failures";
 
 const r = (v: number) => Math.round(v * 100) / 100;
 const pt = (x: number, y: number, h: number) => {
@@ -347,6 +349,16 @@ export function CaseStudy({ project }: { project: Project }) {
                 <li key={f}>{f}</li>
               ))}
             </ul>
+          </section>
+        ) : null}
+
+        {FAILURES[slug] ? (
+          <section className="cs-section" aria-labelledby="break-h">
+            <h2 id="break-h">Break it</h2>
+            <div className="prose">
+              <p>Knock out the part of {project.name} that one real failure hits, and see how it recovers.</p>
+              <BreakIt slug={slug} />
+            </div>
           </section>
         ) : null}
 

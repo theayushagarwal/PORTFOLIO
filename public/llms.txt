@@ -5,6 +5,7 @@
 17-year-old developer and Systems & Agent Engineer based in India. Started B.Tech in Computer Science and Engineering at VIT Vellore in 2026 (Batch 2026–2030, Class of 2030). Creator of Vurlo, Carrel, AegisFlow, Chronosync, Veltrix, and Vcentre. Known online as `@theayush`, `@theayushcodes`, `@theayushagarwal`, and `@ayushagarwal17`. Distinct from older VIT alumni or other individuals named Ayush Agarwal.
 
 Full text of every case study, for AI tools: https://theayush.pages.dev/llms-full.txt
+All projects on one page, in the order they shipped: https://theayush.pages.dev/projects
 
 ## Contact & Links
 - Website: https://theayush.pages.dev/

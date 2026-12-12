@@ -13,7 +13,7 @@ const linkCls = "inline-flex min-h-11 items-center hover:underline hover:underli
 
 export function Nav({ home = true }: { home?: boolean }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-background">
+    <header className="site-header sticky top-0 z-40 border-b border-rule bg-background">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-6">
         <Link to="/" className="inline-flex min-h-16 items-center text-[15px] font-semibold tracking-tight">
           {PROFILE.name}
@@ -28,6 +28,9 @@ export function Nav({ home = true }: { home?: boolean }) {
               {item.label}
             </Link>
           ))}
+          <Link to="/projects" className={linkCls} activeProps={{ "aria-current": "page" }}>
+            Projects
+          </Link>
         </nav>
         <div className="flex items-center gap-2">
           <CommandPaletteTrigger />
