@@ -4,6 +4,11 @@
   "name": "Ayush Agarwal | Systems & Agent Engineer",
   "icons": [
     {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
       "src": "/favicon.png",
       "type": "image/png",
       "sizes": "192x192"
@@ -12,16 +17,25 @@
       "src": "/icon-512.png",
       "type": "image/png",
       "sizes": "512x512",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
   "start_url": "/",
   "scope": "/",
   "lang": "en-US",
-  "description": "Systems & Agent Engineer Portfolio detailing e-commerce SaaS, AI agent pipelines, and high-fidelity interfaces.",
-  "categories": ["portfolio", "technology"],
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "description": "Portfolio of Ayush Agarwal, Systems & Agent Engineer: six shipped systems, each with a plan for how it fails.",
+  "categories": [
+    "portfolio",
+    "technology"
+  ],
+  "background_color": "#eeece6",
+  "theme_color": "#121212",
   "display": "standalone",
   "orientation": "portrait"
 }

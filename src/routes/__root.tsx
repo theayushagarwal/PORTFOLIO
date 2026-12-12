@@ -150,8 +150,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         title: "Ayush Agarwal Case Studies RSS",
         href: "https://theayush.pages.dev/rss.xml",
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/manifest.json" },
       // The headline font starts downloading with the page instead of after the stylesheet.
       { rel: "preload", href: geistLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
     ],
