@@ -222,7 +222,7 @@ export function ProjectCity() {
               return (
                 <g
                   key={p.slug}
-                  className={`city-bld${up ? " is-up" : ""}${dim ? " is-dim" : ""}${p.slug === sel ? " is-sel" : ""}`}
+                  className={`city-bld${up ? " is-up" : ""}${dim ? " is-dim" : ""}${p.slug === sel && phase === "idle" ? " is-sel" : ""}`}
                   data-slug={p.slug}
                   role="button"
                   tabIndex={up ? 0 : -1}
