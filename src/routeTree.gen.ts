@@ -12,12 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
-import { Route as ProjectsVurloRouteImport } from './routes/projects/vurlo'
-import { Route as ProjectsVeltrixRouteImport } from './routes/projects/veltrix'
-import { Route as ProjectsVcentreRouteImport } from './routes/projects/vcentre'
-import { Route as ProjectsChronosyncRouteImport } from './routes/projects/chronosync'
-import { Route as ProjectsCarrelRouteImport } from './routes/projects/carrel'
-import { Route as ProjectsAegisflowRouteImport } from './routes/projects/aegisflow'
+import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
 import { Route as ApiStatusRouteImport } from './routes/api/status'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 
@@ -36,34 +31,9 @@ const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsVurloRoute = ProjectsVurloRouteImport.update({
-  id: '/projects/vurlo',
-  path: '/projects/vurlo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsVeltrixRoute = ProjectsVeltrixRouteImport.update({
-  id: '/projects/veltrix',
-  path: '/projects/veltrix',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsVcentreRoute = ProjectsVcentreRouteImport.update({
-  id: '/projects/vcentre',
-  path: '/projects/vcentre',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsChronosyncRoute = ProjectsChronosyncRouteImport.update({
-  id: '/projects/chronosync',
-  path: '/projects/chronosync',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsCarrelRoute = ProjectsCarrelRouteImport.update({
-  id: '/projects/carrel',
-  path: '/projects/carrel',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsAegisflowRoute = ProjectsAegisflowRouteImport.update({
-  id: '/projects/aegisflow',
-  path: '/projects/aegisflow',
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiStatusRoute = ApiStatusRouteImport.update({
@@ -82,12 +52,7 @@ export interface FileRoutesByFullPath {
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/api/chat': typeof ApiChatRoute
   '/api/status': typeof ApiStatusRoute
-  '/projects/aegisflow': typeof ProjectsAegisflowRoute
-  '/projects/carrel': typeof ProjectsCarrelRoute
-  '/projects/chronosync': typeof ProjectsChronosyncRoute
-  '/projects/vcentre': typeof ProjectsVcentreRoute
-  '/projects/veltrix': typeof ProjectsVeltrixRoute
-  '/projects/vurlo': typeof ProjectsVurloRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -95,12 +60,7 @@ export interface FileRoutesByTo {
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/api/chat': typeof ApiChatRoute
   '/api/status': typeof ApiStatusRoute
-  '/projects/aegisflow': typeof ProjectsAegisflowRoute
-  '/projects/carrel': typeof ProjectsCarrelRoute
-  '/projects/chronosync': typeof ProjectsChronosyncRoute
-  '/projects/vcentre': typeof ProjectsVcentreRoute
-  '/projects/veltrix': typeof ProjectsVeltrixRoute
-  '/projects/vurlo': typeof ProjectsVurloRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
@@ -109,12 +69,7 @@ export interface FileRoutesById {
   '/llms-full.txt': typeof LlmsFullDottxtRoute
   '/api/chat': typeof ApiChatRoute
   '/api/status': typeof ApiStatusRoute
-  '/projects/aegisflow': typeof ProjectsAegisflowRoute
-  '/projects/carrel': typeof ProjectsCarrelRoute
-  '/projects/chronosync': typeof ProjectsChronosyncRoute
-  '/projects/vcentre': typeof ProjectsVcentreRoute
-  '/projects/veltrix': typeof ProjectsVeltrixRoute
-  '/projects/vurlo': typeof ProjectsVurloRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
@@ -124,12 +79,7 @@ export interface FileRouteTypes {
     | '/llms-full.txt'
     | '/api/chat'
     | '/api/status'
-    | '/projects/aegisflow'
-    | '/projects/carrel'
-    | '/projects/chronosync'
-    | '/projects/vcentre'
-    | '/projects/veltrix'
-    | '/projects/vurlo'
+    | '/projects/$slug'
     | '/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -137,12 +87,7 @@ export interface FileRouteTypes {
     | '/llms-full.txt'
     | '/api/chat'
     | '/api/status'
-    | '/projects/aegisflow'
-    | '/projects/carrel'
-    | '/projects/chronosync'
-    | '/projects/vcentre'
-    | '/projects/veltrix'
-    | '/projects/vurlo'
+    | '/projects/$slug'
     | '/projects'
   id:
     | '__root__'
@@ -150,12 +95,7 @@ export interface FileRouteTypes {
     | '/llms-full.txt'
     | '/api/chat'
     | '/api/status'
-    | '/projects/aegisflow'
-    | '/projects/carrel'
-    | '/projects/chronosync'
-    | '/projects/vcentre'
-    | '/projects/veltrix'
-    | '/projects/vurlo'
+    | '/projects/$slug'
     | '/projects/'
   fileRoutesById: FileRoutesById
 }
@@ -164,12 +104,7 @@ export interface RootRouteChildren {
   LlmsFullDottxtRoute: typeof LlmsFullDottxtRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiStatusRoute: typeof ApiStatusRoute
-  ProjectsAegisflowRoute: typeof ProjectsAegisflowRoute
-  ProjectsCarrelRoute: typeof ProjectsCarrelRoute
-  ProjectsChronosyncRoute: typeof ProjectsChronosyncRoute
-  ProjectsVcentreRoute: typeof ProjectsVcentreRoute
-  ProjectsVeltrixRoute: typeof ProjectsVeltrixRoute
-  ProjectsVurloRoute: typeof ProjectsVurloRoute
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
@@ -196,46 +131,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/vurlo': {
-      id: '/projects/vurlo'
-      path: '/projects/vurlo'
-      fullPath: '/projects/vurlo'
-      preLoaderRoute: typeof ProjectsVurloRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/veltrix': {
-      id: '/projects/veltrix'
-      path: '/projects/veltrix'
-      fullPath: '/projects/veltrix'
-      preLoaderRoute: typeof ProjectsVeltrixRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/vcentre': {
-      id: '/projects/vcentre'
-      path: '/projects/vcentre'
-      fullPath: '/projects/vcentre'
-      preLoaderRoute: typeof ProjectsVcentreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/chronosync': {
-      id: '/projects/chronosync'
-      path: '/projects/chronosync'
-      fullPath: '/projects/chronosync'
-      preLoaderRoute: typeof ProjectsChronosyncRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/carrel': {
-      id: '/projects/carrel'
-      path: '/projects/carrel'
-      fullPath: '/projects/carrel'
-      preLoaderRoute: typeof ProjectsCarrelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/aegisflow': {
-      id: '/projects/aegisflow'
-      path: '/projects/aegisflow'
-      fullPath: '/projects/aegisflow'
-      preLoaderRoute: typeof ProjectsAegisflowRouteImport
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/status': {
@@ -260,12 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsFullDottxtRoute: LlmsFullDottxtRoute,
   ApiChatRoute: ApiChatRoute,
   ApiStatusRoute: ApiStatusRoute,
-  ProjectsAegisflowRoute: ProjectsAegisflowRoute,
-  ProjectsCarrelRoute: ProjectsCarrelRoute,
-  ProjectsChronosyncRoute: ProjectsChronosyncRoute,
-  ProjectsVcentreRoute: ProjectsVcentreRoute,
-  ProjectsVeltrixRoute: ProjectsVeltrixRoute,
-  ProjectsVurloRoute: ProjectsVurloRoute,
+  ProjectsSlugRoute: ProjectsSlugRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,3 +1,4 @@
+import { PROJECTS, getProjectSlug } from "@/lib/site-data";
 /**
  * Server-only code behind /api/chat: the agent's instructions, abuse limits and the streaming
  * call to Groq. Only src/routes/api/chat.ts imports this, so none of it reaches the browser.
@@ -58,7 +59,7 @@ Social Links:
 - Contact: Suggest emailing theayush.codes@gmail.com directly or connecting via GitHub, LinkedIn, X, or his writing links in the Contact section at the bottom of the page.
 
 Links and page context:
-- Each project has a case study page: Vurlo /projects/vurlo, Veltrix /projects/veltrix, Vcentre /projects/vcentre, Carrel /projects/carrel, AegisFlow /projects/aegisflow, Chronosync /projects/chronosync.
+- Each project has a case study page: ${PROJECTS.map((p) => `${p.name} /projects/${getProjectSlug(p.name)}`).join(", ")}.
 - When an answer is about a project, link its case study once with markdown, for example [Read the Carrel case study](/projects/carrel). Do not invent other paths.
 - Home page sections: Work (/#work), About with the timeline (/#about), Stack (/#stack), FAQ (/#faq), Contact (/#contact).
 
@@ -79,14 +80,7 @@ Tone & Style:
 
 const MODELS = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.6-27b", "llama-3.3-70b-specdec"];
 
-const PAGES: Record<string, string> = {
-  vurlo: "Vurlo",
-  veltrix: "Veltrix",
-  vcentre: "Vcentre",
-  carrel: "Carrel",
-  aegisflow: "AegisFlow",
-  chronosync: "Chronosync",
-};
+const PAGES: Record<string, string> = Object.fromEntries(PROJECTS.map((p) => [getProjectSlug(p.name), p.name]));
 
 /* Limits. Small on purpose: this is a portfolio helper, not a free LLM endpoint. */
 export const LIMITS = {

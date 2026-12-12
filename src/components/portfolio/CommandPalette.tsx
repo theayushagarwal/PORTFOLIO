@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Command, Search, Copy, ExternalLink, ArrowRight, Code, Cpu, Database, User, Mail, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
-import { PROFILE } from "@/lib/site-data";
+import { PROFILE, PROJECTS, getProjectSlug } from "@/lib/site-data";
+import { systemOf } from "./field/model";
 
 interface CommandItem {
   id: string;
@@ -41,66 +42,17 @@ export function CommandPalette() {
   }, []);
 
   const items: CommandItem[] = [
-    {
-      id: "proj-vurlo",
-      title: "Vurlo: E-commerce SaaS Storefront",
+    // One entry per project, from the project list.
+    ...PROJECTS.map((p): CommandItem => ({
+      id: `proj-${getProjectSlug(p.name)}`,
+      title: `${p.name}: ${systemOf(getProjectSlug(p.name))?.kind ?? p.tagline}`,
       category: "Projects",
       icon: Code,
-      badge: "Razorpay + Firebase",
+      badge: p.coreStack ?? p.stack.slice(0, 2).join(" + "),
       action: () => {
-        window.location.href = "/projects/vurlo";
+        window.location.href = `/projects/${getProjectSlug(p.name)}`;
       },
-    },
-    {
-      id: "proj-carrel",
-      title: "Carrel: Real-Time Collaborative Workspace",
-      category: "Projects",
-      icon: Code,
-      badge: "Yjs CRDT + WebSockets",
-      action: () => {
-        window.location.href = "/projects/carrel";
-      },
-    },
-    {
-      id: "proj-aegisflow",
-      title: "AegisFlow: Bayesian HMM Cluster Scheduler",
-      category: "Projects",
-      icon: Cpu,
-      badge: "-87% Misses · 0.64ms",
-      action: () => {
-        window.location.href = "/projects/aegisflow";
-      },
-    },
-    {
-      id: "proj-chronosync",
-      title: "Chronosync: Visual Diff & Web Monitor",
-      category: "Projects",
-      icon: Database,
-      badge: "Playwright + FastAPI",
-      action: () => {
-        window.location.href = "/projects/chronosync";
-      },
-    },
-    {
-      id: "proj-veltrix",
-      title: "Veltrix: Autonomous Instagram AI Pipeline",
-      category: "Projects",
-      icon: Cpu,
-      badge: "Gemini + Adversarial AI",
-      action: () => {
-        window.location.href = "/projects/veltrix";
-      },
-    },
-    {
-      id: "proj-vcentre",
-      title: "Vcentre: Competitor Intelligence Scraper",
-      category: "Projects",
-      icon: Database,
-      badge: "Nightly Analytics",
-      action: () => {
-        window.location.href = "/projects/vcentre";
-      },
-    },
+    })),
     {
       id: "copy-email",
       title: `Copy Email (${PROFILE.email})`,

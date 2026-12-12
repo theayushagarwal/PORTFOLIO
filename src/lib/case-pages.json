@@ -1,0 +1,186 @@
+{
+  "vurlo": {
+    "published": "2026-07-19",
+    "updated": "2026-12-11",
+    "description": "Vurlo case study: full-stack e-commerce SaaS engineered in 10 days with Firebase Auth, atomic stock locking, Razorpay & 100/100 Lighthouse SEO.",
+    "keywords": "Vurlo, E-Commerce SaaS, React 19, TanStack Start, Firebase, Razorpay, Stock Locking, Ayush Agarwal",
+    "image": "/vurlo-preview.webp",
+    "imageAlt": "Detailed case study preview of Vurlo e-commerce platform by Ayush Agarwal.",
+    "schema": {
+      "description": "A production-grade e-commerce SaaS platform solo-built in 10 days. Features real-time stock-locking transactions, custom admin analytics panel, and sub-400ms load times.",
+      "programmingLanguage": [
+        "TypeScript",
+        "React",
+        "CSS"
+      ],
+      "codeRepository": "https://github.com/theayushagarwal/vurlo-ecommerce"
+    },
+    "rss": {
+      "title": "Vurlo — Full-Stack E-Commerce SaaS With Atomic Firestore Stock Locking",
+      "categories": [
+        "React 19",
+        "TanStack Start",
+        "Firebase",
+        "E-Commerce"
+      ],
+      "description": "Production e-commerce SaaS platform built solo in 10 days with atomic Firestore stock-locking transactions, Razorpay HMAC-SHA256 verification, multi-point payment rollbacks, and 100/100 Lighthouse SEO.",
+      "highlights": [
+        "Atomic Firestore check-and-decrement transactions eliminating checkout race conditions",
+        "Server-side Razorpay HMAC-SHA256 verification with multi-point rollback handlers",
+        "100/100 Lighthouse SEO & sub-400ms SSR load latency built solo in 10 days"
+      ]
+    }
+  },
+  "carrel": {
+    "published": "2026-11-25",
+    "updated": "2026-12-11",
+    "description": "Carrel case study: real-time collaborative code workspace built with Yjs CRDTs, binary WebSocket multiplexing, Fastify, SQLite WAL & CodeMirror 6.",
+    "keywords": "Carrel, Yjs CRDT, Collaborative Editor, WebSocket Multiplexing, Fastify, CodeMirror 6, TypeScript Monorepo, Ayush Agarwal",
+    "image": "/carrel-preview.webp",
+    "imageAlt": "Carrel dark-mode collaborative editor showing synchronized Yjs remote carets and activity feed.",
+    "schema": {
+      "description": "Real-time collaborative workspace for code and notes using Yjs CRDTs, 1-byte multiplexed binary WebSockets, Fastify, SQLite WAL snapshots, HMAC upgrade tickets, and CodeMirror 6.",
+      "programmingLanguage": [
+        "TypeScript",
+        "React"
+      ],
+      "codeRepository": "https://github.com/theayushagarwal/carrel"
+    },
+    "rss": {
+      "title": "Carrel — Real-Time Collaborative Workspace With 1-Byte WebSocket Multiplexing",
+      "categories": [
+        "TypeScript",
+        "Yjs CRDT",
+        "WebSockets",
+        "Fastify"
+      ],
+      "description": "3-package TypeScript monorepo collaborative editor multiplexing Yjs CRDT binary sync, awareness, and JSON control frames over a single WebSocket, with HMAC upgrade tickets, concurrency-4 async scrypt throttling, 5000ms host grace succession, and CodeMirror 6.",
+      "highlights": [
+        "1-byte binary WebSocket multiplexing (sync frame 0, awareness frame 1, JSON control frame 2)",
+        "Single-use nonce HMAC tickets + concurrency-4 async scrypt rate limiting",
+        "Deterministic 5000ms host grace succession & CodeMirror 6 with 80ms lerped remote carets"
+      ]
+    }
+  },
+  "aegisflow": {
+    "published": "2026-11-24",
+    "updated": "2026-12-11",
+    "description": "AegisFlow case study: zero-dependency Python Bayesian HMM cluster scheduler with 99.58% node accuracy, 87% fewer deadline misses & 0.64 ms/step.",
+    "keywords": "AegisFlow, Bayesian HMM, Cluster Scheduler, Distributed Systems, Python, Fault Tolerance, Triage Gating, Ayush Agarwal",
+    "image": "/aegisflow-preview.webp",
+    "imageAlt": "AegisFlow autonomous cluster telemetry and Bayesian HMM scheduler case study by Ayush Agarwal.",
+    "schema": {
+      "description": "Autonomous cluster telemetry and resilient scheduler using an Exact Bayesian Hidden Markov Model (99.58% accuracy), analytical triage gating (-87% deadline misses), and cold-restart EV barriers in pure Python.",
+      "programmingLanguage": [
+        "Python"
+      ],
+      "codeRepository": "https://github.com/theayushagarwal/AegisFlow"
+    },
+    "rss": {
+      "title": "AegisFlow — Cutting Cluster Deadline Misses by 87% With a 0.64 ms/step Bayesian HMM",
+      "categories": [
+        "Python",
+        "Bayesian Inference",
+        "Distributed Systems"
+      ],
+      "description": "Zero-dependency pure Python cluster scheduler inferring latent node health via an Exact 3-state Bayesian HMM (99.58% accuracy, 0.000% false condemnations), analytical triage gating (-87% deadline misses, 98.3% on-time rate), cold-restart EV barriers (0.00 churn), and 31/31 passing invariants.",
+      "highlights": [
+        "Exact 3-state Bayesian HMM detecting node degradation in 0.13–0.35 steps (99.58% accuracy)",
+        "87% reduction in deadline misses (98.3% on-time completion) & 96% of theoretical Oracle ceiling",
+        "Cold-restart expected-value barrier guaranteeing 0.00 unnecessary migrations at 0.64 ms/step"
+      ]
+    }
+  },
+  "chronosync": {
+    "published": "2026-11-23",
+    "updated": "2026-12-11",
+    "description": "Chronosync case study: autonomous FastAPI & Playwright web monitor and Diff Studio with URL deduplication, 4-layer noise suppression & 29 tests.",
+    "keywords": "Chronosync, Visual Regression, Web Monitoring, FastAPI, Playwright, SQLite, Diff Studio, Pixel Heatmap, Ayush Agarwal",
+    "image": "/chronosync-preview.webp",
+    "imageAlt": "Chronosync autonomous web monitoring and visual regression Diff Studio case study by Ayush Agarwal.",
+    "schema": {
+      "description": "Autonomous web monitoring platform and visual regression Diff Studio using FastAPI, Playwright, SQLite, 4-layer noise suppression, and persistence-checked alerting.",
+      "programmingLanguage": [
+        "Python",
+        "JavaScript"
+      ],
+      "codeRepository": "https://github.com/theayushagarwal/Chronosync"
+    },
+    "rss": {
+      "title": "Chronosync — Autonomous FastAPI + Playwright Web Monitor & Visual Regression Diff Studio",
+      "categories": [
+        "Python",
+        "FastAPI",
+        "Playwright",
+        "Visual Regression"
+      ],
+      "description": "Headless Playwright web monitoring engine with canonical URL deduplication (pages vs watches), outage/CAPTCHA classification, 4-layer dynamic noise suppression with 2-check persistence, interactive Diff Studio (swipe slider, pixel heatmap, SVG price history), and 29 automated tests.",
+      "highlights": [
+        "URL normalization & pages-vs-watches split (1 scheduled fetch for N subscribers)",
+        "Outage & CAPTCHA gating before diffing + 4-layer dynamic noise suppression",
+        "Interactive Visual Diff Studio (swipe slider, pixel heatmap, unified diff) & 29 tests in ~1.5s"
+      ]
+    }
+  },
+  "veltrix": {
+    "published": "2026-07-16",
+    "updated": "2026-12-11",
+    "description": "Veltrix case study: autonomous AI publishing engine orchestrating 18+ API keys with Gemini, Groq & Cerebras multi-model adversarial consensus.",
+    "keywords": "Veltrix, Autonomous AI Agents, Gemini API, Groq, Cerebras, Multi-Model Consensus, Instagram Automation, Ayush Agarwal",
+    "image": "/veltrix-preview.webp",
+    "imageAlt": "Detailed case study preview of Veltrix AI consensus publishing engine by Ayush Agarwal.",
+    "schema": {
+      "description": "An autonomous publishing engine orchestrating 18+ API keys. Employs a multi-model adversarial consensus group (Gemini, Groq, Cerebras) to audit captions, and schedules Playwright slide renders.",
+      "programmingLanguage": [
+        "Python"
+      ],
+      "codeRepository": "https://github.com/theayushagarwal/vmatrix"
+    },
+    "rss": {
+      "title": "Veltrix — Autonomous Multi-Model Adversarial AI Social Engine",
+      "categories": [
+        "Python",
+        "AI Agents",
+        "Multi-Model Consensus",
+        "Playwright"
+      ],
+      "description": "Autonomous publishing pipeline orchestrating 18+ API keys with dual independent LLM audits (Groq + Cerebras) gating Gemini copywriting, statistically adaptive embedding deduplication, and headless Playwright 4K rendering at ~$0.0002/post.",
+      "highlights": [
+        "Adversarial dual-vendor LLM audit gate (Groq + Cerebras) before Gemini copywriting",
+        "Adaptive embedding similarity deduplication & 30-minute human review checkpoint",
+        "Jinja2 + headless Playwright 4K carousel rendering at ~$0.0002/post"
+      ]
+    }
+  },
+  "vcentre": {
+    "published": "2026-07-14",
+    "updated": "2026-12-11",
+    "description": "Vcentre case study: competitor intelligence crawler flagging viral outliers via cohort baselines and a 10-provider LLM fallback chain into briefs.",
+    "keywords": "Vcentre, Competitor Scraper, Apify, LLM Fallback Chain, Python, FastAPI, SQLite, Analytics, Ayush Agarwal",
+    "image": "/vcentre-preview.webp",
+    "imageAlt": "Detailed case study preview of Vcentre competitor intelligence engine by Ayush Agarwal.",
+    "schema": {
+      "description": "Competitor intelligence scraper that detects cohort-specific outliers (Reels vs. Photos medians) and uses a 10-provider LLM fallback chain to generate creative briefs.",
+      "programmingLanguage": [
+        "Python",
+        "FastAPI"
+      ],
+      "codeRepository": "https://github.com/theayushagarwal/vmatrix"
+    },
+    "rss": {
+      "title": "Vcentre — Competitor Intelligence Pipeline With Cohort Baselines & 10-Provider LLM Chain",
+      "categories": [
+        "Python",
+        "FastAPI",
+        "SQLite",
+        "Analytics"
+      ],
+      "description": "Nightly competitor intelligence crawler splitting Reels and Photos into isolated cohort baselines, gating outliers at 3x median, routing via a 10-provider LLM fallback chain, and feeding closed-loop briefs into SQLite/Supabase.",
+      "highlights": [
+        "Format-isolated cohort medians (Reels vs Photos) with 3x-median outlier gate",
+        "12-hour scrape cooldown + 2-hit/24h circuit breaker protecting Apify credits",
+        "10-provider LLM fallback chain outputting structured creative briefs nightly"
+      ]
+    }
+  }
+}

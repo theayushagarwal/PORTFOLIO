@@ -3,13 +3,19 @@ import { useLayoutEffect } from "react";
 import { PROJECTS, getProjectSlug } from "@/lib/site-data";
 import { imageSize } from "@/lib/images";
 import { markOrigin, takeBackSlug } from "@/lib/view-transition";
-import { MODULES } from "./field/model";
+import { MODULES, systemOf } from "./field/model";
 import { SystemBuild } from "./iso/IsoParts";
 import { WorkStatus } from "./WorkStatus";
+
+const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const isFeatured = (name: string) => MODULES.some((m) => m.slug === getProjectSlug(name));
 
 const rowShot = (slug: string) => document.querySelector(`.work-row[data-slug="${slug}"] .work-shot img`);
 
 export function Projects() {
+  // Featured projects (those with a place in the hero's 3D field) get a full row; the rest a short entry.
+  const featured = PROJECTS.filter((p) => isFeatured(p.name));
+  const more = PROJECTS.filter((p) => !isFeatured(p.name));
   // Back from a case study: that row's screenshot is where the page transition settles.
   useLayoutEffect(() => {
     const slug = takeBackSlug();
@@ -21,13 +27,13 @@ export function Projects() {
       <div className="wrap">
         <div className="block-head">
           <h2 id="work-h">Work</h2>
-          <p>Six systems, each built alone and each with a written plan for what happens when part of it fails.</p>
+          <p>{WORDS[featured.length] ?? featured.length} systems, each built alone and each with a written plan for what happens when part of it fails.</p>
         </div>
         <ol className="work-list">
-          {PROJECTS.map((p) => {
+          {featured.map((p) => {
             const slug = getProjectSlug(p.name);
             const [w, h] = imageSize(p.image ?? "");
-            const mod = MODULES.find((m) => m.slug === slug);
+            const mod = systemOf(slug);
             return (
               <li key={p.name} className="work-row" data-slug={slug}>
                 <div className="work-body">
@@ -75,6 +81,25 @@ export function Projects() {
             );
           })}
         </ol>
+        {more.length ? (
+          <>
+            <h3 className="city-list-h">More projects</h3>
+            <ol className="city-list">
+              {more.map((p) => {
+                const slug = getProjectSlug(p.name);
+                return (
+                  <li key={p.name}>
+                    <Link to={`/projects/${slug}` as never}>{p.name}</Link>
+                    <span className="meta">
+                      {systemOf(slug)?.kind ?? p.role}, {p.year}
+                    </span>
+                    <p>{p.tagline}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          </>
+        ) : null}
         <p className="work-more">
           <Link to="/projects" className="btn-ghost">
             See every project on one map

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PROJECTS, getProjectSlug } from "@/lib/site-data";
 import { PROJECT_DATES, formatDate } from "@/lib/project-dates";
 import { markOrigin } from "@/lib/view-transition";
-import { MODULES } from "../field/model";
+import { systemOf } from "../field/model";
 import { Box, Plates, isoPt } from "../iso/IsoParts";
 import { BreakIt, type BreakPhase } from "../iso/BreakIt";
 
@@ -41,7 +41,7 @@ function useCity() {
   return useMemo(() => {
     const items = PROJECTS.map((p) => {
       const slug = getProjectSlug(p.name);
-      const mod = MODULES.find((m) => m.slug === slug);
+      const mod = systemOf(slug);
       return {
         slug,
         name: p.name,

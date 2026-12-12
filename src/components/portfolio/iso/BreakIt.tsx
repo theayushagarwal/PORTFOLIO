@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FAILURES } from "@/lib/project-failures";
 import { playReroute, playSnap } from "@/lib/sound";
-import { MODULES } from "../field/model";
+import { systemOf } from "../field/model";
 import { Box, Plates, isoPt, vars } from "./IsoParts";
 
 export type BreakPhase = "idle" | "fail" | "ok";
@@ -24,7 +24,7 @@ export function BreakIt({
   onPhase?: (p: BreakPhase, layer: number) => void;
   compact?: boolean;
 }) {
-  const mod = MODULES.find((m) => m.slug === slug);
+  const mod = systemOf(slug);
   const list = FAILURES[slug] ?? [];
   const [idx, setIdx] = useState(0);
   const failure = list[idx % Math.max(1, list.length)];

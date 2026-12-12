@@ -4,22 +4,28 @@
  * so both always show the same modules, links and reroutes.
  */
 
-export type FieldModule = {
+/** One system (project): what it is and its layers. Every project has one, so it can appear in
+ * the Work list, the /projects city and Break it. */
+export type SystemInfo = {
   slug: string;
   name: string;
   kind: string;
   line: string;
   stack: string[];
-  /** Position on the 13 x 13 desktop grid. Phones use a 9 x 9 grid scaled from it. */
-  x: number;
-  y: number;
+  /** Position in the hero's 3D field, on the 13 x 13 desktop grid (phones scale it to 9 x 9).
+   * Only the featured systems have one; leave it out and the project shows under "More projects". */
+  x?: number;
+  y?: number;
   /** Layers shown when the module is pulled apart, bottom to top. */
   layers: string[];
   /** One line per layer, same order: what that layer does. */
   notes: string[];
 };
 
-export const MODULES: FieldModule[] = [
+/** A featured system: it has a place in the hero's 3D field and a full row in Work. */
+export type FieldModule = SystemInfo & { x: number; y: number };
+
+export const SYSTEMS: SystemInfo[] = [
   {
     slug: "vurlo",
     name: "Vurlo",
@@ -123,6 +129,11 @@ export const MODULES: FieldModule[] = [
     ],
   },
 ];
+
+/** The featured systems, in the hero's 3D field. LINKS and DEFAULT_SELECTED below index into this list. */
+export const MODULES: FieldModule[] = SYSTEMS.filter((m): m is FieldModule => m.x !== undefined && m.y !== undefined);
+
+export const systemOf = (slug: string) => SYSTEMS.find((m) => m.slug === slug);
 
 /** Links between modules (indexes into MODULES). Every link sits on a cycle, so one can fail safely. */
 export const LINKS: [number, number][] = [
