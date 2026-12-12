@@ -352,7 +352,7 @@ export function CaseStudy({ project }: { project: Project }) {
           </section>
         ) : null}
 
-        {FAILURES[slug] ? (
+        {FAILURES[slug]?.length ? (
           <section className="cs-section" aria-labelledby="break-h">
             <h2 id="break-h">Break it</h2>
             <div className="prose">

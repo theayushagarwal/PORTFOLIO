@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PROJECTS, getProjectSlug } from "@/lib/site-data";
 import { PROJECT_DATES, formatDate } from "@/lib/project-dates";
-import { FAILURES } from "@/lib/project-failures";
 import { markOrigin } from "@/lib/view-transition";
 import { MODULES } from "../field/model";
 import { Box, Plates, isoPt } from "../iso/IsoParts";
@@ -100,6 +99,7 @@ export function ProjectCity() {
   const [techSel, setTechSel] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const [phase, setPhase] = useState<BreakPhase>("idle");
+  const [hit, setHit] = useState(-1);
   const wrap = useRef<HTMLDivElement>(null);
   const ghost = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
@@ -218,7 +218,7 @@ export function ProjectCity() {
               const up = p.month <= month;
               const dim = lit && !lit.includes(p.slug) && p.slug !== sel;
               const n = p.layers.length;
-              const hitLayer = p.slug === sel && phase !== "idle" ? (FAILURES[p.slug]?.layer ?? -1) : -1;
+              const hitLayer = p.slug === sel && phase !== "idle" ? hit : -1;
               return (
                 <g
                   key={p.slug}
@@ -276,7 +276,14 @@ export function ProjectCity() {
               </p>
               <h2>{picked.name}</h2>
               <p className="city-line">{picked.line}</p>
-              <BreakIt slug={picked.slug} onPhase={setPhase} compact />
+              <BreakIt
+                slug={picked.slug}
+                onPhase={(ph, layer) => {
+                  setPhase(ph);
+                  setHit(layer);
+                }}
+                compact
+              />
               <Link to={`/projects/${picked.slug}` as never} className="text-link city-open" onClick={() => openFrom(picked.slug)}>
                 Read the {picked.name} case study
               </Link>

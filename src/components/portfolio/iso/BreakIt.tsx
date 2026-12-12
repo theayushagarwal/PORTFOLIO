@@ -12,12 +12,22 @@ const GAP = 0.5;
 
 /**
  * "Break it": a system's layers as a pulled-apart tower. Pressing the button knocks out the layer
- * its real failure hits (red), then shows how the system recovers (orange). The text below says
- * both, so the drawing is decoration and the story works without it.
+ * its real failure hits (red), then shows how the system recovers (orange). Pressing it again steps
+ * to the system's next failure. The text says both parts, so the story works without the drawing.
  */
-export function BreakIt({ slug, onPhase, compact = false }: { slug: string; onPhase?: (p: BreakPhase) => void; compact?: boolean }) {
+export function BreakIt({
+  slug,
+  onPhase,
+  compact = false,
+}: {
+  slug: string;
+  onPhase?: (p: BreakPhase, layer: number) => void;
+  compact?: boolean;
+}) {
   const mod = MODULES.find((m) => m.slug === slug);
-  const failure = FAILURES[slug];
+  const list = FAILURES[slug] ?? [];
+  const [idx, setIdx] = useState(0);
+  const failure = list[idx % Math.max(1, list.length)];
   const [phase, setPhase] = useState<BreakPhase>("idle");
   const timers = useRef<number[]>([]);
 
@@ -28,26 +38,31 @@ export function BreakIt({ slug, onPhase, compact = false }: { slug: string; onPh
   useEffect(() => {
     clear();
     setPhase("idle");
-    onPhase?.("idle");
+    setIdx(0);
+    onPhase?.("idle", -1);
     return clear;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slug]);
 
   if (!mod || !failure) return null;
 
-  const set = (p: BreakPhase) => {
+  const set = (p: BreakPhase, layer: number) => {
     setPhase(p);
-    onPhase?.(p);
+    onPhase?.(p, layer);
   };
   const run = () => {
     clear();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    set("fail");
+    // First press: the first failure. After that, each press moves on to the next one.
+    const next = phase === "idle" ? idx : (idx + 1) % list.length;
+    const layer = list[next].layer;
+    setIdx(next);
+    set("fail", layer);
     playSnap();
     timers.current.push(
       window.setTimeout(
         () => {
-          set("ok");
+          set("ok", layer);
           playReroute();
         },
         reduce ? 0 : 1500,
@@ -93,7 +108,9 @@ export function BreakIt({ slug, onPhase, compact = false }: { slug: string; onPh
         ) : (
           <>
             <p>
-              <span className="meta">What breaks</span>
+              <span className="meta">
+                What breaks{list.length > 1 ? ` (failure ${idx + 1} of ${list.length})` : ""}
+              </span>
               <span className="is-bad">{failure.breaks}</span>
             </p>
             {phase === "ok" ? (
@@ -106,7 +123,7 @@ export function BreakIt({ slug, onPhase, compact = false }: { slug: string; onPh
         )}
       </div>
       <button type="button" className="btn-primary break-btn" onClick={run}>
-        {phase === "idle" ? `Break ${mod.name}` : "Break it again"}
+        {phase === "idle" ? `Break ${mod.name}` : list.length > 1 ? "Break it another way" : "Break it again"}
       </button>
     </div>
   );
