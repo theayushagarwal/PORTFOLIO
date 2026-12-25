@@ -26,6 +26,9 @@ page address and the key in the data files below.
 Then run `npm run build` (it regenerates `public/sitemap.xml` and `public/rss.xml`) and check
 `/projects/<slug>` locally.
 
+Once the deploy is live, run `npm run indexnow` to tell Bing (and through it DuckDuckGo) about the
+changed pages.
+
 ## What updates by itself
 
 The case-study page and its search tags, the /projects city, Break it, the "More projects" list

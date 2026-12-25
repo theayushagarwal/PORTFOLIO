@@ -8,7 +8,7 @@ import { PROJECTS, PORTFOLIO_ORIGIN, getProjectSlug } from "@/lib/site-data";
 
 const TITLE = "All projects | Ayush Agarwal";
 const NAMES = PROJECTS.map((p) => p.name);
-const DESCRIPTION = `Every system Ayush Agarwal has built, on one isometric map in the order they shipped: ${NAMES.slice(0, -1).join(", ")} and ${NAMES[NAMES.length - 1]}. Break each one and see how it recovers.`;
+const DESCRIPTION = `Every system Ayush Agarwal has built, on one map: ${NAMES.slice(0, -1).join(", ")} and ${NAMES[NAMES.length - 1]}. Break each one and see how it recovers.`;
 const URL = `${PORTFOLIO_ORIGIN}/projects`;
 
 const COLLECTION_JSON_LD = JSON.stringify({
