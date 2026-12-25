@@ -31,6 +31,10 @@ export function Nav({ home = true }: { home?: boolean }) {
           <Link to="/projects" className={linkCls} activeProps={{ "aria-current": "page" }}>
             Projects
           </Link>
+          {/* Five links fill a phone's row; there, the Client work section and the footer lead here. */}
+          <Link to="/freelance" className={`${linkCls} max-md:hidden`} activeProps={{ "aria-current": "page" }}>
+            Freelance
+          </Link>
         </nav>
         <div className="flex items-center gap-2">
           <CommandPaletteTrigger />

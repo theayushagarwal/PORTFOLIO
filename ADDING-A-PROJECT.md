@@ -51,3 +51,10 @@ the field's links still make sense afterwards.
 - The home page description in `src/routes/__root.tsx` and `src/routes/index.tsx`, which names
   the projects. You rank on this text, so change it deliberately.
 - `src/lib/faq.ts`, if the project deserves a question.
+
+## Adding a client website
+
+Client work is separate from the projects above. Add an entry to `src/lib/client-work.ts` and its two
+screenshots (desktop 1280×800, phone 500×1000) to `public/` and `src/lib/images.ts`. The home page,
+`/freelance` and `llms-full.txt` pick it up. Ask the client first. By hand: `public/llms.txt` and
+"Client work" in `src/lib/chat-server.ts`.

@@ -11,6 +11,9 @@ export function Footer() {
             <p className="meta">
               {PROFILE.role}, Vellore, India. {PORTFOLIO_ORIGIN.replace("https://", "")}
             </p>
+            <Link to="/freelance" className="text-link">
+              Freelance websites
+            </Link>
           </div>
           <nav aria-label="Case studies">
             <ul className="foot-projects">

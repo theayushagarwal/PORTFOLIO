@@ -14,8 +14,9 @@ const CASE_PAGES = JSON.parse(fs.readFileSync(path.resolve("src/lib/case-pages.j
 const ORIGIN = "https://theayush.pages.dev";
 
 const routes = [
-  { loc: `${ORIGIN}/`, changefreq: "weekly", priority: "1.0", lastmod: "2026-12-11" },
+  { loc: `${ORIGIN}/`, changefreq: "weekly", priority: "1.0", lastmod: "2026-12-25" },
   { loc: `${ORIGIN}/projects`, changefreq: "weekly", priority: "0.9", lastmod: "2026-12-12" },
+  { loc: `${ORIGIN}/freelance`, changefreq: "monthly", priority: "0.9", lastmod: "2026-12-25" },
   ...Object.entries(CASE_PAGES).map(([slug, p]) => ({
     loc: `${ORIGIN}/projects/${slug}`,
     changefreq: "monthly",

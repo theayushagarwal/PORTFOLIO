@@ -2670,3 +2670,87 @@ html:active-view-transition-type(stack)::view-transition-new(root) {
     opacity: 1;
   }
 }
+
+/* Client work: home section and /freelance */
+.client {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: start;
+}
+.client + .client {
+  margin-top: 64px;
+}
+/* Desktop (16:10) and phone (1:2) shots at the same height. */
+.client-shots {
+  display: grid;
+  grid-template-columns: 3.2fr 1fr;
+  gap: 12px;
+}
+.client-shots.is-single {
+  grid-template-columns: 1fr;
+}
+.client-shots img {
+  width: 100%;
+  border: 1px solid var(--rule);
+}
+.client-body h3 {
+  margin: 4px 0;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.client-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+}
+.free-hero {
+  padding-block: 72px 80px;
+}
+.free-hero h1 {
+  margin: 0 0 20px;
+  max-width: 14ch;
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.free-hero .cs-tagline {
+  max-width: 48ch;
+}
+.free-mail {
+  margin: 12px 0 0;
+  color: var(--muted-foreground);
+}
+.free-row {
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.free-row h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 500;
+}
+@media (max-width: 900px) {
+  .client {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .free-hero {
+    padding-block: 40px 56px;
+  }
+}
+@media (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .floor-page .client-body,
+  .floor-page .free-hero > * {
+    background: var(--background);
+    box-shadow: 0 0 32px 18px var(--background);
+  }
+  .floor-page .free-hero > * {
+    width: fit-content;
+  }
+  .floor-page .free-hero > .btn-primary {
+    background: var(--foreground);
+    box-shadow: none;
+  }
+}

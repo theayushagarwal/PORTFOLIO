@@ -85,3 +85,13 @@ Specializes in production-grade LLM state machines, secure database schemas, hig
 - **Stack**: Python, Apify, SQLite, Supabase, Groq, Cerebras, GitHub Actions, FastAPI.
 - **Key Metrics**: $0 monthly cost, 3x-median outlier threshold, 10-provider AI fallback chain, daily cron @ 2AM UTC.
 - **Architecture**: Nightly scraping of competitor accounts separating Reels and Photos into cohort-specific baselines guarded by 12-hour cooldowns and circuit breakers. Filters viral outliers cleanly through a 10-provider LLM fallback chain, writes production creative briefs into the shared bot database, and scores post feedback against source patterns.
+
+## Client Work
+
+### [Dr. Harish Agarwal: official website](https://drharishagarwal.in)
+- **Client**: Social worker from Bansur, Rajasthan
+- **Work**: 14 pages in English and Hindi, from collecting content to launch, with SEO and structured data, domain, hosting and security headers.
+- **Speed**: on a simulated slow phone, the Hindi home page went from 5.9 to 3.4 seconds and the Hindi gallery from 14.2 to 4.5 seconds.
+- **Stack**: HTML, CSS, Python, Cloudflare Pages, GitHub.
+
+Freelance websites and online stores by Ayush Agarwal: https://theayush.pages.dev/freelance

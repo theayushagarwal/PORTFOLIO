@@ -13,6 +13,8 @@ export const IMAGE_SIZE: Record<string, [number, number]> = {
   "/chronosync-picker.webp": [1280, 720],
   "/chronosync-preview.webp": [1280, 720],
   "/chronosync-price-chart.webp": [1280, 720],
+  "/harish-agarwal-desktop.webp": [1280, 800],
+  "/harish-agarwal-phone.webp": [500, 1000],
   "/portfolio-preview.webp": [1024, 520],
   "/vcentre-briefs-view.webp": [1024, 515],
   "/vcentre-preview.webp": [1024, 466],

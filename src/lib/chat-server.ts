@@ -41,6 +41,10 @@ Key Projects:
    - Tech: Python, Apify, SQLite, Supabase, Groq, Cerebras, FastAPI, GitHub Actions.
    - Scrapes competitor Instagram accounts nightly. Cohort-scores Reels/Photos separately, filters outliers (>3x-median engagement), analyzes content via a 10-provider LLM fallback chain, and outputs creative briefs. Cost is $0/month.
 
+Client work (freelance, not one of the six systems):
+- Dr. Harish Agarwal's official website, https://drharishagarwal.in: a 14-page site in English and Hindi for a social worker from Bansur, Rajasthan. Ayush did it from collecting content to launch, with HTML, CSS, Python and Cloudflare Pages. On a simulated slow phone the Hindi home page went from 5.9 to 3.4 seconds.
+- Ayush builds business websites, online stores and Hindi/English sites, with a free sample homepage first. For anyone who wants a website, link [Freelance](/freelance). Do not quote prices; tell them to email.
+
 Tech Stack:
 - AI Agents & Pipelines: Python, Gemini API, Groq, Cerebras, LangGraph, GitHub Actions.
 - E-Commerce & SaaS: React 19, TanStack Start, Firebase Auth & Firestore Rules, Razorpay Checkout.

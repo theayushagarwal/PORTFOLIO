@@ -1,6 +1,7 @@
 import { PLATFORM_PROFILES, PORTFOLIO_ORIGIN, PROFILE, PROJECTS, STACK, getProjectSlug } from "@/lib/site-data";
 import { PROJECT_DETAILS } from "@/lib/project-details";
 import { FAQS } from "@/lib/faq";
+import { CLIENT_WORK } from "@/lib/client-work";
 
 /**
  * llms-full.txt: the whole portfolio as one plain Markdown file for AI tools, built from the same
@@ -64,6 +65,21 @@ export function buildLlmsFull(): string {
     if (d.journey.length) add("", "#### Timeline", ...d.journey.map((j) => `- ${j.day}: ${j.milestone}. ${j.details}`));
     if (d.lessons.length) add("", "#### Lessons", ...d.lessons.map((l) => `- ${l}`));
     add("");
+  }
+
+  add("## Client work", "", `Freelance page: ${PORTFOLIO_ORIGIN}/freelance`, "");
+  for (const c of CLIENT_WORK) {
+    add(
+      `### ${c.name} (${c.client})`,
+      "",
+      c.summary,
+      "",
+      `- Live: ${c.href}`,
+      ...c.did.map((d) => `- ${d}`),
+      `- Key numbers: ${c.facts.map((f) => `${f.k} ${f.v}`).join("; ")}. ${c.factsNote}`,
+      `- Built with: ${c.stack.join(", ")}`,
+      "",
+    );
   }
 
   add("## Frequently asked questions", "");

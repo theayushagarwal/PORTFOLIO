@@ -54,6 +54,15 @@ export function CommandPalette() {
       },
     })),
     {
+      id: "nav-freelance",
+      title: "Freelance: get a website built",
+      category: "Navigation",
+      icon: ArrowRight,
+      action: () => {
+        window.location.href = "/freelance";
+      },
+    },
+    {
       id: "copy-email",
       title: `Copy Email (${PROFILE.email})`,
       category: "Contact & Socials",
