@@ -7,7 +7,8 @@ import { SoundToggle, ThemeToggle } from "./Toggles";
 
 /**
  * Site header. The links go to home-page sections from anywhere.
- * On phones the links drop to a second row instead of hiding behind a menu.
+ * On phones the links drop to a second row instead of hiding behind a menu. Only five fit there, so
+ * Stack (a section you scroll past anyway) is left out.
  */
 const linkCls = "inline-flex min-h-11 items-center hover:underline hover:underline-offset-4";
 
@@ -20,19 +21,18 @@ export function Nav({ home = true }: { home?: boolean }) {
         </Link>
         <nav
           aria-label="Main"
-          className="order-3 flex w-full gap-6 border-t border-rule text-sm md:order-none md:w-auto md:gap-8 md:border-0"
+          className="order-3 flex w-full justify-between gap-2 border-t border-rule text-sm md:order-none md:justify-start md:w-auto md:gap-8 md:border-0"
         >
           {/* Router links even on the home page, so Back restores where you were instead of re-jumping to the section. */}
           {NAV_ITEMS.map((item) => (
-            <Link key={item.href} to="/" hash={item.href.slice(1)} className={linkCls}>
+            <Link key={item.href} to="/" hash={item.href.slice(1)} className={item.label === "Stack" ? `${linkCls} max-md:hidden` : linkCls}>
               {item.label}
             </Link>
           ))}
           <Link to="/projects" className={linkCls} activeProps={{ "aria-current": "page" }}>
             Projects
           </Link>
-          {/* Five links fill a phone's row; there, the Client work section and the footer lead here. */}
-          <Link to="/freelance" className={`${linkCls} max-md:hidden`} activeProps={{ "aria-current": "page" }}>
+          <Link to="/freelance" className={linkCls} activeProps={{ "aria-current": "page" }}>
             Freelance
           </Link>
         </nav>
