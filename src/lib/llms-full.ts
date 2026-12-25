@@ -78,6 +78,7 @@ export function buildLlmsFull(): string {
       ...c.did.map((d) => `- ${d}`),
       `- Key numbers: ${c.facts.map((f) => `${f.k} ${f.v}`).join("; ")}. ${c.factsNote}`,
       `- Built with: ${c.stack.join(", ")}`,
+      ...(c.review ? [`- Client review, ${c.review.by}: "${c.review.text}"`] : []),
       "",
     );
   }

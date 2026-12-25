@@ -2694,6 +2694,16 @@ html:active-view-transition-type(stack)::view-transition-new(root) {
   width: 100%;
   border: 1px solid var(--rule);
 }
+.client-review {
+  margin: 32px 0 0;
+}
+.client-review blockquote {
+  margin: 0 0 10px;
+  max-width: 44ch;
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
 .client-body h3 {
   margin: 4px 0;
   font-size: 28px;
@@ -2742,6 +2752,7 @@ html:active-view-transition-type(stack)::view-transition-new(root) {
 }
 @media (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .floor-page .client-body,
+  .floor-page .client-review,
   .floor-page .free-hero > * {
     background: var(--background);
     box-shadow: 0 0 32px 18px var(--background);

@@ -8,9 +8,17 @@ export function ClientCard({ c }: { c: ClientProject }) {
   const [pw, ph] = imageSize(c.phoneImage);
   return (
     <article className="client">
-      <div className="client-shots">
-        <img src={c.image} alt={c.imageAlt} width={w} height={h} loading="lazy" decoding="async" />
-        <img src={c.phoneImage} alt={c.phoneAlt} width={pw} height={ph} loading="lazy" decoding="async" />
+      <div>
+        <div className="client-shots">
+          <img src={c.image} alt={c.imageAlt} width={w} height={h} loading="lazy" decoding="async" />
+          <img src={c.phoneImage} alt={c.phoneAlt} width={pw} height={ph} loading="lazy" decoding="async" />
+        </div>
+        {c.review ? (
+          <figure className="client-review">
+            <blockquote>“{c.review.text}”</blockquote>
+            <figcaption className="meta">{c.review.by}, client</figcaption>
+          </figure>
+        ) : null}
       </div>
       <div className="client-body">
         <p className="meta">

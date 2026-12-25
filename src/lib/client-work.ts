@@ -18,6 +18,8 @@ export type ClientProject = {
   imageAlt: string;
   phoneImage: string;
   phoneAlt: string;
+  /** Only words the client has approved. */
+  review?: { text: string; by: string };
 };
 
 export const CLIENT_WORK: ClientProject[] = [
@@ -47,5 +49,9 @@ export const CLIENT_WORK: ClientProject[] = [
     imageAlt: "Dr. Harish Agarwal's website on a computer, in English, with his portrait framed by marigold flowers",
     phoneImage: "/harish-agarwal-phone.webp",
     phoneAlt: "The same website on a phone, in Hindi",
+    review: {
+      text: "Ayush is quick and does good work. He built my website in English and Hindi, set up the domain and handled everything himself. I didn't have to worry about any of it.",
+      by: "Dr. Harish Agarwal",
+    },
   },
 ];
